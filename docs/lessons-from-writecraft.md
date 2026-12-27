@@ -63,4 +63,4 @@ Losing edits when the app goes to the background was the user's main complaint a
 
 ## Sending changes to GridCraft
 
-GridCraft's contributor rules do not allow code from an agent that has operated a competing closed product. The session that wrote these documents used Google Sheets to describe its behaviour. A fix offered to GridCraft should come from a session that has not, and the user is asked first.
+GridCraft's contributor rules do not allow code from an agent that has operated a competing closed product. The sessions that wrote these documents used Google Sheets to describe its behaviour. A fix offered to GridCraft should come from a session that has not, and the user is asked first.

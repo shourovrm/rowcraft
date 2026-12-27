@@ -38,4 +38,4 @@ A new file goes in the directory whose role matches; a new directory is asked fo
 
 ## Notes
 - Read `docs/lessons-from-writecraft.md` before designing files, saving, touch or typing.
-- `docs/features.md` and `docs/interaction.md` are proposals until the user agrees to them.
+- `docs/features.md` and `docs/interaction.md` are agreed. Ask before departing from them.
