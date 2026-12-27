@@ -58,6 +58,11 @@ impl WorkbookSession {
         if let Some(earlier) = before.filter(|_| before != opened).and_then(|uid| session.document_index(uid)) {
             session.close_document(earlier);
         }
+        // The app opens private copies, all under one name. The engine would take the next one for
+        // the workbook that is already open and keep showing this one.
+        if let Some(document) = session.active_mut() {
+            document.path = None;
+        }
         Ok(())
     }
 

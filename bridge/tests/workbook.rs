@@ -109,3 +109,15 @@ fn saving_leaves_nothing_unsaved_and_exporting_does_not() {
     session.save_bytes("own.xlsx".into()).unwrap();
     assert!(!session.info().dirty);
 }
+
+#[test]
+fn another_file_under_the_same_path_replaces_the_open_workbook() {
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("open.csv");
+    let session = WorkbookSession::new();
+    for content in ["first", "second"] {
+        std::fs::write(&path, content).unwrap();
+        session.open(path.to_str().unwrap().into(), None).unwrap();
+        assert_eq!(session.cell_text(0, 0, 0).unwrap(), content);
+    }
+}
