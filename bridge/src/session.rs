@@ -12,6 +12,13 @@ use crate::EngineError;
 /// The workbook, its active sheet's index and its revision.
 pub(crate) type Snapshot = (Arc<Workbook>, usize, u64);
 
+/// An engine command and its parameters, a JSON object.
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CommandCall {
+    pub id: String,
+    pub params: String,
+}
+
 #[derive(uniffi::Object)]
 pub struct WorkbookSession {
     session: Mutex<Session>,
@@ -74,6 +81,8 @@ impl WorkbookSession {
         android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Warn));
         let created = Self { session: Mutex::new(Session::new()), published: Mutex::new(None) };
         created.lock().new_workbook();
+        // Signs comments until the user sets a name of their own.
+        created.lock().prefs.user_name = "RowCraft user".into();
         Arc::new(created)
     }
 
@@ -81,6 +90,25 @@ impl WorkbookSession {
     pub fn execute(&self, id: String, params: String) -> Result<String, EngineError> {
         let params: Value = serde_json::from_str(&params).map_err(|error| EngineError::Command(format!("{id}: not JSON: {error}")))?;
         Ok(run(&mut self.lock(), &id, params)?.to_string())
+    }
+
+    /// Run several commands as one undo step. When one fails, none of them has happened.
+    pub fn execute_together(&self, commands: Vec<CommandCall>) -> Result<(), EngineError> {
+        let mut calls = Vec::new();
+        for CommandCall { id, params } in commands {
+            let params: Value = serde_json::from_str(&params).map_err(|error| EngineError::Command(format!("{id}: not JSON: {error}")))?;
+            calls.push((id, params));
+        }
+        let mut session = self.lock();
+        let label = calls.first().and_then(|(id, _)| gridcraft_engine::find_command(id)).map_or("", |command| command.label);
+        let result = session.grouped(label, |session| {
+            for (id, params) in calls {
+                session.execute(&id, params)?;
+            }
+            Ok(())
+        });
+        session.take_ui_requests();
+        Ok(result?)
     }
 
     /// Why the command `id` cannot run now, or nothing when it can.

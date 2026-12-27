@@ -727,6 +727,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_execute(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_execute_together(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cell_at(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_col_left(
@@ -837,6 +839,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_execute(`ptr`: Long,`id`: RustBuffer.ByValue,`params`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_execute_together(`ptr`: Long,`commands`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_at(`ptr`: Long,`x`: Double,`y`: Double,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_col_left(`ptr`: Long,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
@@ -1005,7 +1009,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_set_author() and 0xFFFF) != 11280) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_filter_column() and 0xFFFF) != 32211) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_filter_column() and 0xFFFF) != 31414) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_format() and 0xFFFF) != 62775) {
@@ -1066,6 +1070,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_execute() and 0xFFFF) != 36949) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_execute_together() and 0xFFFF) != 23976) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_at() and 0xFFFF) != 30483) {
@@ -1660,7 +1667,7 @@ public interface WorkbookSessionInterface {
     
     /**
      * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
-     * for its filter list. A table gets its filter when it is first asked for.
+     * for its filter list.
      */
     fun `filterColumn`(`row`: kotlin.UInt, `col`: kotlin.UInt): List<FilterValue>
     
@@ -1770,6 +1777,11 @@ public interface WorkbookSessionInterface {
      * Run the engine command `id` with `params`, a JSON object. Returns its result as JSON.
      */
     fun `execute`(`id`: kotlin.String, `params`: kotlin.String): kotlin.String
+    
+    /**
+     * Run several commands as one undo step. When one fails, none of them has happened.
+     */
+    fun `executeTogether`(`commands`: List<CommandCall>)
     
     /**
      * The cell under the point (`x`, `y`), from the sheet's top left corner.
@@ -2036,7 +2048,7 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     
     /**
      * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
-     * for its filter list. A table gets its filter when it is first asked for.
+     * for its filter list.
      */override fun `filterColumn`(`row`: kotlin.UInt, `col`: kotlin.UInt): List<FilterValue> {
             return FfiConverterSequenceTypeFilterValue.lift(
     callWithHandle {
@@ -2405,6 +2417,23 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     }
     )
     }
+    
+
+    
+    /**
+     * Run several commands as one undo step. When one fails, none of them has happened.
+     */
+    @Throws(EngineException::class)override fun `executeTogether`(`commands`: List<CommandCall>)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_execute_together(
+        it,
+        
+        FfiConverterSequenceTypeCommandCall.lower(`commands`),_status)
+}
+    }
+    
     
 
     
@@ -3331,6 +3360,47 @@ public object FfiConverterTypeColorChoices: FfiConverterRustBuffer<ColorChoices>
     override fun write(value: ColorChoices, buf: ByteBuffer) {
             FfiConverterSequenceSequenceTypeSwatch.write(value.`theme`, buf)
             FfiConverterSequenceTypeSwatch.write(value.`standard`, buf)
+    }
+}
+
+
+
+/**
+ * An engine command and its parameters, a JSON object.
+ */
+data class CommandCall (
+    var `id`: kotlin.String
+    , 
+    var `params`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCommandCall: FfiConverterRustBuffer<CommandCall> {
+    override fun read(buf: ByteBuffer): CommandCall {
+        return CommandCall(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CommandCall) = (
+            FfiConverterString.allocationSize(value.`id`) +
+            FfiConverterString.allocationSize(value.`params`)
+    )
+
+    override fun write(value: CommandCall, buf: ByteBuffer) {
+            FfiConverterString.write(value.`id`, buf)
+            FfiConverterString.write(value.`params`, buf)
     }
 }
 
@@ -6385,6 +6455,34 @@ public object FfiConverterSequenceTypeCellView: FfiConverterRustBuffer<List<Cell
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeCellView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCommandCall: FfiConverterRustBuffer<List<CommandCall>> {
+    override fun read(buf: ByteBuffer): List<CommandCall> {
+        val len = buf.getInt()
+        return List<CommandCall>(len) {
+            FfiConverterTypeCommandCall.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CommandCall>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCommandCall.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CommandCall>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCommandCall.write(it, buf)
         }
     }
 }

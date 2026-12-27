@@ -14,10 +14,10 @@ class ChartAndPageTest {
 
     @Test
     fun `a new chart sits beside the data and fits a phone`() {
-        assertEquals("E2", chartAnchor(data))
+        assertEquals(CellRange(1u, 4u, 10u, 8u), chartCells(data))
         assertEquals(
             """{"range":"A2:C6","type":"pie","at":"E2","width":320,"height":200}""",
-            newChartCommand(data, ChartType.PIE).params
+            newChartCommands(data, ChartType.PIE).first().params
         )
     }
 

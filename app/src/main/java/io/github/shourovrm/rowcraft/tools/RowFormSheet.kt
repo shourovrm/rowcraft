@@ -74,8 +74,7 @@ private fun RowFields(controller: WorkbookController, table: TableCards, index: 
     }
     if (editing) {
         ConfirmButton(R.string.tool_save_row, fields != card.values) {
-            val writes = rowWrites(table, card, fields)
-            controller.edit { writes.forEach { execute(it.id, it.params) } }
+            controller.sendTogether(rowWrites(table, card, fields))
         }
     }
 }

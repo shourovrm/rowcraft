@@ -61,7 +61,8 @@ fun NewChartSheet(controller: WorkbookController, close: () -> Unit) {
         }
         ConfirmButton(R.string.tool_insert, !block.isSingleCell()) {
             controller.entries.commit()
-            controller.send(newChartCommand(block, type))
+            val inserted = controller.sendTogether(newChartCommands(block, type))
+            inserted.invokeOnCompletion { controller.reveal(chartCells(block)) }
             close()
         }
     }
@@ -78,8 +79,7 @@ fun EditChartSheet(controller: WorkbookController, id: Int, close: () -> Unit) {
         val (info, draft) = loaded ?: return@SheetFrame
         ChartForm(draft) { loaded = info to it }
         ConfirmButton(R.string.tool_apply) {
-            val commands = chartCommands(id, info, draft)
-            controller.edit { commands.forEach { execute(it.id, it.params) } }
+            controller.sendTogether(chartCommands(id, info, draft))
             close()
         }
         SheetAction(R.string.tool_delete_chart) {

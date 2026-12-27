@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use rowcraft::WorkbookSession;
+use rowcraft::{CommandCall, WorkbookSession};
 
 fn typed(cells: &[(&str, &str)]) -> Arc<WorkbookSession> {
     let session = WorkbookSession::new();
@@ -107,4 +107,21 @@ fn a_drop_down_list_offers_its_items_and_refuses_others() {
     assert_eq!(session.validation().unwrap().items, ["Yes", "No"]);
     assert_eq!(session.check_entry("Maybe".into()).unwrap().style, "stop");
     assert!(session.check_entry("Yes".into()).is_none());
+}
+
+fn call(id: &str, params: &str) -> CommandCall {
+    CommandCall { id: id.into(), params: params.into() }
+}
+
+#[test]
+fn commands_run_together_are_one_undo_step() {
+    let session = WorkbookSession::new();
+    let first = call("cell.set", r#"{"cell": "A1", "input": "1"}"#);
+    session.execute_together(vec![first.clone(), call("cell.set", r#"{"cell": "B1", "input": "2"}"#)]).unwrap();
+    assert_eq!(session.cell_text(0, 0, 1).unwrap(), "2");
+    run(&session, "edit.undo", "{}");
+    assert!(!session.info().can_undo);
+    assert_eq!(session.cell_text(0, 0, 0).unwrap(), "");
+    assert!(session.execute_together(vec![first, call("chart.set", "{}")]).is_err());
+    assert_eq!(session.cell_text(0, 0, 0).unwrap(), "");
 }

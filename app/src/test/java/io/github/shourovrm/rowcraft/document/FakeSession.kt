@@ -7,6 +7,7 @@ import io.github.shourovrm.rowcraft.engine.CellRange
 import io.github.shourovrm.rowcraft.engine.ChartInfo
 import io.github.shourovrm.rowcraft.engine.ChartPrim
 import io.github.shourovrm.rowcraft.engine.ColorChoices
+import io.github.shourovrm.rowcraft.engine.CommandCall
 import io.github.shourovrm.rowcraft.engine.CommentItem
 import io.github.shourovrm.rowcraft.engine.CommentView
 import io.github.shourovrm.rowcraft.engine.Down
@@ -145,6 +146,10 @@ open class FakeSession : WorkbookSessionInterface {
         commands += id to params
         revision++
         return results[id] ?: "null"
+    }
+
+    override fun executeTogether(commands: List<CommandCall>) {
+        for (command in commands) execute(command.id, command.params)
     }
 
     override fun cellAt(x: Double, y: Double): CellAt = notFaked()

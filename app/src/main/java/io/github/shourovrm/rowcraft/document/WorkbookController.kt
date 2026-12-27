@@ -1,6 +1,7 @@
 package io.github.shourovrm.rowcraft.document
 
 import io.github.shourovrm.rowcraft.engine.CellFormat
+import io.github.shourovrm.rowcraft.engine.CellRange
 import io.github.shourovrm.rowcraft.engine.EngineException
 import io.github.shourovrm.rowcraft.engine.SelectionView
 import io.github.shourovrm.rowcraft.engine.SheetView
@@ -62,10 +63,10 @@ class WorkbookController(
     /** Messages for the user from changes that failed. */
     val errors: SharedFlow<String> = _errors.asSharedFlow()
 
-    private val _reveals = messageFlow<Unit>()
+    private val _reveals = messageFlow<CellRange?>()
 
-    /** Asks the grid to scroll the active cell into sight. */
-    val reveals: SharedFlow<Unit> = _reveals.asSharedFlow()
+    /** Asks the grid to scroll these cells into sight, or the active cell for `null`. */
+    val reveals: SharedFlow<CellRange?> = _reveals.asSharedFlow()
 
     /** Asks the engine something in its turn; changes nothing. */
     suspend fun <T> query(block: WorkbookSessionInterface.() -> T): T =
@@ -109,8 +110,8 @@ class WorkbookController(
         _editing.value = false
     }
 
-    fun reveal() {
-        _reveals.tryEmit(Unit)
+    fun reveal(cells: CellRange? = null) {
+        _reveals.tryEmit(cells)
     }
 
     private fun readState() = WorkbookState(

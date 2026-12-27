@@ -27,5 +27,5 @@ mod version;
 mod workbook;
 
 pub use error::EngineError;
-pub use session::WorkbookSession;
+pub use session::{CommandCall, WorkbookSession};
 pub use version::engine_version;

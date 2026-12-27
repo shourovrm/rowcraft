@@ -9,6 +9,7 @@ import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.document.WorkbookState
 import io.github.shourovrm.rowcraft.document.jsonObject
 import io.github.shourovrm.rowcraft.document.name
+import io.github.shourovrm.rowcraft.engine.CellRange
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.filterNotNull
@@ -20,7 +21,13 @@ fun GridEffects(controller: WorkbookController, memory: GridMemory) {
     LaunchedEffect(controller) { keepPlace(controller, memory) }
     LaunchedEffect(controller) { keepBlock(controller, memory) }
     LaunchedEffect(controller) {
-        controller.reveals.collect { controller.showCell(memory, controller.activeCell()) }
+        controller.reveals.collect { cells ->
+            if (cells == null) {
+                controller.showCell(memory, controller.activeCell())
+            } else {
+                controller.showCells(memory, cells)
+            }
+        }
     }
 }
 
@@ -94,13 +101,16 @@ fun WorkbookController.activeCell(): CellId {
 }
 
 /** Scrolls just enough to show the cell. */
-suspend fun WorkbookController.showCell(memory: GridMemory, cell: CellId) {
+suspend fun WorkbookController.showCell(memory: GridMemory, cell: CellId) =
+    showCells(memory, rangeBetween(cell, cell))
+
+private suspend fun WorkbookController.showCells(memory: GridMemory, cells: CellRange) {
     val area = read {
         Area(
-            colLeft(cell.column.toUInt()),
-            rowTop(cell.row.toUInt()),
-            colLeft(cell.column.toUInt() + 1u),
-            rowTop(cell.row.toUInt() + 1u)
+            colLeft(cells.firstCol),
+            rowTop(cells.firstRow),
+            colLeft(cells.lastCol + 1u),
+            rowTop(cells.lastRow + 1u)
         )
     }
     memory.view = memory.layout().revealing(area)
