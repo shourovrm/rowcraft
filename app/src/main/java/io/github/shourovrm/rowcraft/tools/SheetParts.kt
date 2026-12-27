@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.tools
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,16 +16,23 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.shourovrm.rowcraft.R
+
+/** The app's messages. A sheet shows them too, since it covers the screen's own. */
+val LocalMessages = staticCompositionLocalOf<SnackbarHostState> { error("no messages provided") }
 
 /** A bottom sheet with a title, whose content scrolls. Back and swiping down only close it. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -32,7 +40,12 @@ import io.github.shourovrm.rowcraft.R
 fun SheetFrame(title: Int, onClose: () -> Unit, content: @Composable () -> Unit) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onClose, sheetState = sheet) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 16.dp)
+        ) {
             Text(
                 stringResource(title),
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -40,6 +53,7 @@ fun SheetFrame(title: Int, onClose: () -> Unit, content: @Composable () -> Unit)
             )
             content()
         }
+        SnackbarHost(LocalMessages.current)
     }
 }
 
@@ -49,7 +63,7 @@ fun SheetSection(title: Int) {
         stringResource(title),
         Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary
+        color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
 
@@ -94,9 +108,14 @@ fun SheetField(label: Int, value: String, change: (String) -> Unit) {
 /** A row of a sheet that does something when tapped. */
 @Composable
 fun SheetAction(label: Int, onClick: () -> Unit) {
-    TextButton(onClick = onClick, modifier = Modifier.padding(horizontal = 4.dp)) {
-        Text(stringResource(label))
-    }
+    Text(
+        stringResource(label),
+        Modifier
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary
+    )
 }
 
 /** The button that applies what a sheet has collected. */
