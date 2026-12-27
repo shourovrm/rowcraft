@@ -51,12 +51,11 @@ fun ValidationDraft.isComplete(): Boolean = when {
 }
 
 /** The engine takes a comma-separated list, or a reference or formula as it is. */
-private fun listSource(typed: String): String =
-    if (typed.startsWith("=")) {
-        typed
-    } else {
-        typed.lines().map(String::trim).filter(String::isNotEmpty).joinToString(",")
-    }
+private fun listSource(typed: String): String = if (typed.startsWith("=")) {
+    typed
+} else {
+    typed.lines().map(String::trim).filter(String::isNotEmpty).joinToString(",")
+}
 
 private fun ValidationDraft.firstFormula(): String = when (kind) {
     ValidationKind.LIST -> listSource(first)

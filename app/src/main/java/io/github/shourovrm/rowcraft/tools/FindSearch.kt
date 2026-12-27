@@ -15,10 +15,7 @@ data class FindStatus(val message: Int, val first: Int = 0, val second: Int = 0)
 private val notFound = FindStatus(R.string.tool_find_none)
 
 /** The searches of an open find bar. */
-class FindSearch(
-    private val controller: WorkbookController,
-    private val scope: CoroutineScope
-) {
+class FindSearch(private val controller: WorkbookController, private val scope: CoroutineScope) {
     var query by mutableStateOf(FindQuery())
 
     var status by mutableStateOf<FindStatus?>(null)

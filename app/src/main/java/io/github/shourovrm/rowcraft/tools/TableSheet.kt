@@ -14,8 +14,14 @@ import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.engine.TableInfo
 
 private val styleChoices = listOf(
-    "TableStyleLight1", "TableStyleLight9", "TableStyleMedium2", "TableStyleMedium4",
-    "TableStyleMedium7", "TableStyleMedium9", "TableStyleDark1", "TableStyleDark3"
+    "TableStyleLight1",
+    "TableStyleLight9",
+    "TableStyleMedium2",
+    "TableStyleMedium4",
+    "TableStyleMedium7",
+    "TableStyleMedium9",
+    "TableStyleDark1",
+    "TableStyleDark3"
 ).map { it to it.removePrefix("TableStyle") }
 
 private val totalFunctions = listOf(
