@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.app
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
@@ -47,7 +48,8 @@ fun EditorMenu(editor: Editor) {
         IconButton(onClick = { open = true }) {
             Icon(painterResource(R.drawable.ic_app_more), stringResource(R.string.app_more))
         }
-        // Not focusable, so opening the menu leaves the keyboard up.
+        // Not focusable, so opening the menu leaves the keyboard up; it does not catch Back either.
+        if (open) BackHandler { open = false }
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
