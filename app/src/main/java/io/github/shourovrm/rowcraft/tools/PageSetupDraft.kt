@@ -1,5 +1,8 @@
 package io.github.shourovrm.rowcraft.tools
 
+import io.github.shourovrm.rowcraft.document.jsonObject
+import io.github.shourovrm.rowcraft.document.latinDigits
+
 // Margins in inches, as the desktop programs have them.
 private const val NORMAL_SIDE = 0.7
 private const val PAGE_EDGE = 0.75
@@ -58,5 +61,5 @@ fun pageSetupCommand(draft: PageDraft): Command? {
     ) + draft.fit?.params.orEmpty()
     val chosen = params.filter { it.second != null }
     if (chosen.isEmpty()) return null
-    return command("pageLayout.pageSetup", *chosen.toTypedArray())
+    return Command("pageLayout.pageSetup", jsonObject(chosen))
 }

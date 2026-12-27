@@ -23,11 +23,7 @@ data class GridTouches(
 )
 
 /** One touch from the first finger down to the last one up. */
-private class Touch(
-    val machine: GestureMachine,
-    val gestures: GridGestures,
-    val touched: Touched
-) {
+private class Touch(val machine: GestureMachine, val gestures: GridGestures, val touched: Touched) {
     private val speed = FingerSpeed()
 
     fun on(gesture: Gesture?) {

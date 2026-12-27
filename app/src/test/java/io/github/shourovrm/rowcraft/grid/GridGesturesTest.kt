@@ -25,8 +25,7 @@ import org.junit.Test
 private val HEADER = Offset(48f, 24f)
 
 /** The middle of a cell on screen, at no scroll. */
-private fun middleOf(row: Int, column: Int) =
-    HEADER + Offset(column * 64f + 32f, row * 20f + 10f)
+private fun middleOf(row: Int, column: Int) = HEADER + Offset(column * 64f + 32f, row * 20f + 10f)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GridGesturesTest {

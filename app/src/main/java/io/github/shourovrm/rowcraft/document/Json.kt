@@ -1,7 +1,9 @@
 package io.github.shourovrm.rowcraft.document
 
 /** An engine command's parameters as JSON. Pairs whose value is null are left out. */
-fun jsonObject(vararg pairs: Pair<String, Any?>): String = pairs
+fun jsonObject(vararg pairs: Pair<String, Any?>): String = jsonObject(pairs.asList())
+
+fun jsonObject(pairs: List<Pair<String, Any?>>): String = pairs
     .filter { it.second != null }
     .joinToString(",", "{", "}") { (name, value) -> "${jsonString(name)}:${jsonValue(value)}" }
 

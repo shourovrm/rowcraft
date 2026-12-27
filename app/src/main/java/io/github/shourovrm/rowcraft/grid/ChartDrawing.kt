@@ -48,10 +48,10 @@ private fun DrawScope.drawBox(box: ChartPrim.Rect, scale: Float) {
 
 /** The path through flattened `x, y` pairs. */
 private fun path(points: List<Float>, scale: Float) = Path().apply {
-    for ((index, point) in points.chunked(2).filter { it.size == 2 }.withIndex()) {
-        val (x, y) = point
-        if (index == 0) moveTo(x * scale, y * scale) else lineTo(x * scale, y * scale)
-    }
+    if (points.isEmpty()) return@apply
+    val corners = points.map { it * scale }.chunked(2)
+    moveTo(corners.first()[0], corners.first()[1])
+    for ((x, y) in corners.drop(1)) lineTo(x, y)
 }
 
 private fun DrawScope.drawSeries(line: ChartPrim.Line, scale: Float) {

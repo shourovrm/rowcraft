@@ -87,9 +87,8 @@ fun SheetBlock.area(range: CellRange): Area? {
     return Area(across.first, down.first, across.second, down.second)
 }
 
-fun CellRange.contains(cell: CellId): Boolean =
-    cell.row in firstRow.toInt()..lastRow.toInt() &&
-        cell.column in firstCol.toInt()..lastCol.toInt()
+fun CellRange.contains(cell: CellId): Boolean = cell.row in firstRow.toInt()..lastRow.toInt() &&
+    cell.column in firstCol.toInt()..lastCol.toInt()
 
 fun CellId.asRange(): CellRange =
     CellRange(row.toUInt(), column.toUInt(), row.toUInt(), column.toUInt())

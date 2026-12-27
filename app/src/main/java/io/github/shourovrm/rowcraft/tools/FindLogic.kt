@@ -1,6 +1,7 @@
 package io.github.shourovrm.rowcraft.tools
 
 import io.github.shourovrm.rowcraft.document.cellName
+import io.github.shourovrm.rowcraft.document.jsonObject
 import io.github.shourovrm.rowcraft.engine.SheetTab
 
 /** What the find bar holds. */
@@ -43,19 +44,18 @@ fun neighbourHit(hits: List<Hit>, from: Hit, forward: Boolean): Hit? = if (forwa
     hits.lastOrNull { it < from } ?: hits.lastOrNull()
 }
 
-private fun FindQuery.params() = arrayOf(
+private fun FindQuery.params() = listOf(
     "what" to what,
     "matchCase" to matchCase,
     "wholeCell" to wholeCell,
     "within" to if (everySheet) "workbook" else "sheet"
 )
 
-fun findCommand(query: FindQuery): Command = command("edit.find", *query.params(), "all" to true)
+fun findCommand(query: FindQuery): Command =
+    Command("edit.find", jsonObject(query.params() + ("all" to true)))
 
 /** Replaces in the active cell only, or in every match. */
-fun replaceCommand(query: FindQuery, all: Boolean): Command = command(
-    "edit.replace",
-    *query.params(),
-    "with" to query.replacement,
-    "all" to all
-)
+fun replaceCommand(query: FindQuery, all: Boolean): Command {
+    val change = listOf("with" to query.replacement, "all" to all)
+    return Command("edit.replace", jsonObject(query.params() + change))
+}

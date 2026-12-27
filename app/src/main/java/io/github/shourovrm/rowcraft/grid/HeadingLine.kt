@@ -15,10 +15,12 @@ data class HeadingLine(val isRow: Boolean, val index: Int) {
 
     /** Whether [selected] holds this line whole. */
     fun isIn(selected: CellRange, sheet: SheetView): Boolean = if (isRow) {
-        selected.firstCol == 0u && selected.lastCol == sheet.maxCols - 1u &&
+        selected.firstCol == 0u &&
+            selected.lastCol == sheet.maxCols - 1u &&
             index in selected.firstRow.toInt()..selected.lastRow.toInt()
     } else {
-        selected.firstRow == 0u && selected.lastRow == sheet.maxRows - 1u &&
+        selected.firstRow == 0u &&
+            selected.lastRow == sheet.maxRows - 1u &&
             index in selected.firstCol.toInt()..selected.lastCol.toInt()
     }
 }

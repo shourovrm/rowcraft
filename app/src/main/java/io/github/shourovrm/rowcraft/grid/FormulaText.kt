@@ -24,7 +24,7 @@ data class PointedReference(
 )
 
 private const val SHEET = "(?:('(?:[^']|'')+'|[\\p{L}_][\\p{L}\\p{M}\\p{N}_.]*)!)?"
-private const val CELL = "\\$?([A-Za-z]{1,3})\\$?([0-9]{1,7})"
+private const val CELL = "(\\$?[A-Za-z]{1,3}\\$?[0-9]{1,7})"
 private val REFERENCE = Regex(
     "(?<![\\p{L}\\p{N}_.!$])$SHEET$CELL(?::$CELL)?(?![\\p{L}\\p{N}_(!])"
 )
@@ -44,19 +44,22 @@ fun findReferences(text: String): List<FormulaReference> {
 }
 
 private fun reference(match: MatchResult): FormulaReference {
-    val (sheet, column, row, lastColumn, lastRow) = match.destructured
-    val first = CellId(row.toInt() - 1, columnIndex(column))
-    val last = if (lastRow.isEmpty()) {
-        first
-    } else {
-        CellId(lastRow.toInt() - 1, columnIndex(lastColumn))
-    }
+    val (sheet, firstName, lastName) = match.destructured
+    val first = cellOf(firstName)
+    val last = if (lastName.isEmpty()) first else cellOf(lastName)
     return FormulaReference(
         match.range.first,
         match.range.last + 1,
         sheet.removeSurrounding("'").replace("''", "'").ifEmpty { null },
         rangeBetween(first, last)
     )
+}
+
+/** The cell of a name such as `$B$3`. */
+private fun cellOf(name: String): CellId {
+    val plain = name.replace("$", "")
+    val letters = plain.takeWhile { it.isLetter() }
+    return CellId(plain.drop(letters.length).toInt() - 1, columnIndex(letters))
 }
 
 private fun columnIndex(letters: String): Int =

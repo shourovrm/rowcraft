@@ -11,8 +11,10 @@ data class SheetPoint(val x: Double, val y: Double)
 
 /** A block of the sheet, in sheet units. */
 data class Area(val left: Double, val top: Double, val right: Double, val bottom: Double) {
-    fun contains(other: Area): Boolean = other.left >= left && other.top >= top &&
-        other.right <= right && other.bottom <= bottom
+    fun contains(other: Area): Boolean = other.left >= left &&
+        other.top >= top &&
+        other.right <= right &&
+        other.bottom <= bottom
 }
 
 /**

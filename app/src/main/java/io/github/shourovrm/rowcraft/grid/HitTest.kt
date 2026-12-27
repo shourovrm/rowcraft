@@ -144,7 +144,9 @@ private fun Scene.cellAt(at: Offset): Touched {
     val point = layout.sheetPoint(at)
     val cell = block.cellAt(point) ?: return Touched.Nothing
     val area = block.cellArea(cell)
-    val onButton = block.content.cells[cell]?.filterButton == true && area != null &&
-        point.x >= area.right - FILTER_BUTTON && point.y >= area.bottom - FILTER_BUTTON
+    val onButton = block.content.cells[cell]?.filterButton == true &&
+        area != null &&
+        point.x >= area.right - FILTER_BUTTON &&
+        point.y >= area.bottom - FILTER_BUTTON
     return if (onButton) Touched.FilterButton(cell) else Touched.Cell(cell)
 }

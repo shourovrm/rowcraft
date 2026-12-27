@@ -64,11 +64,7 @@ fun GridCanvas(grid: Grid, show: (ToolSheet) -> Unit, modifier: Modifier = Modif
 }
 
 @Composable
-private fun rememberTouches(
-    grid: Grid,
-    show: (ToolSheet) -> Unit,
-    ended: () -> Unit
-): GridTouches {
+private fun rememberTouches(grid: Grid, show: (ToolSheet) -> Unit, ended: () -> Unit): GridTouches {
     val (controller, memory) = grid
     val scope = rememberCoroutineScope()
     val decay = rememberSplineBasedDecay<Float>()

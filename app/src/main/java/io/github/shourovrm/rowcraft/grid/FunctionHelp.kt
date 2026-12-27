@@ -19,6 +19,10 @@ fun parseFunctions(json: String): List<FunctionHelp> {
 }
 
 private val WORD = Regex("(?<![\\p{L}\\p{N}_.!$'])[A-Za-z][A-Za-z0-9.]*$")
+private val QUOTED = Regex("\"[^\"]*(\"|$)")
+
+/** A closing bracket, or an opening one with the function name before it. */
+private val BRACKETS = Regex("([\\p{L}\\p{N}.]*)\\(|\\)")
 private const val MOST_SUGGESTIONS = 20
 
 /** The function name being typed before [caret] of a formula, or `null`. */
@@ -36,14 +40,8 @@ fun suggestions(functions: List<FunctionHelp>, word: String): List<FunctionHelp>
 fun functionAround(text: String, caret: Int): String? {
     if (!text.startsWith("=")) return null
     val open = ArrayDeque<String>()
-    var quoted = false
-    var name = ""
-    for (char in text.take(caret)) {
-        if (char == '"') quoted = !quoted
-        if (quoted) continue
-        if (char == '(') open.addLast(name)
-        if (char == ')') open.removeLastOrNull()
-        name = if (char.isLetterOrDigit() || char == '.') name + char else ""
+    for (bracket in BRACKETS.findAll(text.take(caret).replace(QUOTED, ""))) {
+        if (bracket.value == ")") open.removeLastOrNull() else open.addLast(bracket.groupValues[1])
     }
     return open.lastOrNull { it.isNotEmpty() }
 }
