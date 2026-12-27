@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.engine.CellAt
+import io.github.shourovrm.rowcraft.engine.CellRange
 import io.github.shourovrm.rowcraft.engine.ObjectKind
 import io.github.shourovrm.rowcraft.engine.SheetObject
 import io.github.shourovrm.rowcraft.engine.SheetView
@@ -48,8 +49,32 @@ private fun WorkbookSessionInterface.block(visible: Area): SheetBlock {
         revision = parts.firstOrNull()?.revision ?: 0uL,
         lines = lines,
         content = content(parts),
-        objects = objects().map { placed(it) },
+        objects = placedObjects(),
         bounds = bounds(view, first, last)
+    )
+}
+
+fun WorkbookSessionInterface.placedObjects(): List<PlacedObject> = objects().map { placed(it) }
+
+/** The cells of one part of a printed page, without the buttons and marks for the screen. */
+fun WorkbookSessionInterface.printBlock(cells: CellRange, objects: List<PlacedObject>): SheetBlock {
+    val part = viewport(cells.firstRow, cells.firstCol, cells.lastRow, cells.lastCol, 0f)
+    val printed = part.copy(
+        cells = part.cells.map { it.copy(filterButton = false, comment = false) }
+    )
+    val area = Area(
+        colLeft(cells.firstCol),
+        rowTop(cells.firstRow),
+        colLeft(cells.lastCol + 1u),
+        rowTop(cells.lastRow + 1u)
+    )
+    return SheetBlock(
+        sheet = part.sheet.toInt(),
+        revision = part.revision,
+        lines = BlockLines(part.rows, part.cols),
+        content = content(listOf(printed)),
+        objects = objects,
+        bounds = BlockBounds(Offset.Zero, area, SheetPoint(area.right, area.bottom))
     )
 }
 

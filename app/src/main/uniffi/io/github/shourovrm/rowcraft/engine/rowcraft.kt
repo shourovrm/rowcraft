@@ -711,6 +711,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_pivot_info(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_print_pages(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cond_formats(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_commit(
@@ -822,6 +824,8 @@ internal object UniffiLib {
     external fun uniffi_rowcraft_fn_method_workbooksession_objects(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_pivot_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_print_pages(`ptr`: Long,`fileName`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_cond_formats(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -1046,6 +1050,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_pivot_info() and 0xFFFF) != 30490) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_print_pages() and 0xFFFF) != 10785) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cond_formats() and 0xFFFF) != 21367) {
@@ -1736,6 +1743,11 @@ public interface WorkbookSessionInterface {
     fun `pivotInfo`(): PivotInfo?
     
     /**
+     * The active sheet's pages, as its page setup says. Headers may show `file_name`.
+     */
+    fun `printPages`(`fileName`: kotlin.String): List<PrintPage>
+    
+    /**
      * The conditional formatting rules on the active sheet, in the order `home.manageRules`
      * counts them.
      */
@@ -2269,6 +2281,23 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     UniffiLib.uniffi_rowcraft_fn_method_workbooksession_pivot_info(
         it,
         _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active sheet's pages, as its page setup says. Headers may show `file_name`.
+     */override fun `printPages`(`fileName`: kotlin.String): List<PrintPage> {
+            return FfiConverterSequenceTypePrintPage.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_print_pages(
+        it,
+        
+        FfiConverterString.lower(`fileName`),_status)
 }
     }
     )
@@ -3995,6 +4024,195 @@ public object FfiConverterTypePivotInfo: FfiConverterRustBuffer<PivotInfo> {
             FfiConverterString.write(value.`subtotals`, buf)
             FfiConverterString.write(value.`style`, buf)
             FfiConverterBoolean.write(value.`showHeaders`, buf)
+    }
+}
+
+
+
+/**
+ * Cells and where they go.
+ */
+data class PrintBlock (
+    var `cells`: CellRange
+    , 
+    var `x`: kotlin.Float
+    , 
+    var `y`: kotlin.Float
+    , 
+    var `width`: kotlin.Float
+    , 
+    var `height`: kotlin.Float
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintBlock: FfiConverterRustBuffer<PrintBlock> {
+    override fun read(buf: ByteBuffer): PrintBlock {
+        return PrintBlock(
+            FfiConverterTypeCellRange.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PrintBlock) = (
+            FfiConverterTypeCellRange.allocationSize(value.`cells`) +
+            FfiConverterFloat.allocationSize(value.`x`) +
+            FfiConverterFloat.allocationSize(value.`y`) +
+            FfiConverterFloat.allocationSize(value.`width`) +
+            FfiConverterFloat.allocationSize(value.`height`)
+    )
+
+    override fun write(value: PrintBlock, buf: ByteBuffer) {
+            FfiConverterTypeCellRange.write(value.`cells`, buf)
+            FfiConverterFloat.write(value.`x`, buf)
+            FfiConverterFloat.write(value.`y`, buf)
+            FfiConverterFloat.write(value.`width`, buf)
+            FfiConverterFloat.write(value.`height`, buf)
+    }
+}
+
+
+
+/**
+ * One printed page. Its measures are in points, from the page's top left corner.
+ */
+data class PrintPage (
+    var `width`: kotlin.Float
+    , 
+    var `height`: kotlin.Float
+    , 
+    /**
+     * The points a sheet unit takes.
+     */
+    var `scale`: kotlin.Float
+    , 
+    var `gridlines`: kotlin.Boolean
+    , 
+    /**
+     * The page's own cells, and the heading rows and columns repeated beside them.
+     */
+    var `blocks`: List<PrintBlock>
+    , 
+    var `texts`: List<PrintText>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintPage: FfiConverterRustBuffer<PrintPage> {
+    override fun read(buf: ByteBuffer): PrintPage {
+        return PrintPage(
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterSequenceTypePrintBlock.read(buf),
+            FfiConverterSequenceTypePrintText.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PrintPage) = (
+            FfiConverterFloat.allocationSize(value.`width`) +
+            FfiConverterFloat.allocationSize(value.`height`) +
+            FfiConverterFloat.allocationSize(value.`scale`) +
+            FfiConverterBoolean.allocationSize(value.`gridlines`) +
+            FfiConverterSequenceTypePrintBlock.allocationSize(value.`blocks`) +
+            FfiConverterSequenceTypePrintText.allocationSize(value.`texts`)
+    )
+
+    override fun write(value: PrintPage, buf: ByteBuffer) {
+            FfiConverterFloat.write(value.`width`, buf)
+            FfiConverterFloat.write(value.`height`, buf)
+            FfiConverterFloat.write(value.`scale`, buf)
+            FfiConverterBoolean.write(value.`gridlines`, buf)
+            FfiConverterSequenceTypePrintBlock.write(value.`blocks`, buf)
+            FfiConverterSequenceTypePrintText.write(value.`texts`, buf)
+    }
+}
+
+
+
+/**
+ * A line of the page's header or footer; `y` is its baseline.
+ */
+data class PrintText (
+    var `text`: kotlin.String
+    , 
+    var `x`: kotlin.Float
+    , 
+    var `y`: kotlin.Float
+    , 
+    var `across`: TextAnchor
+    , 
+    var `size`: kotlin.Float
+    , 
+    var `bold`: kotlin.Boolean
+    , 
+    var `italic`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintText: FfiConverterRustBuffer<PrintText> {
+    override fun read(buf: ByteBuffer): PrintText {
+        return PrintText(
+            FfiConverterString.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterTypeTextAnchor.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PrintText) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterFloat.allocationSize(value.`x`) +
+            FfiConverterFloat.allocationSize(value.`y`) +
+            FfiConverterTypeTextAnchor.allocationSize(value.`across`) +
+            FfiConverterFloat.allocationSize(value.`size`) +
+            FfiConverterBoolean.allocationSize(value.`bold`) +
+            FfiConverterBoolean.allocationSize(value.`italic`)
+    )
+
+    override fun write(value: PrintText, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterFloat.write(value.`x`, buf)
+            FfiConverterFloat.write(value.`y`, buf)
+            FfiConverterTypeTextAnchor.write(value.`across`, buf)
+            FfiConverterFloat.write(value.`size`, buf)
+            FfiConverterBoolean.write(value.`bold`, buf)
+            FfiConverterBoolean.write(value.`italic`, buf)
     }
 }
 
@@ -6651,6 +6869,90 @@ public object FfiConverterSequenceTypeOutlineGroupView: FfiConverterRustBuffer<L
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeOutlineGroupView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypePrintBlock: FfiConverterRustBuffer<List<PrintBlock>> {
+    override fun read(buf: ByteBuffer): List<PrintBlock> {
+        val len = buf.getInt()
+        return List<PrintBlock>(len) {
+            FfiConverterTypePrintBlock.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<PrintBlock>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypePrintBlock.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<PrintBlock>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypePrintBlock.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypePrintPage: FfiConverterRustBuffer<List<PrintPage>> {
+    override fun read(buf: ByteBuffer): List<PrintPage> {
+        val len = buf.getInt()
+        return List<PrintPage>(len) {
+            FfiConverterTypePrintPage.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<PrintPage>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypePrintPage.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<PrintPage>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypePrintPage.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypePrintText: FfiConverterRustBuffer<List<PrintText>> {
+    override fun read(buf: ByteBuffer): List<PrintText> {
+        val len = buf.getInt()
+        return List<PrintText>(len) {
+            FfiConverterTypePrintText.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<PrintText>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypePrintText.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<PrintText>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypePrintText.write(it, buf)
         }
     }
 }

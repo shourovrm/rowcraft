@@ -95,16 +95,19 @@ private fun DrawScope.drawDot(dot: ChartPrim.Circle, scale: Float) {
     }
 }
 
+val TextAnchor.paintAlign: Paint.Align
+    get() = when (this) {
+        TextAnchor.START -> Paint.Align.LEFT
+        TextAnchor.MIDDLE -> Paint.Align.CENTER
+        TextAnchor.END -> Paint.Align.RIGHT
+    }
+
 private fun DrawScope.drawLabel(label: ChartPrim.Text, scale: Float) {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.color = label.color
     paint.textSize = label.size * scale
     if (label.bold) paint.typeface = Typeface.DEFAULT_BOLD
-    paint.textAlign = when (label.across) {
-        TextAnchor.START -> Paint.Align.LEFT
-        TextAnchor.MIDDLE -> Paint.Align.CENTER
-        TextAnchor.END -> Paint.Align.RIGHT
-    }
+    paint.textAlign = label.across.paintAlign
     val x = label.x * scale
     val y = label.y * scale
     val baseline = y - when (label.down) {

@@ -2,7 +2,6 @@ package io.github.shourovrm.rowcraft.app
 
 import android.content.Context
 import io.github.shourovrm.rowcraft.R
-import io.github.shourovrm.rowcraft.document.jsonObject
 import io.github.shourovrm.rowcraft.files.CSV_MIME
 import io.github.shourovrm.rowcraft.files.FileAccess
 import io.github.shourovrm.rowcraft.files.PDF_MIME
@@ -13,6 +12,7 @@ import io.github.shourovrm.rowcraft.files.saveName
 import io.github.shourovrm.rowcraft.files.shareFile
 import io.github.shourovrm.rowcraft.files.shareFolder
 import io.github.shourovrm.rowcraft.files.withExtension
+import io.github.shourovrm.rowcraft.grid.writePdf
 import java.io.File
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -76,13 +76,11 @@ class Exporting(
         }
     }
 
-    /** The engine writes the PDF itself, as each sheet's page setup says. */
+    /** The sheet on the screen, on the pages its page setup asks for. */
     private suspend fun pdf(folder: File, name: String): File {
         folder.mkdirs()
         val file = File(folder, withExtension(name, "pdf").replace('/', '-'))
-        workspace.await().controller.query {
-            execute("file.exportPdf", jsonObject("path" to file.path))
-        }
+        workspace.await().controller.read { file.outputStream().use { writePdf(name, it) } }
         return file
     }
 }

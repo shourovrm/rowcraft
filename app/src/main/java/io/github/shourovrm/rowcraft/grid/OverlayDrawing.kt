@@ -55,7 +55,7 @@ fun DrawScope.drawOverlay(overlay: Overlay) {
     }
 }
 
-private fun DrawScope.drawObjects(drawing: PaneDrawing) {
+fun DrawScope.drawObjects(drawing: PaneDrawing) {
     for (placed in drawing.block.objects) {
         val box = drawing.pane.rect(placed.area)
         if (!box.overlaps(drawing.pane.clip)) continue

@@ -16,6 +16,7 @@ import io.github.shourovrm.rowcraft.engine.EntryAlert
 import io.github.shourovrm.rowcraft.engine.FilterValue
 import io.github.shourovrm.rowcraft.engine.FitText
 import io.github.shourovrm.rowcraft.engine.PivotInfo
+import io.github.shourovrm.rowcraft.engine.PrintPage
 import io.github.shourovrm.rowcraft.engine.RuleItem
 import io.github.shourovrm.rowcraft.engine.SelectionStats
 import io.github.shourovrm.rowcraft.engine.SelectionView
@@ -195,6 +196,8 @@ open class FakeSession : WorkbookSessionInterface {
     }
 
     override fun cellText(sheet: UInt, row: UInt, column: UInt): String = notFaked()
+
+    override fun printPages(fileName: String): List<PrintPage> = emptyList()
 
     override fun exportBytes(name: String): ByteArray = "$name $revision".toByteArray()
 

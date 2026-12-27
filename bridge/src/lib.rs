@@ -17,6 +17,7 @@ mod grid;
 mod look;
 mod objects;
 mod pivots;
+mod print;
 mod rules;
 mod selection;
 mod session;

@@ -125,3 +125,16 @@ fn commands_run_together_are_one_undo_step() {
     assert!(session.execute_together(vec![first, call("chart.set", "{}")]).is_err());
     assert_eq!(session.cell_text(0, 0, 0).unwrap(), "");
 }
+
+#[test]
+fn printed_pages_repeat_the_heading_row_and_number_themselves() {
+    let session = typed(&[("A1", "Name"), ("A200", "last")]);
+    run(&session, "pageLayout.pageSetup", r#"{"titleRows": "1:1", "footer": "&RPage &P of &N, &F"}"#);
+    let pages = session.print_pages("sales.xlsx".into());
+    assert!(pages.len() > 1);
+    let second = &pages[1];
+    assert_eq!((second.blocks[0].cells.first_row, second.blocks[0].cells.last_row), (0, 0));
+    assert_eq!(second.blocks[1].cells.first_row, pages[0].blocks[0].cells.last_row + 1);
+    assert!((second.blocks[1].y - second.blocks[0].y - second.blocks[0].height).abs() < 0.01);
+    assert_eq!(second.texts[0].text, format!("Page 2 of {}, sales.xlsx", pages.len()));
+}

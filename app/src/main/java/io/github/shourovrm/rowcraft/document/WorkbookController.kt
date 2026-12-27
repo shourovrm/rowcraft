@@ -73,7 +73,7 @@ class WorkbookController(
         withContext(threads.engine) { session.block() }
 
     /** Reads the grid without waiting for the engine: only `viewport`, `sheetView`, `objects`,
-     * `chartPrims`, `imageBytes`, `cellAt`, `rowTop`, `colLeft` and `exportBytes`. */
+     * `chartPrims`, `imageBytes`, `cellAt`, `rowTop`, `colLeft`, `printPages` and `exportBytes`. */
     suspend fun <T> read(block: WorkbookSessionInterface.() -> T): T =
         withContext(threads.grid) { session.block() }
 
