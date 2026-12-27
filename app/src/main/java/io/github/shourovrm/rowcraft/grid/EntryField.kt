@@ -45,6 +45,7 @@ import io.github.shourovrm.rowcraft.document.AfterEntry
 import io.github.shourovrm.rowcraft.document.CellEntry
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.document.WorkbookState
+import kotlinx.coroutines.Dispatchers
 
 private data class CellContent(val cell: CellId, val formula: String)
 
@@ -53,7 +54,7 @@ private data class CellContent(val cell: CellId, val formula: String)
 fun EntryField(grid: Grid, state: WorkbookState, modifier: Modifier = Modifier) {
     val (controller, memory) = grid
     val typing = memory.typing
-    val entry by controller.entries.open.collectAsStateWithLifecycle()
+    val entry by currentEntry(controller)
     val active = CellId(state.selection.activeRow.toInt(), state.selection.activeCol.toInt())
     val cell = typing.tapped ?: active
     val content = CellContent(cell, state.selection.formula)
@@ -84,10 +85,18 @@ fun EntryField(grid: Grid, state: WorkbookState, modifier: Modifier = Modifier) 
         ),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         visualTransformation = referenceColoring,
-        keyboardOptions = keyboardOptions(typing.numbers, value.text.startsWith("=")),
+        keyboardOptions = keyboardOptions(typing.numbers),
         keyboardActions = doneAction(controller, typing)
     )
 }
+
+/**
+ * The open entry, without the frame's delay other readers have: a letter typed before the field had
+ * the last one back would put older text into it.
+ */
+@Composable
+private fun currentEntry(controller: WorkbookController) =
+    controller.entries.open.collectAsStateWithLifecycle(context = Dispatchers.Main.immediate)
 
 /** The cell's content as the field holds it until an entry opens. */
 @Composable
@@ -142,8 +151,12 @@ private fun TextFieldValue.following(entry: CellEntry): TextFieldValue =
         TextFieldValue(entry.text, TextRange(entry.caret.coerceIn(0, entry.text.length)))
     }
 
-private fun keyboardOptions(numbers: Boolean, formula: Boolean) = KeyboardOptions(
-    autoCorrectEnabled = !formula && !numbers,
+/**
+ * Autocorrection would change names and codes. These must not depend on the text: new options
+ * restart the keyboard, which loses the letters typed meanwhile.
+ */
+private fun keyboardOptions(numbers: Boolean) = KeyboardOptions(
+    autoCorrectEnabled = false,
     keyboardType = if (numbers) KeyboardType.Decimal else KeyboardType.Text,
     imeAction = ImeAction.Done
 )
