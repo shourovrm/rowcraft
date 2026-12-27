@@ -12,10 +12,15 @@ class GridGestures(
 ) {
     private val axis = ScrollAxis()
 
+    /** What the finger last went down on, if it does not drag. */
+    private var pressed: Touched = Touched.Nothing
+
     /** A finger went down at [at]. */
     fun down(controller: WorkbookController, at: Offset): Touched {
         axis.release()
-        return memory.scene(controller)?.touched(at) ?: Touched.Nothing
+        val scene = memory.scene(controller)
+        pressed = scene?.pressed(at) ?: Touched.Nothing
+        return scene?.handleAt(at) ?: pressed
     }
 
     /** [velocity] is the finger's speed, which a scroll that ends goes on with. */
@@ -27,7 +32,7 @@ class GridGestures(
             is Gesture.HandleMove -> if (touched is Touched.Handle) drags.move(touched, gesture.at)
             Gesture.HandleEnd -> drags.end()
             Gesture.PinchEnd -> axis.release()
-            is Gesture.Press -> press(gesture, touched)
+            is Gesture.Press -> press(gesture)
         }
     }
 
@@ -36,11 +41,11 @@ class GridGestures(
         memory.view = memory.view.zoomedBy(pinch.factor, pinch.focus - memory.header)
     }
 
-    private fun press(press: Gesture.Press, touched: Touched) {
+    private fun press(press: Gesture.Press) {
         when (press) {
-            is Gesture.Tap -> presses.tap(touched)
-            is Gesture.DoubleTap -> presses.doubleTap(touched)
-            is Gesture.LongPress -> presses.longPress(touched, press.at)
+            is Gesture.Tap -> presses.tap(pressed)
+            is Gesture.DoubleTap -> presses.doubleTap(pressed)
+            is Gesture.LongPress -> presses.longPress(pressed, press.at)
         }
     }
 }

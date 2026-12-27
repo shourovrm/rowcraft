@@ -58,10 +58,12 @@ data class OutlineScene(
     val level: Float = 1f
 )
 
-fun Scene.touched(at: Offset): Touched =
-    handleAt(at) ?: arrowAt(at) ?: outlineAt(at) ?: headingAt(at) ?: chartAt(at) ?: cellAt(at)
+/** What a tap at [at] is for. Round handles take only drags: they lie over cells and buttons. */
+fun Scene.pressed(at: Offset): Touched =
+    arrowAt(at) ?: outlineAt(at) ?: headingAt(at) ?: chartAt(at) ?: cellAt(at)
 
-private fun Scene.handleAt(at: Offset): Touched? {
+/** The round handle a drag from [at] moves. */
+fun Scene.handleAt(at: Offset): Touched.Handle? {
     val reach = HANDLE_REACH_DP * layout.view.density
     return handles.lastOrNull { (it.at - at).getDistance() <= reach }?.touched
 }

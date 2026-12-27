@@ -140,6 +140,17 @@ class GridGesturesTest {
     }
 
     @Test
+    fun `a tap beside the selection's handle selects the cell there`() = runTest {
+        val finger = finger()
+        val besideTheCorner = HEADER + Offset(68f, 24f)
+        assertNotNull(memory.scene(finger.controller)?.handleAt(besideTheCorner))
+        finger.tap(besideTheCorner)
+        runCurrent()
+        assertEquals(1u, session.row)
+        assertEquals(1u, session.column)
+    }
+
+    @Test
     fun `a tap on another cell saves the entry and selects that cell`() = runTest {
         val finger = finger()
         finger.controller.entries.type(CellEntry(0, 0, 0, "5"))
