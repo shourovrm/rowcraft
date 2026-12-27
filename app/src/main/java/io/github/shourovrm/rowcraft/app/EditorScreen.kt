@@ -64,8 +64,9 @@ private fun EditorBody(editor: Editor, modifier: Modifier) {
         if (panels.finding) FindBar(controller, { panels.finding = false })
         FormulaBar(controller)
         GridPane(controller, { panels.sheet = it }, Modifier.weight(1f))
-        if (editing) EditingToolbar(controller, { panels.sheet = it })
-        SheetTabs(controller, { panels.sheet = it })
+        // Find and the keyboard leave too little of the sheet to spare room for these.
+        if (editing && !panels.finding) EditingToolbar(controller, { panels.sheet = it })
+        if (!panels.finding) SheetTabs(controller, { panels.sheet = it })
     }
 }
 

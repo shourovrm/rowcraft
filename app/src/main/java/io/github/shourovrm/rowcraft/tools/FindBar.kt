@@ -3,6 +3,7 @@ package io.github.shourovrm.rowcraft.tools
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
@@ -41,7 +42,9 @@ fun FindBar(controller: WorkbookController, close: () -> Unit, modifier: Modifie
         Column(Modifier.padding(horizontal = 8.dp)) {
             QueryRow(search, close)
             OptionRow(search)
-            StatusRow(search)
+            search.status?.let {
+                Text(stringResource(it.message, it.first, it.second), Modifier.padding(8.dp))
+            }
             if (editing) ReplaceRow(search)
         }
     }
@@ -89,22 +92,19 @@ private fun OptionRow(search: FindSearch) {
             onClick = { search.query = query.copy(everySheet = !query.everySheet) },
             label = { Text(stringResource(R.string.tool_every_sheet)) }
         )
+        Spacer(Modifier.weight(1f))
+        StepButtons(search)
     }
 }
 
 @Composable
-private fun StatusRow(search: FindSearch) {
+private fun StepButtons(search: FindSearch) {
     val ready = search.query.what.isNotEmpty()
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        val status = search.status
-        val text = status?.let { stringResource(it.message, it.first, it.second) }
-        Text(text.orEmpty(), Modifier.weight(1f).padding(start = 8.dp))
-        IconButton(onClick = { search.step(forward = false) }, enabled = ready) {
-            Icon(painterResource(R.drawable.ic_tool_up), stringResource(R.string.tool_previous))
-        }
-        IconButton(onClick = { search.step(forward = true) }, enabled = ready) {
-            Icon(painterResource(R.drawable.ic_tool_down), stringResource(R.string.tool_next))
-        }
+    IconButton(onClick = { search.step(forward = false) }, enabled = ready) {
+        Icon(painterResource(R.drawable.ic_tool_up), stringResource(R.string.tool_previous))
+    }
+    IconButton(onClick = { search.step(forward = true) }, enabled = ready) {
+        Icon(painterResource(R.drawable.ic_tool_down), stringResource(R.string.tool_next))
     }
 }
 
