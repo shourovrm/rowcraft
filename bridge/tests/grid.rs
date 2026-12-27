@@ -138,3 +138,12 @@ fn printed_pages_repeat_the_heading_row_and_number_themselves() {
     assert!((second.blocks[1].y - second.blocks[0].y - second.blocks[0].height).abs() < 0.01);
     assert_eq!(second.texts[0].text, format!("Page 2 of {}, sales.xlsx", pages.len()));
 }
+
+#[test]
+fn a_frozen_session_keeps_what_the_workbook_held() {
+    let session = typed(&[("A1", "before")]);
+    let frozen = session.frozen();
+    run(&session, "cell.set", r#"{"cell": "A1", "input": "after"}"#);
+    assert_eq!(frozen.viewport(0, 0, 0, 0, 7.0).cells[0].text, "before");
+    assert_eq!(session.viewport(0, 0, 0, 0, 7.0).cells[0].text, "after");
+}

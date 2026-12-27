@@ -29,6 +29,7 @@ import io.github.shourovrm.rowcraft.engine.ValidationRule
 import io.github.shourovrm.rowcraft.engine.ValidationView
 import io.github.shourovrm.rowcraft.engine.Viewport
 import io.github.shourovrm.rowcraft.engine.WorkbookInfo
+import io.github.shourovrm.rowcraft.engine.WorkbookSession
 import io.github.shourovrm.rowcraft.engine.WorkbookSessionInterface
 
 /** A workbook in memory, in place of the engine. Tests override what they need beyond this. */
@@ -196,6 +197,8 @@ open class FakeSession : WorkbookSessionInterface {
     }
 
     override fun cellText(sheet: UInt, row: UInt, column: UInt): String = notFaked()
+
+    override fun frozen(): WorkbookSession = notFaked()
 
     override fun printPages(fileName: String): List<PrintPage> = emptyList()
 

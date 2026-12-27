@@ -731,6 +731,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_execute_together(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_frozen(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cell_at(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_col_left(
@@ -845,6 +847,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_execute_together(`ptr`: Long,`commands`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_rowcraft_fn_method_workbooksession_frozen(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_at(`ptr`: Long,`x`: Double,`y`: Double,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_col_left(`ptr`: Long,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
@@ -1080,6 +1084,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_execute_together() and 0xFFFF) != 23976) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_frozen() and 0xFFFF) != 39662) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_at() and 0xFFFF) != 30483) {
@@ -1796,6 +1803,11 @@ public interface WorkbookSessionInterface {
     fun `executeTogether`(`commands`: List<CommandCall>)
     
     /**
+     * A session for reading the grid as it is now, whatever changes in this one afterwards.
+     */
+    fun `frozen`(): WorkbookSession
+    
+    /**
      * The cell under the point (`x`, `y`), from the sheet's top left corner.
      */
     fun `cellAt`(`x`: kotlin.Double, `y`: kotlin.Double): CellAt
@@ -2463,6 +2475,22 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
 }
     }
     
+    
+
+    
+    /**
+     * A session for reading the grid as it is now, whatever changes in this one afterwards.
+     */override fun `frozen`(): WorkbookSession {
+            return FfiConverterTypeWorkbookSession.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_frozen(
+        it,
+        _status)
+}
+    }
+    )
+    }
     
 
     

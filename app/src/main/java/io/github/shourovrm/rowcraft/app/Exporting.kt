@@ -80,7 +80,11 @@ class Exporting(
     private suspend fun pdf(folder: File, name: String): File {
         folder.mkdirs()
         val file = File(folder, withExtension(name, "pdf").replace('/', '-'))
-        workspace.await().controller.read { file.outputStream().use { writePdf(name, it) } }
+        // Many pages take a while; the grid's thread must stay free to save recovery copies.
+        val sheet = workspace.await().controller.read { frozen() }
+        withContext(Dispatchers.Default) {
+            sheet.use { file.outputStream().use { stream -> sheet.writePdf(name, stream) } }
+        }
         return file
     }
 }

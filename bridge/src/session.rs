@@ -86,6 +86,11 @@ impl WorkbookSession {
         Arc::new(created)
     }
 
+    /// A session for reading the grid as it is now, whatever changes in this one afterwards.
+    pub fn frozen(&self) -> Arc<Self> {
+        Arc::new(Self { session: Mutex::new(Session::new()), published: Mutex::new(self.snapshot()) })
+    }
+
     /// Run the engine command `id` with `params`, a JSON object. Returns its result as JSON.
     pub fn execute(&self, id: String, params: String) -> Result<String, EngineError> {
         let params: Value = serde_json::from_str(&params).map_err(|error| EngineError::Command(format!("{id}: not JSON: {error}")))?;
