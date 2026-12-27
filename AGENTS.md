@@ -19,6 +19,10 @@ bridge/    Rust crate over the engine; its exported functions are the app's only
 bindgen/   generates the Kotlin bindings
 app/       the Android app; under app/src/main/java/io/github/shourovrm/rowcraft/:
   app/       start screen
+  document/  the controller every screen uses to reach the engine, and typing into cells
+  files/     opening, saving, recovery copies and recent files
+  grid/      the sheet: drawing, touch, selection, the formula bar
+  tools/     toolbar, sheet tabs, and the sheets for formatting, data, comments and charts
   theme/     colours (values come from res/values/colors.xml and values-night)
 app/src/main/uniffi/  generated bindings, committed; never edited by hand
 docs/      scope, touch rules, and what WriteCraft taught us
@@ -31,8 +35,8 @@ A new file goes in the directory whose role matches; a new directory is asked fo
 - When the engine needs a change, make a fork as WriteCraft did: one branch per engine release with
   our few commits on top, and pin to a commit of that branch.
 - The engine calculates, reads and writes workbooks. It does not draw the grid: the app does.
-- `WorkbookSession.execute` runs any engine command by its id; the ids are in
-  `crates/engine/src/catalog.rs` of GridCraft.
+- `WorkbookSession.execute` runs any engine command by its id; ids and parameters are in
+  `docs/engine-commands.txt`.
 - Sheets, rows and columns count from 0 in the bridge; engine commands take `A1` names.
 - User text lives in string resources.
 

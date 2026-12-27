@@ -677,15 +677,87 @@ internal object IntegrityCheckingUniffiLib {
     internal fun ensureInitialized() = Unit
     external fun uniffi_rowcraft_checksum_func_engine_version(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_comment(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_comments(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_link(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_set_author(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_filter_column(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_cell_format(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_color_choices(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_fit_texts(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_format_preview(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_theme_fonts(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_cell_picture(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_viewport(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_chart_info(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_chart_prims(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_image_bytes(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_objects(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_pivot_info(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_cond_formats(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_commit(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_select(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_select_range(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_selection(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_selection_stats(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_disabled_reason(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_execute(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_cell_at(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_col_left(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_row_top(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_sheet_view(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_table_cards(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_table_info(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_check_entry(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_validation(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_validation_rule(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_activate_sheet(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cell_text(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_export_bytes(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_info(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_new_workbook(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_open(
     ): Int
-    external fun uniffi_rowcraft_checksum_method_workbooksession_sheet_names(
-    ): Int
-    external fun uniffi_rowcraft_checksum_method_workbooksession_xlsx_bytes(
+    external fun uniffi_rowcraft_checksum_method_workbooksession_save_bytes(
     ): Int
     external fun uniffi_rowcraft_checksum_constructor_workbooksession_new(
     ): Int
@@ -715,15 +787,87 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_rowcraft_fn_constructor_workbooksession_new(uniffi_out_err: UniffiRustCallStatus, 
     ): Long
+    external fun uniffi_rowcraft_fn_method_workbooksession_comment(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_comments(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_link(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_set_author(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
+    external fun uniffi_rowcraft_fn_method_workbooksession_filter_column(`ptr`: Long,`row`: Int,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_cell_format(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_color_choices(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_fit_texts(`ptr`: Long,`firstCol`: Int,`lastCol`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_format_preview(`ptr`: Long,`code`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_theme_fonts(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_cell_picture(`ptr`: Long,`row`: Int,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_viewport(`ptr`: Long,`firstRow`: Int,`firstCol`: Int,`lastRow`: Int,`lastCol`: Int,`digitWidth`: Float,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_chart_info(`ptr`: Long,`id`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_chart_prims(`ptr`: Long,`index`: Int,`width`: Float,`height`: Float,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_image_bytes(`ptr`: Long,`index`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_objects(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_pivot_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_cond_formats(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_commit(`ptr`: Long,`input`: RustBuffer.ByValue,`then`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_select(`ptr`: Long,`row`: Int,`col`: Int,`extend`: Byte,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_select_range(`ptr`: Long,`range`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_selection(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_selection_stats(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_disabled_reason(`ptr`: Long,`id`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_execute(`ptr`: Long,`id`: RustBuffer.ByValue,`params`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_cell_at(`ptr`: Long,`x`: Double,`y`: Double,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_col_left(`ptr`: Long,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): Double
+    external fun uniffi_rowcraft_fn_method_workbooksession_row_top(`ptr`: Long,`row`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): Double
+    external fun uniffi_rowcraft_fn_method_workbooksession_sheet_view(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_table_cards(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_table_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_check_entry(`ptr`: Long,`input`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_validation(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_validation_rule(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_activate_sheet(`ptr`: Long,`index`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_text(`ptr`: Long,`sheet`: Int,`row`: Int,`column`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_export_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_new_workbook(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_open(`ptr`: Long,`path`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_rowcraft_fn_method_workbooksession_sheet_names(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
-    ): RustBuffer.ByValue
-    external fun uniffi_rowcraft_fn_method_workbooksession_xlsx_bytes(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_rowcraft_fn_method_workbooksession_save_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_func_engine_version(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -849,19 +993,127 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_func_engine_version() and 0xFFFF) != 5256) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_comment() and 0xFFFF) != 59933) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_comments() and 0xFFFF) != 25507) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_link() and 0xFFFF) != 40527) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_set_author() and 0xFFFF) != 11280) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_filter_column() and 0xFFFF) != 32211) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_format() and 0xFFFF) != 62775) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_color_choices() and 0xFFFF) != 4361) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_fit_texts() and 0xFFFF) != 28482) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_format_preview() and 0xFFFF) != 46953) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_theme_fonts() and 0xFFFF) != 9187) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_picture() and 0xFFFF) != 3206) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_viewport() and 0xFFFF) != 31358) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_chart_info() and 0xFFFF) != 4690) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_chart_prims() and 0xFFFF) != 7488) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_image_bytes() and 0xFFFF) != 42208) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_objects() and 0xFFFF) != 20051) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_pivot_info() and 0xFFFF) != 30490) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cond_formats() and 0xFFFF) != 21367) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_commit() and 0xFFFF) != 54210) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_select() and 0xFFFF) != 54434) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_select_range() and 0xFFFF) != 8150) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_selection() and 0xFFFF) != 27710) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_selection_stats() and 0xFFFF) != 11884) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_disabled_reason() and 0xFFFF) != 34708) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_execute() and 0xFFFF) != 36949) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_at() and 0xFFFF) != 30483) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_col_left() and 0xFFFF) != 40520) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_row_top() and 0xFFFF) != 40744) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_sheet_view() and 0xFFFF) != 22485) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_table_cards() and 0xFFFF) != 8081) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_table_info() and 0xFFFF) != 23126) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_check_entry() and 0xFFFF) != 4976) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_validation() and 0xFFFF) != 2134) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_validation_rule() and 0xFFFF) != 35785) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_activate_sheet() and 0xFFFF) != 40889) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_text() and 0xFFFF) != 35221) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_export_bytes() and 0xFFFF) != 49342) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_info() and 0xFFFF) != 55852) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_new_workbook() and 0xFFFF) != 1439) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_open() and 0xFFFF) != 24587) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_sheet_names() and 0xFFFF) != 42718) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_xlsx_bytes() and 0xFFFF) != 17210) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_save_bytes() and 0xFFFF) != 242) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_constructor_workbooksession_new() and 0xFFFF) != 22337) {
@@ -1027,6 +1279,56 @@ private class JavaLangRefCleanable(
 /**
  * @suppress
  */
+public object FfiConverterUByte: FfiConverter<UByte, Byte> {
+    override fun lift(value: Byte): UByte {
+        return value.toUByte()
+    }
+
+    fun lift(value: Int): UByte {
+        return value.toUByte()
+    }
+
+    override fun read(buf: ByteBuffer): UByte {
+        return lift(buf.get())
+    }
+
+    override fun lower(value: UByte): Byte {
+        return value.toByte()
+    }
+
+    override fun allocationSize(value: UByte) = 1UL
+
+    override fun write(value: UByte, buf: ByteBuffer) {
+        buf.put(value.toByte())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterShort: FfiConverter<Short, Short> {
+    override fun lift(value: Short): Short {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Short {
+        return buf.getShort()
+    }
+
+    override fun lower(value: Short): Short {
+        return value
+    }
+
+    override fun allocationSize(value: Short) = 2UL
+
+    override fun write(value: Short, buf: ByteBuffer) {
+        buf.putShort(value)
+    }
+}
+
+/**
+ * @suppress
+ */
 public object FfiConverterUInt: FfiConverter<UInt, Int> {
     override fun lift(value: Int): UInt {
         return value.toUInt()
@@ -1044,6 +1346,121 @@ public object FfiConverterUInt: FfiConverter<UInt, Int> {
 
     override fun write(value: UInt, buf: ByteBuffer) {
         buf.putInt(value.toInt())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterInt: FfiConverter<Int, Int> {
+    override fun lift(value: Int): Int {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Int {
+        return buf.getInt()
+    }
+
+    override fun lower(value: Int): Int {
+        return value
+    }
+
+    override fun allocationSize(value: Int) = 4UL
+
+    override fun write(value: Int, buf: ByteBuffer) {
+        buf.putInt(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterULong: FfiConverter<ULong, Long> {
+    override fun lift(value: Long): ULong {
+        return value.toULong()
+    }
+
+    override fun read(buf: ByteBuffer): ULong {
+        return lift(buf.getLong())
+    }
+
+    override fun lower(value: ULong): Long {
+        return value.toLong()
+    }
+
+    override fun allocationSize(value: ULong) = 8UL
+
+    override fun write(value: ULong, buf: ByteBuffer) {
+        buf.putLong(value.toLong())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterFloat: FfiConverter<Float, Float> {
+    override fun lift(value: Float): Float {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Float {
+        return buf.getFloat()
+    }
+
+    override fun lower(value: Float): Float {
+        return value
+    }
+
+    override fun allocationSize(value: Float) = 4UL
+
+    override fun write(value: Float, buf: ByteBuffer) {
+        buf.putFloat(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterDouble: FfiConverter<Double, Double> {
+    override fun lift(value: Double): Double {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Double {
+        return buf.getDouble()
+    }
+
+    override fun lower(value: Double): Double {
+        return value
+    }
+
+    override fun allocationSize(value: Double) = 8UL
+
+    override fun write(value: Double, buf: ByteBuffer) {
+        buf.putDouble(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterBoolean: FfiConverter<Boolean, Byte> {
+    override fun lift(value: Byte): Boolean {
+        return value.toInt() != 0
+    }
+
+    override fun read(buf: ByteBuffer): Boolean {
+        return lift(buf.get())
+    }
+
+    override fun lower(value: Boolean): Byte {
+        return if (value) 1.toByte() else 0.toByte()
+    }
+
+    override fun allocationSize(value: Boolean) = 1UL
+
+    override fun write(value: Boolean, buf: ByteBuffer) {
+        buf.put(lower(value))
     }
 }
 
@@ -1222,9 +1639,188 @@ public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
 public interface WorkbookSessionInterface {
     
     /**
+     * The note or comment thread on the active cell, if any.
+     */
+    fun `comment`(): CommentView?
+    
+    /**
+     * The comments and notes on the active sheet, in reading order (row by row).
+     */
+    fun `comments`(): List<CommentItem>
+    
+    /**
+     * Where the link in the active cell goes, if it has one.
+     */
+    fun `link`(): kotlin.String?
+    
+    /**
+     * The name comments are signed with.
+     */
+    fun `setAuthor`(`name`: kotlin.String)
+    
+    /**
+     * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
+     * for its filter list. A table gets its filter when it is first asked for.
+     */
+    fun `filterColumn`(`row`: kotlin.UInt, `col`: kotlin.UInt): List<FilterValue>
+    
+    /**
+     * The active cell's font, alignment and number format.
+     */
+    fun `cellFormat`(): CellFormat
+    
+    /**
+     * The colours the colour menus offer, from the workbook's theme.
+     */
+    fun `colorChoices`(): ColorChoices
+    
+    /**
+     * The lines of text in columns `first_col..=last_col` of the active sheet, for autofit to
+     * measure (merged cells are left out, as autofit leaves them).
+     */
+    fun `fitTexts`(`firstCol`: kotlin.UInt, `lastCol`: kotlin.UInt): List<FitText>
+    
+    /**
+     * The active cell's value as number format `code` shows it: the Custom format's sample.
+     */
+    fun `formatPreview`(`code`: kotlin.String): kotlin.String
+    
+    /**
+     * The workbook theme's fonts: headings, then body.
+     */
+    fun `themeFonts`(): List<kotlin.String>
+    
+    /**
+     * The encoded bytes (PNG, JPEG…) of the picture placed in cell (`row`, `col`) of the active sheet.
+     */
+    fun `cellPicture`(`row`: kotlin.UInt, `col`: kotlin.UInt): kotlin.ByteArray?
+    
+    /**
+     * The rows `first_row..=last_row` and columns `first_col..=last_col` of the active sheet as
+     * the grid draws them. `digit_width` is the default font's digit width in sheet units at
+     * the app's text size (General numbers are narrowed to fit their column); 0 for the usual.
+     */
+    fun `viewport`(`firstRow`: kotlin.UInt, `firstCol`: kotlin.UInt, `lastRow`: kotlin.UInt, `lastCol`: kotlin.UInt, `digitWidth`: kotlin.Float): Viewport
+    
+    /**
+     * What the chart with id `id` on the active sheet shows.
+     */
+    fun `chartInfo`(`id`: kotlin.UInt): ChartInfo?
+    
+    /**
+     * Chart `index` of the active sheet laid out at `width` × `height` (its own units, the
+     * size it is drawn at), as drawing steps.
+     */
+    fun `chartPrims`(`index`: kotlin.UInt, `width`: kotlin.Float, `height`: kotlin.Float): List<ChartPrim>
+    
+    /**
+     * The picture's file as the workbook holds it.
+     */
+    fun `imageBytes`(`index`: kotlin.UInt): kotlin.ByteArray?
+    
+    /**
+     * The charts and pictures of the active sheet, bottom one first.
+     */
+    fun `objects`(): List<SheetObject>
+    
+    /**
+     * The PivotTable the active cell is in, if any.
+     */
+    fun `pivotInfo`(): PivotInfo?
+    
+    /**
+     * The conditional formatting rules on the active sheet, in the order `home.manageRules`
+     * counts them.
+     */
+    fun `condFormats`(): List<RuleItem>
+    
+    /**
+     * Put `input` (text, a number or a `=formula`) in the active cell, as the formula bar's
+     * Enter does, then move the selection: `down`, `right`, `up`, `left` or `none`.
+     */
+    fun `commit`(`input`: kotlin.String, `then`: kotlin.String): SelectionView
+    
+    /**
+     * Select the cell at (`row`, `col`), or extend the selection from its anchor to it.
+     */
+    fun `select`(`row`: kotlin.UInt, `col`: kotlin.UInt, `extend`: kotlin.Boolean): SelectionView
+    
+    /**
+     * Select the block `range` with the active cell at its first corner: a tapped header (a
+     * whole row or column) or the select-all corner.
+     */
+    fun `selectRange`(`range`: CellRange): SelectionView
+    
+    /**
+     * The selection and what the formula bar shows.
+     */
+    fun `selection`(): SelectionView
+    
+    /**
+     * The aggregate bar's figures, for a selection of more than one cell (`None` for one cell).
+     */
+    fun `selectionStats`(): SelectionStats?
+    
+    /**
+     * Why the command `id` cannot run now, or nothing when it can.
+     */
+    fun `disabledReason`(`id`: kotlin.String): kotlin.String?
+    
+    /**
      * Run the engine command `id` with `params`, a JSON object. Returns its result as JSON.
      */
     fun `execute`(`id`: kotlin.String, `params`: kotlin.String): kotlin.String
+    
+    /**
+     * The cell under the point (`x`, `y`), from the sheet's top left corner.
+     */
+    fun `cellAt`(`x`: kotlin.Double, `y`: kotlin.Double): CellAt
+    
+    /**
+     * Where column `col` starts, from the sheet's left.
+     */
+    fun `colLeft`(`col`: kotlin.UInt): kotlin.Double
+    
+    /**
+     * Where row `row` starts, from the sheet's top.
+     */
+    fun `rowTop`(`row`: kotlin.UInt): kotlin.Double
+    
+    /**
+     * The active sheet's sizes and view settings.
+     */
+    fun `sheetView`(): SheetView
+    
+    /**
+     * The table the active cell is in, as cards: at most 5,000 rows of 100 fields, each value cut
+     * to 1,000 characters.
+     */
+    fun `tableCards`(): TableCards?
+    
+    /**
+     * The table the active cell is in, if any.
+     */
+    fun `tableInfo`(): TableInfo?
+    
+    /**
+     * What the active cell's data validation says to `input`, or `None` when it allows it.
+     */
+    fun `checkEntry`(`input`: kotlin.String): EntryAlert?
+    
+    /**
+     * The active cell's data validation list and input message, if it has either.
+     */
+    fun `validation`(): ValidationView?
+    
+    /**
+     * The active cell's data validation rule, if it has one.
+     */
+    fun `validationRule`(): ValidationRule?
+    
+    /**
+     * Show the sheet at `index`.
+     */
+    fun `activateSheet`(`index`: kotlin.UInt)
     
     /**
      * What the cell shows: its value in its number format.
@@ -1232,16 +1828,31 @@ public interface WorkbookSessionInterface {
     fun `cellText`(`sheet`: kotlin.UInt, `row`: kotlin.UInt, `column`: kotlin.UInt): kotlin.String
     
     /**
+     * The workbook as a file called `name`, whose ending chooses the format: .xlsx, .xlsm, or
+     * the active sheet as .csv or .tsv. Only .xlsm keeps macros. The app writes the bytes.
+     */
+    fun `exportBytes`(`name`: kotlin.String): kotlin.ByteArray
+    
+    /**
+     * The workbook's title, sheets, revision and undo state.
+     */
+    fun `info`(): WorkbookInfo
+    
+    /**
+     * A blank workbook in place of the one open now.
+     */
+    fun `newWorkbook`()
+    
+    /**
      * Open the file at `path` in place of the workbook open now, which stays when this fails.
      */
     fun `open`(`path`: kotlin.String, `password`: kotlin.String?)
     
-    fun `sheetNames`(): List<kotlin.String>
-    
     /**
-     * The workbook as an .xlsx file. The app writes the bytes where the user chose.
+     * [`Self::export_bytes`] for the workbook's own file: the workbook counts as saved from here,
+     * so an edit made while the app writes the bytes is unsaved again.
      */
-    fun `xlsxBytes`(): kotlin.ByteArray
+    fun `saveBytes`(`name`: kotlin.String): kotlin.ByteArray
     
     companion object
 }
@@ -1360,6 +1971,425 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
 
     
     /**
+     * The note or comment thread on the active cell, if any.
+     */override fun `comment`(): CommentView? {
+            return FfiConverterOptionalTypeCommentView.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_comment(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The comments and notes on the active sheet, in reading order (row by row).
+     */override fun `comments`(): List<CommentItem> {
+            return FfiConverterSequenceTypeCommentItem.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_comments(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Where the link in the active cell goes, if it has one.
+     */override fun `link`(): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_link(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The name comments are signed with.
+     */override fun `setAuthor`(`name`: kotlin.String)
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_set_author(
+        it,
+        
+        FfiConverterString.lower(`name`),_status)
+}
+    }
+    
+    
+
+    
+    /**
+     * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
+     * for its filter list. A table gets its filter when it is first asked for.
+     */override fun `filterColumn`(`row`: kotlin.UInt, `col`: kotlin.UInt): List<FilterValue> {
+            return FfiConverterSequenceTypeFilterValue.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_filter_column(
+        it,
+        
+        FfiConverterUInt.lower(`row`),
+        FfiConverterUInt.lower(`col`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active cell's font, alignment and number format.
+     */override fun `cellFormat`(): CellFormat {
+            return FfiConverterTypeCellFormat.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_cell_format(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The colours the colour menus offer, from the workbook's theme.
+     */override fun `colorChoices`(): ColorChoices {
+            return FfiConverterTypeColorChoices.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_color_choices(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The lines of text in columns `first_col..=last_col` of the active sheet, for autofit to
+     * measure (merged cells are left out, as autofit leaves them).
+     */override fun `fitTexts`(`firstCol`: kotlin.UInt, `lastCol`: kotlin.UInt): List<FitText> {
+            return FfiConverterSequenceTypeFitText.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_fit_texts(
+        it,
+        
+        FfiConverterUInt.lower(`firstCol`),
+        FfiConverterUInt.lower(`lastCol`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active cell's value as number format `code` shows it: the Custom format's sample.
+     */override fun `formatPreview`(`code`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_format_preview(
+        it,
+        
+        FfiConverterString.lower(`code`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The workbook theme's fonts: headings, then body.
+     */override fun `themeFonts`(): List<kotlin.String> {
+            return FfiConverterSequenceString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_theme_fonts(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The encoded bytes (PNG, JPEG…) of the picture placed in cell (`row`, `col`) of the active sheet.
+     */override fun `cellPicture`(`row`: kotlin.UInt, `col`: kotlin.UInt): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_cell_picture(
+        it,
+        
+        FfiConverterUInt.lower(`row`),
+        FfiConverterUInt.lower(`col`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The rows `first_row..=last_row` and columns `first_col..=last_col` of the active sheet as
+     * the grid draws them. `digit_width` is the default font's digit width in sheet units at
+     * the app's text size (General numbers are narrowed to fit their column); 0 for the usual.
+     */override fun `viewport`(`firstRow`: kotlin.UInt, `firstCol`: kotlin.UInt, `lastRow`: kotlin.UInt, `lastCol`: kotlin.UInt, `digitWidth`: kotlin.Float): Viewport {
+            return FfiConverterTypeViewport.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_viewport(
+        it,
+        
+        FfiConverterUInt.lower(`firstRow`),
+        FfiConverterUInt.lower(`firstCol`),
+        FfiConverterUInt.lower(`lastRow`),
+        FfiConverterUInt.lower(`lastCol`),
+        FfiConverterFloat.lower(`digitWidth`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * What the chart with id `id` on the active sheet shows.
+     */override fun `chartInfo`(`id`: kotlin.UInt): ChartInfo? {
+            return FfiConverterOptionalTypeChartInfo.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_chart_info(
+        it,
+        
+        FfiConverterUInt.lower(`id`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Chart `index` of the active sheet laid out at `width` × `height` (its own units, the
+     * size it is drawn at), as drawing steps.
+     */override fun `chartPrims`(`index`: kotlin.UInt, `width`: kotlin.Float, `height`: kotlin.Float): List<ChartPrim> {
+            return FfiConverterSequenceTypeChartPrim.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_chart_prims(
+        it,
+        
+        FfiConverterUInt.lower(`index`),
+        FfiConverterFloat.lower(`width`),
+        FfiConverterFloat.lower(`height`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The picture's file as the workbook holds it.
+     */override fun `imageBytes`(`index`: kotlin.UInt): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_image_bytes(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The charts and pictures of the active sheet, bottom one first.
+     */override fun `objects`(): List<SheetObject> {
+            return FfiConverterSequenceTypeSheetObject.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_objects(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The PivotTable the active cell is in, if any.
+     */override fun `pivotInfo`(): PivotInfo? {
+            return FfiConverterOptionalTypePivotInfo.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_pivot_info(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The conditional formatting rules on the active sheet, in the order `home.manageRules`
+     * counts them.
+     */override fun `condFormats`(): List<RuleItem> {
+            return FfiConverterSequenceTypeRuleItem.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_cond_formats(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Put `input` (text, a number or a `=formula`) in the active cell, as the formula bar's
+     * Enter does, then move the selection: `down`, `right`, `up`, `left` or `none`.
+     */
+    @Throws(EngineException::class)override fun `commit`(`input`: kotlin.String, `then`: kotlin.String): SelectionView {
+            return FfiConverterTypeSelectionView.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_commit(
+        it,
+        
+        FfiConverterString.lower(`input`),
+        FfiConverterString.lower(`then`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Select the cell at (`row`, `col`), or extend the selection from its anchor to it.
+     */
+    @Throws(EngineException::class)override fun `select`(`row`: kotlin.UInt, `col`: kotlin.UInt, `extend`: kotlin.Boolean): SelectionView {
+            return FfiConverterTypeSelectionView.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_select(
+        it,
+        
+        FfiConverterUInt.lower(`row`),
+        FfiConverterUInt.lower(`col`),
+        FfiConverterBoolean.lower(`extend`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Select the block `range` with the active cell at its first corner: a tapped header (a
+     * whole row or column) or the select-all corner.
+     */
+    @Throws(EngineException::class)override fun `selectRange`(`range`: CellRange): SelectionView {
+            return FfiConverterTypeSelectionView.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_select_range(
+        it,
+        
+        FfiConverterTypeCellRange.lower(`range`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The selection and what the formula bar shows.
+     */override fun `selection`(): SelectionView {
+            return FfiConverterTypeSelectionView.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_selection(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The aggregate bar's figures, for a selection of more than one cell (`None` for one cell).
+     */override fun `selectionStats`(): SelectionStats? {
+            return FfiConverterOptionalTypeSelectionStats.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_selection_stats(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Why the command `id` cannot run now, or nothing when it can.
+     */override fun `disabledReason`(`id`: kotlin.String): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_disabled_reason(
+        it,
+        
+        FfiConverterString.lower(`id`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
      * Run the engine command `id` with `params`, a JSON object. Returns its result as JSON.
      */
     @Throws(EngineException::class)override fun `execute`(`id`: kotlin.String, `params`: kotlin.String): kotlin.String {
@@ -1375,6 +2405,173 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     }
     )
     }
+    
+
+    
+    /**
+     * The cell under the point (`x`, `y`), from the sheet's top left corner.
+     */override fun `cellAt`(`x`: kotlin.Double, `y`: kotlin.Double): CellAt {
+            return FfiConverterTypeCellAt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_cell_at(
+        it,
+        
+        FfiConverterDouble.lower(`x`),
+        FfiConverterDouble.lower(`y`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Where column `col` starts, from the sheet's left.
+     */override fun `colLeft`(`col`: kotlin.UInt): kotlin.Double {
+            return FfiConverterDouble.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_col_left(
+        it,
+        
+        FfiConverterUInt.lower(`col`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Where row `row` starts, from the sheet's top.
+     */override fun `rowTop`(`row`: kotlin.UInt): kotlin.Double {
+            return FfiConverterDouble.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_row_top(
+        it,
+        
+        FfiConverterUInt.lower(`row`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active sheet's sizes and view settings.
+     */override fun `sheetView`(): SheetView {
+            return FfiConverterTypeSheetView.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_sheet_view(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The table the active cell is in, as cards: at most 5,000 rows of 100 fields, each value cut
+     * to 1,000 characters.
+     */override fun `tableCards`(): TableCards? {
+            return FfiConverterOptionalTypeTableCards.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_table_cards(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The table the active cell is in, if any.
+     */override fun `tableInfo`(): TableInfo? {
+            return FfiConverterOptionalTypeTableInfo.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_table_info(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * What the active cell's data validation says to `input`, or `None` when it allows it.
+     */override fun `checkEntry`(`input`: kotlin.String): EntryAlert? {
+            return FfiConverterOptionalTypeEntryAlert.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_check_entry(
+        it,
+        
+        FfiConverterString.lower(`input`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active cell's data validation list and input message, if it has either.
+     */override fun `validation`(): ValidationView? {
+            return FfiConverterOptionalTypeValidationView.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_validation(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The active cell's data validation rule, if it has one.
+     */override fun `validationRule`(): ValidationRule? {
+            return FfiConverterOptionalTypeValidationRule.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_validation_rule(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Show the sheet at `index`.
+     */
+    @Throws(EngineException::class)override fun `activateSheet`(`index`: kotlin.UInt)
+        = 
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_activate_sheet(
+        it,
+        
+        FfiConverterUInt.lower(`index`),_status)
+}
+    }
+    
     
 
     
@@ -1399,6 +2596,56 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
 
     
     /**
+     * The workbook as a file called `name`, whose ending chooses the format: .xlsx, .xlsm, or
+     * the active sheet as .csv or .tsv. Only .xlsm keeps macros. The app writes the bytes.
+     */
+    @Throws(EngineException::class)override fun `exportBytes`(`name`: kotlin.String): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_export_bytes(
+        it,
+        
+        FfiConverterString.lower(`name`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The workbook's title, sheets, revision and undo state.
+     */override fun `info`(): WorkbookInfo {
+            return FfiConverterTypeWorkbookInfo.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_info(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * A blank workbook in place of the one open now.
+     */override fun `newWorkbook`()
+        = 
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_new_workbook(
+        it,
+        _status)
+}
+    }
+    
+    
+
+    
+    /**
      * Open the file at `path` in place of the workbook open now, which stays when this fails.
      */
     @Throws(EngineException::class)override fun `open`(`path`: kotlin.String, `password`: kotlin.String?)
@@ -1416,30 +2663,18 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     
 
     
-    @Throws(EngineException::class)override fun `sheetNames`(): List<kotlin.String> {
-            return FfiConverterSequenceString.lift(
-    callWithHandle {
-    uniffiRustCallWithError(EngineException) { _status ->
-    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_sheet_names(
-        it,
-        _status)
-}
-    }
-    )
-    }
-    
-
-    
     /**
-     * The workbook as an .xlsx file. The app writes the bytes where the user chose.
+     * [`Self::export_bytes`] for the workbook's own file: the workbook counts as saved from here,
+     * so an edit made while the app writes the bytes is unsaved again.
      */
-    @Throws(EngineException::class)override fun `xlsxBytes`(): kotlin.ByteArray {
+    @Throws(EngineException::class)override fun `saveBytes`(`name`: kotlin.String): kotlin.ByteArray {
             return FfiConverterByteArray.lift(
     callWithHandle {
     uniffiRustCallWithError(EngineException) { _status ->
-    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_xlsx_bytes(
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_save_bytes(
         it,
-        _status)
+        
+        FfiConverterString.lower(`name`),_status)
 }
     }
     )
@@ -1483,6 +2718,2792 @@ public object FfiConverterTypeWorkbookSession: FfiConverter<WorkbookSession, Lon
         buf.putLong(lower(value))
     }
 }
+
+
+
+/**
+ * A cell under a point.
+ */
+data class CellAt (
+    var `row`: kotlin.UInt
+    , 
+    var `col`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellAt: FfiConverterRustBuffer<CellAt> {
+    override fun read(buf: ByteBuffer): CellAt {
+        return CellAt(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellAt) = (
+            FfiConverterUInt.allocationSize(value.`row`) +
+            FfiConverterUInt.allocationSize(value.`col`)
+    )
+
+    override fun write(value: CellAt, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`row`, buf)
+            FfiConverterUInt.write(value.`col`, buf)
+    }
+}
+
+
+
+/**
+ * The active cell's formatting, for the palette's buttons.
+ */
+data class CellFormat (
+    var `font`: kotlin.String
+    , 
+    /**
+     * In points.
+     */
+    var `size`: kotlin.Float
+    , 
+    var `bold`: kotlin.Boolean
+    , 
+    var `italic`: kotlin.Boolean
+    , 
+    var `underline`: kotlin.Boolean
+    , 
+    var `strike`: kotlin.Boolean
+    , 
+    var `across`: Across
+    , 
+    var `down`: Down
+    , 
+    var `wrap`: kotlin.Boolean
+    , 
+    /**
+     * The cell is in a merged block.
+     */
+    var `merged`: kotlin.Boolean
+    , 
+    /**
+     * Orientation: degrees -90..=90 (positive rises), or 255 for stacked letters.
+     */
+    var `rotation`: kotlin.Short
+    , 
+    var `indent`: kotlin.UByte
+    , 
+    /**
+     * The number format's kind: `General`, `Number`, `Currency`, `Accounting`, `Date`, `Time`,
+     * `Percentage`, `Fraction`, `Scientific`, `Text` or `Custom`.
+     */
+    var `numberKind`: kotlin.String
+    , 
+    /**
+     * The number format's code (`0.00`, `m/d/yyyy`…).
+     */
+    var `numberCode`: kotlin.String
+    , 
+    /**
+     * The active cell's row height (points) and column width (characters).
+     */
+    var `rowHeight`: kotlin.Float
+    , 
+    var `colWidth`: kotlin.Float
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellFormat: FfiConverterRustBuffer<CellFormat> {
+    override fun read(buf: ByteBuffer): CellFormat {
+        return CellFormat(
+            FfiConverterString.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeAcross.read(buf),
+            FfiConverterTypeDown.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterShort.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellFormat) = (
+            FfiConverterString.allocationSize(value.`font`) +
+            FfiConverterFloat.allocationSize(value.`size`) +
+            FfiConverterBoolean.allocationSize(value.`bold`) +
+            FfiConverterBoolean.allocationSize(value.`italic`) +
+            FfiConverterBoolean.allocationSize(value.`underline`) +
+            FfiConverterBoolean.allocationSize(value.`strike`) +
+            FfiConverterTypeAcross.allocationSize(value.`across`) +
+            FfiConverterTypeDown.allocationSize(value.`down`) +
+            FfiConverterBoolean.allocationSize(value.`wrap`) +
+            FfiConverterBoolean.allocationSize(value.`merged`) +
+            FfiConverterShort.allocationSize(value.`rotation`) +
+            FfiConverterUByte.allocationSize(value.`indent`) +
+            FfiConverterString.allocationSize(value.`numberKind`) +
+            FfiConverterString.allocationSize(value.`numberCode`) +
+            FfiConverterFloat.allocationSize(value.`rowHeight`) +
+            FfiConverterFloat.allocationSize(value.`colWidth`)
+    )
+
+    override fun write(value: CellFormat, buf: ByteBuffer) {
+            FfiConverterString.write(value.`font`, buf)
+            FfiConverterFloat.write(value.`size`, buf)
+            FfiConverterBoolean.write(value.`bold`, buf)
+            FfiConverterBoolean.write(value.`italic`, buf)
+            FfiConverterBoolean.write(value.`underline`, buf)
+            FfiConverterBoolean.write(value.`strike`, buf)
+            FfiConverterTypeAcross.write(value.`across`, buf)
+            FfiConverterTypeDown.write(value.`down`, buf)
+            FfiConverterBoolean.write(value.`wrap`, buf)
+            FfiConverterBoolean.write(value.`merged`, buf)
+            FfiConverterShort.write(value.`rotation`, buf)
+            FfiConverterUByte.write(value.`indent`, buf)
+            FfiConverterString.write(value.`numberKind`, buf)
+            FfiConverterString.write(value.`numberCode`, buf)
+            FfiConverterFloat.write(value.`rowHeight`, buf)
+            FfiConverterFloat.write(value.`colWidth`, buf)
+    }
+}
+
+
+
+/**
+ * A conditional format's icon: its set (such as `3Arrows`) and which of them (0 = lowest).
+ */
+data class CellIcon (
+    var `set`: kotlin.String
+    , 
+    var `index`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellIcon: FfiConverterRustBuffer<CellIcon> {
+    override fun read(buf: ByteBuffer): CellIcon {
+        return CellIcon(
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellIcon) = (
+            FfiConverterString.allocationSize(value.`set`) +
+            FfiConverterUInt.allocationSize(value.`index`)
+    )
+
+    override fun write(value: CellIcon, buf: ByteBuffer) {
+            FfiConverterString.write(value.`set`, buf)
+            FfiConverterUInt.write(value.`index`, buf)
+    }
+}
+
+
+
+/**
+ * A block of cells, inclusive, 0-based.
+ */
+data class CellRange (
+    var `firstRow`: kotlin.UInt
+    , 
+    var `firstCol`: kotlin.UInt
+    , 
+    var `lastRow`: kotlin.UInt
+    , 
+    var `lastCol`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellRange: FfiConverterRustBuffer<CellRange> {
+    override fun read(buf: ByteBuffer): CellRange {
+        return CellRange(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellRange) = (
+            FfiConverterUInt.allocationSize(value.`firstRow`) +
+            FfiConverterUInt.allocationSize(value.`firstCol`) +
+            FfiConverterUInt.allocationSize(value.`lastRow`) +
+            FfiConverterUInt.allocationSize(value.`lastCol`)
+    )
+
+    override fun write(value: CellRange, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`firstRow`, buf)
+            FfiConverterUInt.write(value.`firstCol`, buf)
+            FfiConverterUInt.write(value.`lastRow`, buf)
+            FfiConverterUInt.write(value.`lastCol`, buf)
+    }
+}
+
+
+
+/**
+ * A cell as the grid draws it.
+ */
+data class CellView (
+    var `row`: kotlin.UInt
+    , 
+    var `col`: kotlin.UInt
+    , 
+    /**
+     * What the cell shows, number format applied (a General number narrowed to the column).
+     */
+    var `text`: kotlin.String
+    , 
+    var `color`: kotlin.Int
+    , 
+    /**
+     * The text is in the automatic colour (black on white), which a dark grid shows light.
+     */
+    var `autoColor`: kotlin.Boolean
+    , 
+    var `fill`: kotlin.Int?
+    , 
+    var `font`: kotlin.String
+    , 
+    /**
+     * In points.
+     */
+    var `size`: kotlin.Float
+    , 
+    var `bold`: kotlin.Boolean
+    , 
+    var `italic`: kotlin.Boolean
+    , 
+    /**
+     * 0 none, 1 single, 2 double (the accounting underlines draw as these).
+     */
+    var `underline`: kotlin.UByte
+    , 
+    var `strike`: kotlin.Boolean
+    , 
+    var `across`: Across
+    , 
+    var `down`: Down
+    , 
+    /**
+     * The value is a number (or a date), which General alignment puts on the right.
+     */
+    var `numeric`: kotlin.Boolean
+    , 
+    /**
+     * A logical value or an error, which General alignment centres.
+     */
+    var `centred`: kotlin.Boolean
+    , 
+    var `wrap`: kotlin.Boolean
+    , 
+    var `shrink`: kotlin.Boolean
+    , 
+    var `indent`: kotlin.UByte
+    , 
+    /**
+     * Degrees, -90 to 90, or 255 for text stacked letter by letter.
+     */
+    var `rotation`: kotlin.Short
+    , 
+    /**
+     * A format that repeats a character to fill the cell (`* ` in a format code): the character.
+     */
+    var `repeat`: kotlin.String?
+    , 
+    var `left`: Edge?
+    , 
+    var `top`: Edge?
+    , 
+    var `right`: Edge?
+    , 
+    var `bottom`: Edge?
+    , 
+    var `bar`: DataBar?
+    , 
+    var `icon`: CellIcon?
+    , 
+    var `comment`: kotlin.Boolean
+    , 
+    /**
+     * The comment is a thread (drawn in another colour than a note's).
+     */
+    var `threadedComment`: kotlin.Boolean
+    , 
+    var `link`: kotlin.Boolean
+    , 
+    var `filterButton`: kotlin.Boolean
+    , 
+    /**
+     * The filter button's column is filtered (its button shows a funnel).
+     */
+    var `filtered`: kotlin.Boolean
+    , 
+    /**
+     * A checkbox cell: whether it is ticked (`None` for other cells).
+     */
+    var `checkbox`: kotlin.Boolean?
+    , 
+    /**
+     * A picture placed in the cell (its bytes: [`WorkbookSession::cell_picture`]).
+     */
+    var `picture`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellView: FfiConverterRustBuffer<CellView> {
+    override fun read(buf: ByteBuffer): CellView {
+        return CellView(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeAcross.read(buf),
+            FfiConverterTypeDown.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterShort.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalTypeEdge.read(buf),
+            FfiConverterOptionalTypeEdge.read(buf),
+            FfiConverterOptionalTypeEdge.read(buf),
+            FfiConverterOptionalTypeEdge.read(buf),
+            FfiConverterOptionalTypeDataBar.read(buf),
+            FfiConverterOptionalTypeCellIcon.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellView) = (
+            FfiConverterUInt.allocationSize(value.`row`) +
+            FfiConverterUInt.allocationSize(value.`col`) +
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterInt.allocationSize(value.`color`) +
+            FfiConverterBoolean.allocationSize(value.`autoColor`) +
+            FfiConverterOptionalInt.allocationSize(value.`fill`) +
+            FfiConverterString.allocationSize(value.`font`) +
+            FfiConverterFloat.allocationSize(value.`size`) +
+            FfiConverterBoolean.allocationSize(value.`bold`) +
+            FfiConverterBoolean.allocationSize(value.`italic`) +
+            FfiConverterUByte.allocationSize(value.`underline`) +
+            FfiConverterBoolean.allocationSize(value.`strike`) +
+            FfiConverterTypeAcross.allocationSize(value.`across`) +
+            FfiConverterTypeDown.allocationSize(value.`down`) +
+            FfiConverterBoolean.allocationSize(value.`numeric`) +
+            FfiConverterBoolean.allocationSize(value.`centred`) +
+            FfiConverterBoolean.allocationSize(value.`wrap`) +
+            FfiConverterBoolean.allocationSize(value.`shrink`) +
+            FfiConverterUByte.allocationSize(value.`indent`) +
+            FfiConverterShort.allocationSize(value.`rotation`) +
+            FfiConverterOptionalString.allocationSize(value.`repeat`) +
+            FfiConverterOptionalTypeEdge.allocationSize(value.`left`) +
+            FfiConverterOptionalTypeEdge.allocationSize(value.`top`) +
+            FfiConverterOptionalTypeEdge.allocationSize(value.`right`) +
+            FfiConverterOptionalTypeEdge.allocationSize(value.`bottom`) +
+            FfiConverterOptionalTypeDataBar.allocationSize(value.`bar`) +
+            FfiConverterOptionalTypeCellIcon.allocationSize(value.`icon`) +
+            FfiConverterBoolean.allocationSize(value.`comment`) +
+            FfiConverterBoolean.allocationSize(value.`threadedComment`) +
+            FfiConverterBoolean.allocationSize(value.`link`) +
+            FfiConverterBoolean.allocationSize(value.`filterButton`) +
+            FfiConverterBoolean.allocationSize(value.`filtered`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`checkbox`) +
+            FfiConverterBoolean.allocationSize(value.`picture`)
+    )
+
+    override fun write(value: CellView, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`row`, buf)
+            FfiConverterUInt.write(value.`col`, buf)
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterInt.write(value.`color`, buf)
+            FfiConverterBoolean.write(value.`autoColor`, buf)
+            FfiConverterOptionalInt.write(value.`fill`, buf)
+            FfiConverterString.write(value.`font`, buf)
+            FfiConverterFloat.write(value.`size`, buf)
+            FfiConverterBoolean.write(value.`bold`, buf)
+            FfiConverterBoolean.write(value.`italic`, buf)
+            FfiConverterUByte.write(value.`underline`, buf)
+            FfiConverterBoolean.write(value.`strike`, buf)
+            FfiConverterTypeAcross.write(value.`across`, buf)
+            FfiConverterTypeDown.write(value.`down`, buf)
+            FfiConverterBoolean.write(value.`numeric`, buf)
+            FfiConverterBoolean.write(value.`centred`, buf)
+            FfiConverterBoolean.write(value.`wrap`, buf)
+            FfiConverterBoolean.write(value.`shrink`, buf)
+            FfiConverterUByte.write(value.`indent`, buf)
+            FfiConverterShort.write(value.`rotation`, buf)
+            FfiConverterOptionalString.write(value.`repeat`, buf)
+            FfiConverterOptionalTypeEdge.write(value.`left`, buf)
+            FfiConverterOptionalTypeEdge.write(value.`top`, buf)
+            FfiConverterOptionalTypeEdge.write(value.`right`, buf)
+            FfiConverterOptionalTypeEdge.write(value.`bottom`, buf)
+            FfiConverterOptionalTypeDataBar.write(value.`bar`, buf)
+            FfiConverterOptionalTypeCellIcon.write(value.`icon`, buf)
+            FfiConverterBoolean.write(value.`comment`, buf)
+            FfiConverterBoolean.write(value.`threadedComment`, buf)
+            FfiConverterBoolean.write(value.`link`, buf)
+            FfiConverterBoolean.write(value.`filterButton`, buf)
+            FfiConverterBoolean.write(value.`filtered`, buf)
+            FfiConverterOptionalBoolean.write(value.`checkbox`, buf)
+            FfiConverterBoolean.write(value.`picture`, buf)
+    }
+}
+
+
+
+/**
+ * What the chart screen edits.
+ */
+data class ChartInfo (
+    /**
+     * The chart's type as files name it: `ColumnClustered`, `Line`, `Pie`…
+     */
+    var `kind`: kotlin.String
+    , 
+    var `title`: kotlin.String
+    , 
+    /**
+     * `none`, `bottom`, `top`, `left` or `right`.
+     */
+    var `legend`: kotlin.String
+    , 
+    var `xTitle`: kotlin.String
+    , 
+    var `yTitle`: kotlin.String
+    , 
+    /**
+     * The range the chart was made from; empty when not known.
+     */
+    var `source`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeChartInfo: FfiConverterRustBuffer<ChartInfo> {
+    override fun read(buf: ByteBuffer): ChartInfo {
+        return ChartInfo(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ChartInfo) = (
+            FfiConverterString.allocationSize(value.`kind`) +
+            FfiConverterString.allocationSize(value.`title`) +
+            FfiConverterString.allocationSize(value.`legend`) +
+            FfiConverterString.allocationSize(value.`xTitle`) +
+            FfiConverterString.allocationSize(value.`yTitle`) +
+            FfiConverterString.allocationSize(value.`source`)
+    )
+
+    override fun write(value: ChartInfo, buf: ByteBuffer) {
+            FfiConverterString.write(value.`kind`, buf)
+            FfiConverterString.write(value.`title`, buf)
+            FfiConverterString.write(value.`legend`, buf)
+            FfiConverterString.write(value.`xTitle`, buf)
+            FfiConverterString.write(value.`yTitle`, buf)
+            FfiConverterString.write(value.`source`, buf)
+    }
+}
+
+
+
+/**
+ * The colours the colour menus offer: the workbook theme's ten colours in rows of shades, and
+ * the standard colours.
+ */
+data class ColorChoices (
+    /**
+     * Six rows of ten: the theme colours, then five lighter or darker shades of each.
+     */
+    var `theme`: List<List<Swatch>>
+    , 
+    var `standard`: List<Swatch>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeColorChoices: FfiConverterRustBuffer<ColorChoices> {
+    override fun read(buf: ByteBuffer): ColorChoices {
+        return ColorChoices(
+            FfiConverterSequenceSequenceTypeSwatch.read(buf),
+            FfiConverterSequenceTypeSwatch.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ColorChoices) = (
+            FfiConverterSequenceSequenceTypeSwatch.allocationSize(value.`theme`) +
+            FfiConverterSequenceTypeSwatch.allocationSize(value.`standard`)
+    )
+
+    override fun write(value: ColorChoices, buf: ByteBuffer) {
+            FfiConverterSequenceSequenceTypeSwatch.write(value.`theme`, buf)
+            FfiConverterSequenceTypeSwatch.write(value.`standard`, buf)
+    }
+}
+
+
+
+/**
+ * A comment or note on the active sheet, as the comments pane lists it.
+ */
+data class CommentItem (
+    var `row`: kotlin.UInt
+    , 
+    var `col`: kotlin.UInt
+    , 
+    /**
+     * Its cell, `B4`.
+     */
+    var `cell`: kotlin.String
+    , 
+    var `author`: kotlin.String
+    , 
+    var `text`: kotlin.String
+    , 
+    var `replies`: kotlin.UInt
+    , 
+    var `threaded`: kotlin.Boolean
+    , 
+    var `resolved`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCommentItem: FfiConverterRustBuffer<CommentItem> {
+    override fun read(buf: ByteBuffer): CommentItem {
+        return CommentItem(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CommentItem) = (
+            FfiConverterUInt.allocationSize(value.`row`) +
+            FfiConverterUInt.allocationSize(value.`col`) +
+            FfiConverterString.allocationSize(value.`cell`) +
+            FfiConverterString.allocationSize(value.`author`) +
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterUInt.allocationSize(value.`replies`) +
+            FfiConverterBoolean.allocationSize(value.`threaded`) +
+            FfiConverterBoolean.allocationSize(value.`resolved`)
+    )
+
+    override fun write(value: CommentItem, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`row`, buf)
+            FfiConverterUInt.write(value.`col`, buf)
+            FfiConverterString.write(value.`cell`, buf)
+            FfiConverterString.write(value.`author`, buf)
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterUInt.write(value.`replies`, buf)
+            FfiConverterBoolean.write(value.`threaded`, buf)
+            FfiConverterBoolean.write(value.`resolved`, buf)
+    }
+}
+
+
+
+/**
+ * A reply in a comment thread.
+ */
+data class CommentReply (
+    var `author`: kotlin.String
+    , 
+    var `text`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCommentReply: FfiConverterRustBuffer<CommentReply> {
+    override fun read(buf: ByteBuffer): CommentReply {
+        return CommentReply(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CommentReply) = (
+            FfiConverterString.allocationSize(value.`author`) +
+            FfiConverterString.allocationSize(value.`text`)
+    )
+
+    override fun write(value: CommentReply, buf: ByteBuffer) {
+            FfiConverterString.write(value.`author`, buf)
+            FfiConverterString.write(value.`text`, buf)
+    }
+}
+
+
+
+/**
+ * A note or a comment thread on the active cell: its first entry and the replies.
+ */
+data class CommentView (
+    var `author`: kotlin.String
+    , 
+    var `text`: kotlin.String
+    , 
+    var `replies`: List<CommentReply>
+    , 
+    /**
+     * A threaded comment (with replies); otherwise a note.
+     */
+    var `threaded`: kotlin.Boolean
+    , 
+    var `resolved`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCommentView: FfiConverterRustBuffer<CommentView> {
+    override fun read(buf: ByteBuffer): CommentView {
+        return CommentView(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceTypeCommentReply.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CommentView) = (
+            FfiConverterString.allocationSize(value.`author`) +
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterSequenceTypeCommentReply.allocationSize(value.`replies`) +
+            FfiConverterBoolean.allocationSize(value.`threaded`) +
+            FfiConverterBoolean.allocationSize(value.`resolved`)
+    )
+
+    override fun write(value: CommentView, buf: ByteBuffer) {
+            FfiConverterString.write(value.`author`, buf)
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterSequenceTypeCommentReply.write(value.`replies`, buf)
+            FfiConverterBoolean.write(value.`threaded`, buf)
+            FfiConverterBoolean.write(value.`resolved`, buf)
+    }
+}
+
+
+
+/**
+ * A conditional format's data bar: how much of the cell's width it fills and its colour.
+ */
+data class DataBar (
+    var `fraction`: kotlin.Float
+    , 
+    var `color`: kotlin.Int
+    , 
+    var `gradient`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeDataBar: FfiConverterRustBuffer<DataBar> {
+    override fun read(buf: ByteBuffer): DataBar {
+        return DataBar(
+            FfiConverterFloat.read(buf),
+            FfiConverterInt.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: DataBar) = (
+            FfiConverterFloat.allocationSize(value.`fraction`) +
+            FfiConverterInt.allocationSize(value.`color`) +
+            FfiConverterBoolean.allocationSize(value.`gradient`)
+    )
+
+    override fun write(value: DataBar, buf: ByteBuffer) {
+            FfiConverterFloat.write(value.`fraction`, buf)
+            FfiConverterInt.write(value.`color`, buf)
+            FfiConverterBoolean.write(value.`gradient`, buf)
+    }
+}
+
+
+
+/**
+ * One side of a cell's border.
+ */
+data class Edge (
+    var `stroke`: Stroke
+    , 
+    var `color`: kotlin.Int
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeEdge: FfiConverterRustBuffer<Edge> {
+    override fun read(buf: ByteBuffer): Edge {
+        return Edge(
+            FfiConverterTypeStroke.read(buf),
+            FfiConverterInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: Edge) = (
+            FfiConverterTypeStroke.allocationSize(value.`stroke`) +
+            FfiConverterInt.allocationSize(value.`color`)
+    )
+
+    override fun write(value: Edge, buf: ByteBuffer) {
+            FfiConverterTypeStroke.write(value.`stroke`, buf)
+            FfiConverterInt.write(value.`color`, buf)
+    }
+}
+
+
+
+/**
+ * What a cell's data validation says to an entry it doesn't allow.
+ */
+data class EntryAlert (
+    /**
+     * `stop` (the entry can't go in), `warning` or `information` (it can, if the user says so).
+     */
+    var `style`: kotlin.String
+    , 
+    var `title`: kotlin.String
+    , 
+    var `message`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeEntryAlert: FfiConverterRustBuffer<EntryAlert> {
+    override fun read(buf: ByteBuffer): EntryAlert {
+        return EntryAlert(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: EntryAlert) = (
+            FfiConverterString.allocationSize(value.`style`) +
+            FfiConverterString.allocationSize(value.`title`) +
+            FfiConverterString.allocationSize(value.`message`)
+    )
+
+    override fun write(value: EntryAlert, buf: ByteBuffer) {
+            FfiConverterString.write(value.`style`, buf)
+            FfiConverterString.write(value.`title`, buf)
+            FfiConverterString.write(value.`message`, buf)
+    }
+}
+
+
+
+/**
+ * A value of a filter column's list, and whether rows with it show.
+ */
+data class FilterValue (
+    var `text`: kotlin.String
+    , 
+    var `shown`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFilterValue: FfiConverterRustBuffer<FilterValue> {
+    override fun read(buf: ByteBuffer): FilterValue {
+        return FilterValue(
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FilterValue) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterBoolean.allocationSize(value.`shown`)
+    )
+
+    override fun write(value: FilterValue, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterBoolean.write(value.`shown`, buf)
+    }
+}
+
+
+
+/**
+ * A cell's text as AutoFit Column Width measures it, so the app can measure it with real font
+ * metrics. `extra` is the room around it: padding, indent and a filter button.
+ */
+data class FitText (
+    var `col`: kotlin.UInt
+    , 
+    var `text`: kotlin.String
+    , 
+    var `font`: kotlin.String
+    , 
+    /**
+     * In points.
+     */
+    var `size`: kotlin.Float
+    , 
+    var `bold`: kotlin.Boolean
+    , 
+    var `italic`: kotlin.Boolean
+    , 
+    var `extra`: kotlin.Float
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFitText: FfiConverterRustBuffer<FitText> {
+    override fun read(buf: ByteBuffer): FitText {
+        return FitText(
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterFloat.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FitText) = (
+            FfiConverterUInt.allocationSize(value.`col`) +
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterString.allocationSize(value.`font`) +
+            FfiConverterFloat.allocationSize(value.`size`) +
+            FfiConverterBoolean.allocationSize(value.`bold`) +
+            FfiConverterBoolean.allocationSize(value.`italic`) +
+            FfiConverterFloat.allocationSize(value.`extra`)
+    )
+
+    override fun write(value: FitText, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`col`, buf)
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterString.write(value.`font`, buf)
+            FfiConverterFloat.write(value.`size`, buf)
+            FfiConverterBoolean.write(value.`bold`, buf)
+            FfiConverterBoolean.write(value.`italic`, buf)
+            FfiConverterFloat.write(value.`extra`, buf)
+    }
+}
+
+
+
+/**
+ * A row or column on screen: its number (0-based), where it starts and how big it is.
+ */
+data class Line (
+    var `index`: kotlin.UInt
+    , 
+    var `start`: kotlin.Double
+    , 
+    var `size`: kotlin.Float
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeLine: FfiConverterRustBuffer<Line> {
+    override fun read(buf: ByteBuffer): Line {
+        return Line(
+            FfiConverterUInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterFloat.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: Line) = (
+            FfiConverterUInt.allocationSize(value.`index`) +
+            FfiConverterDouble.allocationSize(value.`start`) +
+            FfiConverterFloat.allocationSize(value.`size`)
+    )
+
+    override fun write(value: Line, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`index`, buf)
+            FfiConverterDouble.write(value.`start`, buf)
+            FfiConverterFloat.write(value.`size`, buf)
+    }
+}
+
+
+
+/**
+ * An outline group: lines `start..=end` at outline level `level` or deeper. Its − / + button
+ * sits on the line after `end`, and `collapsed` says its detail is hidden.
+ */
+data class OutlineGroupView (
+    var `level`: kotlin.UByte
+    , 
+    var `start`: kotlin.UInt
+    , 
+    var `end`: kotlin.UInt
+    , 
+    var `collapsed`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeOutlineGroupView: FfiConverterRustBuffer<OutlineGroupView> {
+    override fun read(buf: ByteBuffer): OutlineGroupView {
+        return OutlineGroupView(
+            FfiConverterUByte.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: OutlineGroupView) = (
+            FfiConverterUByte.allocationSize(value.`level`) +
+            FfiConverterUInt.allocationSize(value.`start`) +
+            FfiConverterUInt.allocationSize(value.`end`) +
+            FfiConverterBoolean.allocationSize(value.`collapsed`)
+    )
+
+    override fun write(value: OutlineGroupView, buf: ByteBuffer) {
+            FfiConverterUByte.write(value.`level`, buf)
+            FfiConverterUInt.write(value.`start`, buf)
+            FfiConverterUInt.write(value.`end`, buf)
+            FfiConverterBoolean.write(value.`collapsed`, buf)
+    }
+}
+
+
+
+/**
+ * The PivotTable the active cell is in, as its tab shows it.
+ */
+data class PivotInfo (
+    var `name`: kotlin.String
+    , 
+    /**
+     * `compact`, `outline` or `tabular`.
+     */
+    var `layout`: kotlin.String
+    , 
+    var `grandTotalsRows`: kotlin.Boolean
+    , 
+    var `grandTotalsCols`: kotlin.Boolean
+    , 
+    /**
+     * `none`, `top` or `bottom`.
+     */
+    var `subtotals`: kotlin.String
+    , 
+    /**
+     * `PivotStyleLight16`…
+     */
+    var `style`: kotlin.String
+    , 
+    var `showHeaders`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePivotInfo: FfiConverterRustBuffer<PivotInfo> {
+    override fun read(buf: ByteBuffer): PivotInfo {
+        return PivotInfo(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PivotInfo) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterString.allocationSize(value.`layout`) +
+            FfiConverterBoolean.allocationSize(value.`grandTotalsRows`) +
+            FfiConverterBoolean.allocationSize(value.`grandTotalsCols`) +
+            FfiConverterString.allocationSize(value.`subtotals`) +
+            FfiConverterString.allocationSize(value.`style`) +
+            FfiConverterBoolean.allocationSize(value.`showHeaders`)
+    )
+
+    override fun write(value: PivotInfo, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterString.write(value.`layout`, buf)
+            FfiConverterBoolean.write(value.`grandTotalsRows`, buf)
+            FfiConverterBoolean.write(value.`grandTotalsCols`, buf)
+            FfiConverterString.write(value.`subtotals`, buf)
+            FfiConverterString.write(value.`style`, buf)
+            FfiConverterBoolean.write(value.`showHeaders`, buf)
+    }
+}
+
+
+
+/**
+ * Rows `first..=last`, 0-based.
+ */
+data class RowSpan (
+    var `first`: kotlin.UInt
+    , 
+    var `last`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRowSpan: FfiConverterRustBuffer<RowSpan> {
+    override fun read(buf: ByteBuffer): RowSpan {
+        return RowSpan(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RowSpan) = (
+            FfiConverterUInt.allocationSize(value.`first`) +
+            FfiConverterUInt.allocationSize(value.`last`)
+    )
+
+    override fun write(value: RowSpan, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`first`, buf)
+            FfiConverterUInt.write(value.`last`, buf)
+    }
+}
+
+
+
+/**
+ * A conditional formatting rule on the active sheet, as Manage Rules lists it.
+ */
+data class RuleItem (
+    /**
+     * What it does, in words: `Cell Value > 5`, `Duplicate Values`, `Data Bar`.
+     */
+    var `rule`: kotlin.String
+    , 
+    /**
+     * The cells it applies to, `A1:B9,D2`.
+     */
+    var `appliesTo`: kotlin.String
+    , 
+    /**
+     * Its fill and text colours (ARGB), for a swatch, when it sets them.
+     */
+    var `fill`: kotlin.Int?
+    , 
+    var `text`: kotlin.Int?
+    , 
+    /**
+     * A colour scale's colours (lowest first) or a data bar's colour.
+     */
+    var `colors`: List<kotlin.Int>
+    , 
+    /**
+     * An icon set's name (`3Arrows`), empty for other rules.
+     */
+    var `icons`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeRuleItem: FfiConverterRustBuffer<RuleItem> {
+    override fun read(buf: ByteBuffer): RuleItem {
+        return RuleItem(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalInt.read(buf),
+            FfiConverterOptionalInt.read(buf),
+            FfiConverterSequenceInt.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: RuleItem) = (
+            FfiConverterString.allocationSize(value.`rule`) +
+            FfiConverterString.allocationSize(value.`appliesTo`) +
+            FfiConverterOptionalInt.allocationSize(value.`fill`) +
+            FfiConverterOptionalInt.allocationSize(value.`text`) +
+            FfiConverterSequenceInt.allocationSize(value.`colors`) +
+            FfiConverterString.allocationSize(value.`icons`)
+    )
+
+    override fun write(value: RuleItem, buf: ByteBuffer) {
+            FfiConverterString.write(value.`rule`, buf)
+            FfiConverterString.write(value.`appliesTo`, buf)
+            FfiConverterOptionalInt.write(value.`fill`, buf)
+            FfiConverterOptionalInt.write(value.`text`, buf)
+            FfiConverterSequenceInt.write(value.`colors`, buf)
+            FfiConverterString.write(value.`icons`, buf)
+    }
+}
+
+
+
+/**
+ * The aggregate bar for a selection of more than one cell: how many cells hold something, and
+ * the sum and average of the numbers, shown in the active cell's number format.
+ */
+data class SelectionStats (
+    var `count`: kotlin.ULong
+    , 
+    var `numeric`: kotlin.ULong
+    , 
+    var `sum`: kotlin.String
+    , 
+    /**
+     * Empty when no cell holds a number, as are the largest and smallest.
+     */
+    var `average`: kotlin.String
+    , 
+    var `max`: kotlin.String
+    , 
+    var `min`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSelectionStats: FfiConverterRustBuffer<SelectionStats> {
+    override fun read(buf: ByteBuffer): SelectionStats {
+        return SelectionStats(
+            FfiConverterULong.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SelectionStats) = (
+            FfiConverterULong.allocationSize(value.`count`) +
+            FfiConverterULong.allocationSize(value.`numeric`) +
+            FfiConverterString.allocationSize(value.`sum`) +
+            FfiConverterString.allocationSize(value.`average`) +
+            FfiConverterString.allocationSize(value.`max`) +
+            FfiConverterString.allocationSize(value.`min`)
+    )
+
+    override fun write(value: SelectionStats, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`count`, buf)
+            FfiConverterULong.write(value.`numeric`, buf)
+            FfiConverterString.write(value.`sum`, buf)
+            FfiConverterString.write(value.`average`, buf)
+            FfiConverterString.write(value.`max`, buf)
+            FfiConverterString.write(value.`min`, buf)
+    }
+}
+
+
+
+/**
+ * The selection and the formula bar.
+ */
+data class SelectionView (
+    var `activeRow`: kotlin.UInt
+    , 
+    var `activeCol`: kotlin.UInt
+    , 
+    /**
+     * The selected blocks; the last holds the active cell.
+     */
+    var `ranges`: List<CellRange>
+    , 
+    /**
+     * The name box: the active cell (`B2`) or the selection's size while dragging is up to the
+     * app; a defined name when the selection is exactly one.
+     */
+    var `nameBox`: kotlin.String
+    , 
+    /**
+     * What editing the active cell starts from (its formula, or its value as typed).
+     */
+    var `formula`: kotlin.String
+    , 
+    /**
+     * The active cell can be edited (not locked on a protected sheet).
+     */
+    var `editable`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSelectionView: FfiConverterRustBuffer<SelectionView> {
+    override fun read(buf: ByteBuffer): SelectionView {
+        return SelectionView(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterSequenceTypeCellRange.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SelectionView) = (
+            FfiConverterUInt.allocationSize(value.`activeRow`) +
+            FfiConverterUInt.allocationSize(value.`activeCol`) +
+            FfiConverterSequenceTypeCellRange.allocationSize(value.`ranges`) +
+            FfiConverterString.allocationSize(value.`nameBox`) +
+            FfiConverterString.allocationSize(value.`formula`) +
+            FfiConverterBoolean.allocationSize(value.`editable`)
+    )
+
+    override fun write(value: SelectionView, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`activeRow`, buf)
+            FfiConverterUInt.write(value.`activeCol`, buf)
+            FfiConverterSequenceTypeCellRange.write(value.`ranges`, buf)
+            FfiConverterString.write(value.`nameBox`, buf)
+            FfiConverterString.write(value.`formula`, buf)
+            FfiConverterBoolean.write(value.`editable`, buf)
+    }
+}
+
+
+
+/**
+ * A chart or picture over the active sheet, and where it sits (sheet units).
+ */
+data class SheetObject (
+    var `kind`: ObjectKind
+    , 
+    /**
+     * Its place in the sheet's list of that kind: what [`WorkbookSession::chart_prims`] and [`WorkbookSession::image_bytes`] take.
+     */
+    var `index`: kotlin.UInt
+    , 
+    /**
+     * What the object and chart commands take as `id`.
+     */
+    var `id`: kotlin.UInt
+    , 
+    var `x`: kotlin.Double
+    , 
+    var `y`: kotlin.Double
+    , 
+    var `width`: kotlin.Double
+    , 
+    var `height`: kotlin.Double
+    , 
+    var `alt`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSheetObject: FfiConverterRustBuffer<SheetObject> {
+    override fun read(buf: ByteBuffer): SheetObject {
+        return SheetObject(
+            FfiConverterTypeObjectKind.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterDouble.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SheetObject) = (
+            FfiConverterTypeObjectKind.allocationSize(value.`kind`) +
+            FfiConverterUInt.allocationSize(value.`index`) +
+            FfiConverterUInt.allocationSize(value.`id`) +
+            FfiConverterDouble.allocationSize(value.`x`) +
+            FfiConverterDouble.allocationSize(value.`y`) +
+            FfiConverterDouble.allocationSize(value.`width`) +
+            FfiConverterDouble.allocationSize(value.`height`) +
+            FfiConverterString.allocationSize(value.`alt`)
+    )
+
+    override fun write(value: SheetObject, buf: ByteBuffer) {
+            FfiConverterTypeObjectKind.write(value.`kind`, buf)
+            FfiConverterUInt.write(value.`index`, buf)
+            FfiConverterUInt.write(value.`id`, buf)
+            FfiConverterDouble.write(value.`x`, buf)
+            FfiConverterDouble.write(value.`y`, buf)
+            FfiConverterDouble.write(value.`width`, buf)
+            FfiConverterDouble.write(value.`height`, buf)
+            FfiConverterString.write(value.`alt`, buf)
+    }
+}
+
+
+
+/**
+ * A sheet's tab.
+ */
+data class SheetTab (
+    var `name`: kotlin.String
+    , 
+    /**
+     * Hidden (or very hidden) sheets have no tab until they are unhidden.
+     */
+    var `hidden`: kotlin.Boolean
+    , 
+    var `protected`: kotlin.Boolean
+    , 
+    /**
+     * The protection has a password (unprotecting asks for it).
+     */
+    var `password`: kotlin.Boolean
+    , 
+    var `tabColor`: kotlin.Int?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSheetTab: FfiConverterRustBuffer<SheetTab> {
+    override fun read(buf: ByteBuffer): SheetTab {
+        return SheetTab(
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SheetTab) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterBoolean.allocationSize(value.`hidden`) +
+            FfiConverterBoolean.allocationSize(value.`protected`) +
+            FfiConverterBoolean.allocationSize(value.`password`) +
+            FfiConverterOptionalInt.allocationSize(value.`tabColor`)
+    )
+
+    override fun write(value: SheetTab, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterBoolean.write(value.`hidden`, buf)
+            FfiConverterBoolean.write(value.`protected`, buf)
+            FfiConverterBoolean.write(value.`password`, buf)
+            FfiConverterOptionalInt.write(value.`tabColor`, buf)
+    }
+}
+
+
+
+/**
+ * The active sheet's layout and view settings.
+ */
+data class SheetView (
+    var `defaultColWidth`: kotlin.Float
+    , 
+    var `defaultRowHeight`: kotlin.Float
+    , 
+    /**
+     * Frozen rows at the top and columns at the left (0: none).
+     */
+    var `frozenRows`: kotlin.UInt
+    , 
+    var `frozenCols`: kotlin.UInt
+    , 
+    /**
+     * One past the used range's last row and column (0 for an empty sheet).
+     */
+    var `usedRows`: kotlin.UInt
+    , 
+    var `usedCols`: kotlin.UInt
+    , 
+    var `maxRows`: kotlin.UInt
+    , 
+    var `maxCols`: kotlin.UInt
+    , 
+    var `gridlines`: kotlin.Boolean
+    , 
+    var `headings`: kotlin.Boolean
+    , 
+    var `rightToLeft`: kotlin.Boolean
+    , 
+    /**
+     * The sheet's zoom, in percent.
+     */
+    var `zoom`: kotlin.UInt
+    , 
+    /**
+     * The rows a filter is narrowing (their numbers show in blue), first and last.
+     */
+    var `filteredRows`: RowSpan?
+    , 
+    /**
+     * The sheet has an AutoFilter (its buttons are up).
+     */
+    var `autofilter`: kotlin.Boolean
+    , 
+    /**
+     * Show Formulas: cells show their formulas rather than their values.
+     */
+    var `showFormulas`: kotlin.Boolean
+    , 
+    /**
+     * The deepest outline level of the rows and of the columns (0: no outline), and their
+     * groups (Data > Group), inner groups before the groups around them.
+     */
+    var `rowLevels`: kotlin.UByte
+    , 
+    var `colLevels`: kotlin.UByte
+    , 
+    var `rowGroups`: List<OutlineGroupView>
+    , 
+    var `colGroups`: List<OutlineGroupView>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSheetView: FfiConverterRustBuffer<SheetView> {
+    override fun read(buf: ByteBuffer): SheetView {
+        return SheetView(
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterOptionalTypeRowSpan.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterSequenceTypeOutlineGroupView.read(buf),
+            FfiConverterSequenceTypeOutlineGroupView.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SheetView) = (
+            FfiConverterFloat.allocationSize(value.`defaultColWidth`) +
+            FfiConverterFloat.allocationSize(value.`defaultRowHeight`) +
+            FfiConverterUInt.allocationSize(value.`frozenRows`) +
+            FfiConverterUInt.allocationSize(value.`frozenCols`) +
+            FfiConverterUInt.allocationSize(value.`usedRows`) +
+            FfiConverterUInt.allocationSize(value.`usedCols`) +
+            FfiConverterUInt.allocationSize(value.`maxRows`) +
+            FfiConverterUInt.allocationSize(value.`maxCols`) +
+            FfiConverterBoolean.allocationSize(value.`gridlines`) +
+            FfiConverterBoolean.allocationSize(value.`headings`) +
+            FfiConverterBoolean.allocationSize(value.`rightToLeft`) +
+            FfiConverterUInt.allocationSize(value.`zoom`) +
+            FfiConverterOptionalTypeRowSpan.allocationSize(value.`filteredRows`) +
+            FfiConverterBoolean.allocationSize(value.`autofilter`) +
+            FfiConverterBoolean.allocationSize(value.`showFormulas`) +
+            FfiConverterUByte.allocationSize(value.`rowLevels`) +
+            FfiConverterUByte.allocationSize(value.`colLevels`) +
+            FfiConverterSequenceTypeOutlineGroupView.allocationSize(value.`rowGroups`) +
+            FfiConverterSequenceTypeOutlineGroupView.allocationSize(value.`colGroups`)
+    )
+
+    override fun write(value: SheetView, buf: ByteBuffer) {
+            FfiConverterFloat.write(value.`defaultColWidth`, buf)
+            FfiConverterFloat.write(value.`defaultRowHeight`, buf)
+            FfiConverterUInt.write(value.`frozenRows`, buf)
+            FfiConverterUInt.write(value.`frozenCols`, buf)
+            FfiConverterUInt.write(value.`usedRows`, buf)
+            FfiConverterUInt.write(value.`usedCols`, buf)
+            FfiConverterUInt.write(value.`maxRows`, buf)
+            FfiConverterUInt.write(value.`maxCols`, buf)
+            FfiConverterBoolean.write(value.`gridlines`, buf)
+            FfiConverterBoolean.write(value.`headings`, buf)
+            FfiConverterBoolean.write(value.`rightToLeft`, buf)
+            FfiConverterUInt.write(value.`zoom`, buf)
+            FfiConverterOptionalTypeRowSpan.write(value.`filteredRows`, buf)
+            FfiConverterBoolean.write(value.`autofilter`, buf)
+            FfiConverterBoolean.write(value.`showFormulas`, buf)
+            FfiConverterUByte.write(value.`rowLevels`, buf)
+            FfiConverterUByte.write(value.`colLevels`, buf)
+            FfiConverterSequenceTypeOutlineGroupView.write(value.`rowGroups`, buf)
+            FfiConverterSequenceTypeOutlineGroupView.write(value.`colGroups`, buf)
+    }
+}
+
+
+
+/**
+ * A sparkline in a cell: its drawing, in sheet units from the cell's top left corner.
+ */
+data class SparklineView (
+    var `row`: kotlin.UInt
+    , 
+    var `col`: kotlin.UInt
+    , 
+    var `prims`: List<ChartPrim>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSparklineView: FfiConverterRustBuffer<SparklineView> {
+    override fun read(buf: ByteBuffer): SparklineView {
+        return SparklineView(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterSequenceTypeChartPrim.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SparklineView) = (
+            FfiConverterUInt.allocationSize(value.`row`) +
+            FfiConverterUInt.allocationSize(value.`col`) +
+            FfiConverterSequenceTypeChartPrim.allocationSize(value.`prims`)
+    )
+
+    override fun write(value: SparklineView, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`row`, buf)
+            FfiConverterUInt.write(value.`col`, buf)
+            FfiConverterSequenceTypeChartPrim.write(value.`prims`, buf)
+    }
+}
+
+
+
+/**
+ * A colour to pick: `color` is what the colour commands take, as JSON (`"#RRGGBB"`, or a theme
+ * colour `{"theme": 4, "tint": 0.4}` that follows the workbook's theme), `argb` how it looks.
+ */
+data class Swatch (
+    var `color`: kotlin.String
+    , 
+    var `argb`: kotlin.Int
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSwatch: FfiConverterRustBuffer<Swatch> {
+    override fun read(buf: ByteBuffer): Swatch {
+        return Swatch(
+            FfiConverterString.read(buf),
+            FfiConverterInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: Swatch) = (
+            FfiConverterString.allocationSize(value.`color`) +
+            FfiConverterInt.allocationSize(value.`argb`)
+    )
+
+    override fun write(value: Swatch, buf: ByteBuffer) {
+            FfiConverterString.write(value.`color`, buf)
+            FfiConverterInt.write(value.`argb`, buf)
+    }
+}
+
+
+
+/**
+ * One data row of a table: its row on the sheet (0-based) and its values as the cells show them,
+ * in field order.
+ */
+data class TableCard (
+    var `row`: kotlin.UInt
+    , 
+    var `values`: List<kotlin.String>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTableCard: FfiConverterRustBuffer<TableCard> {
+    override fun read(buf: ByteBuffer): TableCard {
+        return TableCard(
+            FfiConverterUInt.read(buf),
+            FfiConverterSequenceString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TableCard) = (
+            FfiConverterUInt.allocationSize(value.`row`) +
+            FfiConverterSequenceString.allocationSize(value.`values`)
+    )
+
+    override fun write(value: TableCard, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`row`, buf)
+            FfiConverterSequenceString.write(value.`values`, buf)
+    }
+}
+
+
+
+/**
+ * The table the active cell is in, as Cards View shows it: its name, its column names, and its
+ * data rows (hidden and filtered-out ones left out).
+ */
+data class TableCards (
+    var `name`: kotlin.String
+    , 
+    var `fields`: List<kotlin.String>
+    , 
+    /**
+     * The table's first column on the sheet (0-based); field `i` is in column `first_col + i`.
+     */
+    var `firstCol`: kotlin.UInt
+    , 
+    var `cards`: List<TableCard>
+    , 
+    /**
+     * The table has more rows than were sent.
+     */
+    var `more`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTableCards: FfiConverterRustBuffer<TableCards> {
+    override fun read(buf: ByteBuffer): TableCards {
+        return TableCards(
+            FfiConverterString.read(buf),
+            FfiConverterSequenceString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterSequenceTypeTableCard.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TableCards) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterSequenceString.allocationSize(value.`fields`) +
+            FfiConverterUInt.allocationSize(value.`firstCol`) +
+            FfiConverterSequenceTypeTableCard.allocationSize(value.`cards`) +
+            FfiConverterBoolean.allocationSize(value.`more`)
+    )
+
+    override fun write(value: TableCards, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterSequenceString.write(value.`fields`, buf)
+            FfiConverterUInt.write(value.`firstCol`, buf)
+            FfiConverterSequenceTypeTableCard.write(value.`cards`, buf)
+            FfiConverterBoolean.write(value.`more`, buf)
+    }
+}
+
+
+
+/**
+ * The table the active cell is in: its name, style and style options, where it is, and where the
+ * active cell is in it.
+ */
+data class TableInfo (
+    var `name`: kotlin.String
+    , 
+    var `style`: kotlin.String
+    , 
+    var `headerRow`: kotlin.Boolean
+    , 
+    var `totalsRow`: kotlin.Boolean
+    , 
+    var `bandedRows`: kotlin.Boolean
+    , 
+    var `bandedCols`: kotlin.Boolean
+    , 
+    var `firstCol`: kotlin.Boolean
+    , 
+    var `lastCol`: kotlin.Boolean
+    , 
+    var `range`: CellRange
+    , 
+    /**
+     * The active cell is in the header row.
+     */
+    var `inHeader`: kotlin.Boolean
+    , 
+    /**
+     * The column the active cell totals, when it is in the total row, and its function there
+     * (`sum`, `average`… as `table.totalFunction` takes them; "" for none or a label).
+     */
+    var `totalColumn`: kotlin.String?
+    , 
+    var `totalFunction`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTableInfo: FfiConverterRustBuffer<TableInfo> {
+    override fun read(buf: ByteBuffer): TableInfo {
+        return TableInfo(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeCellRange.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TableInfo) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterString.allocationSize(value.`style`) +
+            FfiConverterBoolean.allocationSize(value.`headerRow`) +
+            FfiConverterBoolean.allocationSize(value.`totalsRow`) +
+            FfiConverterBoolean.allocationSize(value.`bandedRows`) +
+            FfiConverterBoolean.allocationSize(value.`bandedCols`) +
+            FfiConverterBoolean.allocationSize(value.`firstCol`) +
+            FfiConverterBoolean.allocationSize(value.`lastCol`) +
+            FfiConverterTypeCellRange.allocationSize(value.`range`) +
+            FfiConverterBoolean.allocationSize(value.`inHeader`) +
+            FfiConverterOptionalString.allocationSize(value.`totalColumn`) +
+            FfiConverterString.allocationSize(value.`totalFunction`)
+    )
+
+    override fun write(value: TableInfo, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterString.write(value.`style`, buf)
+            FfiConverterBoolean.write(value.`headerRow`, buf)
+            FfiConverterBoolean.write(value.`totalsRow`, buf)
+            FfiConverterBoolean.write(value.`bandedRows`, buf)
+            FfiConverterBoolean.write(value.`bandedCols`, buf)
+            FfiConverterBoolean.write(value.`firstCol`, buf)
+            FfiConverterBoolean.write(value.`lastCol`, buf)
+            FfiConverterTypeCellRange.write(value.`range`, buf)
+            FfiConverterBoolean.write(value.`inHeader`, buf)
+            FfiConverterOptionalString.write(value.`totalColumn`, buf)
+            FfiConverterString.write(value.`totalFunction`, buf)
+    }
+}
+
+
+
+/**
+ * The active cell's data validation rule in full, as the Data Validation dialog edits it.
+ */
+data class ValidationRule (
+    /**
+     * `any`, `whole`, `decimal`, `list`, `date`, `time`, `textLength` or `custom`.
+     */
+    var `kind`: kotlin.String
+    , 
+    /**
+     * `between`, `notBetween`, `equal`, `notEqual`, `greater`, `less`, `greaterOrEqual` or
+     * `lessOrEqual`.
+     */
+    var `operator`: kotlin.String
+    , 
+    /**
+     * As one would type them: a list's items without quotes, a date as `2026-01-31`, a time as
+     * `9:30`, else the formula without its `=`.
+     */
+    var `formula1`: kotlin.String
+    , 
+    var `formula2`: kotlin.String
+    , 
+    var `ignoreBlank`: kotlin.Boolean
+    , 
+    var `dropdown`: kotlin.Boolean
+    , 
+    var `inputTitle`: kotlin.String
+    , 
+    var `inputMessage`: kotlin.String
+    , 
+    /**
+     * `stop`, `warning` or `information`.
+     */
+    var `errorStyle`: kotlin.String
+    , 
+    var `errorTitle`: kotlin.String
+    , 
+    var `errorMessage`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeValidationRule: FfiConverterRustBuffer<ValidationRule> {
+    override fun read(buf: ByteBuffer): ValidationRule {
+        return ValidationRule(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ValidationRule) = (
+            FfiConverterString.allocationSize(value.`kind`) +
+            FfiConverterString.allocationSize(value.`operator`) +
+            FfiConverterString.allocationSize(value.`formula1`) +
+            FfiConverterString.allocationSize(value.`formula2`) +
+            FfiConverterBoolean.allocationSize(value.`ignoreBlank`) +
+            FfiConverterBoolean.allocationSize(value.`dropdown`) +
+            FfiConverterString.allocationSize(value.`inputTitle`) +
+            FfiConverterString.allocationSize(value.`inputMessage`) +
+            FfiConverterString.allocationSize(value.`errorStyle`) +
+            FfiConverterString.allocationSize(value.`errorTitle`) +
+            FfiConverterString.allocationSize(value.`errorMessage`)
+    )
+
+    override fun write(value: ValidationRule, buf: ByteBuffer) {
+            FfiConverterString.write(value.`kind`, buf)
+            FfiConverterString.write(value.`operator`, buf)
+            FfiConverterString.write(value.`formula1`, buf)
+            FfiConverterString.write(value.`formula2`, buf)
+            FfiConverterBoolean.write(value.`ignoreBlank`, buf)
+            FfiConverterBoolean.write(value.`dropdown`, buf)
+            FfiConverterString.write(value.`inputTitle`, buf)
+            FfiConverterString.write(value.`inputMessage`, buf)
+            FfiConverterString.write(value.`errorStyle`, buf)
+            FfiConverterString.write(value.`errorTitle`, buf)
+            FfiConverterString.write(value.`errorMessage`, buf)
+    }
+}
+
+
+
+/**
+ * The active cell's data validation, as the grid offers it: the list to pick from (a list rule
+ * with an in-cell drop-down) and the input message to show.
+ */
+data class ValidationView (
+    var `items`: List<kotlin.String>
+    , 
+    var `title`: kotlin.String
+    , 
+    var `message`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeValidationView: FfiConverterRustBuffer<ValidationView> {
+    override fun read(buf: ByteBuffer): ValidationView {
+        return ValidationView(
+            FfiConverterSequenceString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ValidationView) = (
+            FfiConverterSequenceString.allocationSize(value.`items`) +
+            FfiConverterString.allocationSize(value.`title`) +
+            FfiConverterString.allocationSize(value.`message`)
+    )
+
+    override fun write(value: ValidationView, buf: ByteBuffer) {
+            FfiConverterSequenceString.write(value.`items`, buf)
+            FfiConverterString.write(value.`title`, buf)
+            FfiConverterString.write(value.`message`, buf)
+    }
+}
+
+
+
+/**
+ * The visible part of the active sheet.
+ */
+data class Viewport (
+    var `sheet`: kotlin.UInt
+    , 
+    var `revision`: kotlin.ULong
+    , 
+    /**
+     * The rows and columns asked for, hidden ones left out.
+     */
+    var `rows`: List<Line>
+    , 
+    var `cols`: List<Line>
+    , 
+    /**
+     * The cells that show something: text, a fill, a border, a bar or an icon.
+     */
+    var `cells`: List<CellView>
+    , 
+    /**
+     * Merged blocks that reach into the viewport.
+     */
+    var `merges`: List<CellRange>
+    , 
+    /**
+     * The sparklines in the viewport's cells.
+     */
+    var `sparklines`: List<SparklineView>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeViewport: FfiConverterRustBuffer<Viewport> {
+    override fun read(buf: ByteBuffer): Viewport {
+        return Viewport(
+            FfiConverterUInt.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterSequenceTypeLine.read(buf),
+            FfiConverterSequenceTypeLine.read(buf),
+            FfiConverterSequenceTypeCellView.read(buf),
+            FfiConverterSequenceTypeCellRange.read(buf),
+            FfiConverterSequenceTypeSparklineView.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: Viewport) = (
+            FfiConverterUInt.allocationSize(value.`sheet`) +
+            FfiConverterULong.allocationSize(value.`revision`) +
+            FfiConverterSequenceTypeLine.allocationSize(value.`rows`) +
+            FfiConverterSequenceTypeLine.allocationSize(value.`cols`) +
+            FfiConverterSequenceTypeCellView.allocationSize(value.`cells`) +
+            FfiConverterSequenceTypeCellRange.allocationSize(value.`merges`) +
+            FfiConverterSequenceTypeSparklineView.allocationSize(value.`sparklines`)
+    )
+
+    override fun write(value: Viewport, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`sheet`, buf)
+            FfiConverterULong.write(value.`revision`, buf)
+            FfiConverterSequenceTypeLine.write(value.`rows`, buf)
+            FfiConverterSequenceTypeLine.write(value.`cols`, buf)
+            FfiConverterSequenceTypeCellView.write(value.`cells`, buf)
+            FfiConverterSequenceTypeCellRange.write(value.`merges`, buf)
+            FfiConverterSequenceTypeSparklineView.write(value.`sparklines`, buf)
+    }
+}
+
+
+
+/**
+ * The workbook as the editor's chrome shows it.
+ */
+data class WorkbookInfo (
+    /**
+     * Changes when another workbook is opened or created.
+     */
+    var `documentId`: kotlin.ULong
+    , 
+    /**
+     * Changes with every edit, undo and redo: ask for the viewport again when it does.
+     */
+    var `revision`: kotlin.ULong
+    , 
+    var `title`: kotlin.String
+    , 
+    var `path`: kotlin.String?
+    , 
+    var `dirty`: kotlin.Boolean
+    , 
+    var `canUndo`: kotlin.Boolean
+    , 
+    var `canRedo`: kotlin.Boolean
+    , 
+    var `undoLabel`: kotlin.String?
+    , 
+    var `redoLabel`: kotlin.String?
+    , 
+    var `sheets`: List<SheetTab>
+    , 
+    var `activeSheet`: kotlin.UInt
+    , 
+    /**
+     * Protect Workbook is on (sheets can't be added, moved, renamed or deleted), and whether a
+     * password guards it.
+     */
+    var `structureLocked`: kotlin.Boolean
+    , 
+    var `structurePassword`: kotlin.Boolean
+    , 
+    /**
+     * Calculation Options: `automatic`, `automaticExceptTables` or `manual`.
+     */
+    var `calcMode`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeWorkbookInfo: FfiConverterRustBuffer<WorkbookInfo> {
+    override fun read(buf: ByteBuffer): WorkbookInfo {
+        return WorkbookInfo(
+            FfiConverterULong.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterOptionalString.read(buf),
+            FfiConverterSequenceTypeSheetTab.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: WorkbookInfo) = (
+            FfiConverterULong.allocationSize(value.`documentId`) +
+            FfiConverterULong.allocationSize(value.`revision`) +
+            FfiConverterString.allocationSize(value.`title`) +
+            FfiConverterOptionalString.allocationSize(value.`path`) +
+            FfiConverterBoolean.allocationSize(value.`dirty`) +
+            FfiConverterBoolean.allocationSize(value.`canUndo`) +
+            FfiConverterBoolean.allocationSize(value.`canRedo`) +
+            FfiConverterOptionalString.allocationSize(value.`undoLabel`) +
+            FfiConverterOptionalString.allocationSize(value.`redoLabel`) +
+            FfiConverterSequenceTypeSheetTab.allocationSize(value.`sheets`) +
+            FfiConverterUInt.allocationSize(value.`activeSheet`) +
+            FfiConverterBoolean.allocationSize(value.`structureLocked`) +
+            FfiConverterBoolean.allocationSize(value.`structurePassword`) +
+            FfiConverterString.allocationSize(value.`calcMode`)
+    )
+
+    override fun write(value: WorkbookInfo, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`documentId`, buf)
+            FfiConverterULong.write(value.`revision`, buf)
+            FfiConverterString.write(value.`title`, buf)
+            FfiConverterOptionalString.write(value.`path`, buf)
+            FfiConverterBoolean.write(value.`dirty`, buf)
+            FfiConverterBoolean.write(value.`canUndo`, buf)
+            FfiConverterBoolean.write(value.`canRedo`, buf)
+            FfiConverterOptionalString.write(value.`undoLabel`, buf)
+            FfiConverterOptionalString.write(value.`redoLabel`, buf)
+            FfiConverterSequenceTypeSheetTab.write(value.`sheets`, buf)
+            FfiConverterUInt.write(value.`activeSheet`, buf)
+            FfiConverterBoolean.write(value.`structureLocked`, buf)
+            FfiConverterBoolean.write(value.`structurePassword`, buf)
+            FfiConverterString.write(value.`calcMode`, buf)
+    }
+}
+
+
+
+/**
+ * Where text sits across a cell. `General` puts numbers and dates on the right, text on the
+ * left and logical values and errors in the middle ([`CellView::numeric`] tells which).
+ */
+
+enum class Across {
+    
+    GENERAL,
+    LEFT,
+    CENTER,
+    RIGHT,
+    FILL,
+    JUSTIFY,
+    OVER_SELECTION,
+    DISTRIBUTED;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeAcross: FfiConverterRustBuffer<Across> {
+    override fun read(buf: ByteBuffer) = try {
+        Across.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: Across) = 4UL
+
+    override fun write(value: Across, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * One drawing step of a chart, in the chart's own space (origin top left, y down, the size asked
+ * for). Points are flattened `x, y` pairs; angles are radians clockwise from 12 o'clock.
+ */
+sealed class ChartPrim {
+    
+    data class Rect(
+        val `x`: kotlin.Float, 
+        val `y`: kotlin.Float, 
+        val `w`: kotlin.Float, 
+        val `h`: kotlin.Float, 
+        val `fill`: kotlin.Int?, 
+        val `stroke`: kotlin.Int?, 
+        val `strokeWidth`: kotlin.Float, 
+        val `radius`: kotlin.Float) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class Line(
+        val `points`: List<kotlin.Float>, 
+        val `color`: kotlin.Int, 
+        val `width`: kotlin.Float, 
+        val `dash`: kotlin.Boolean) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class Polygon(
+        val `points`: List<kotlin.Float>, 
+        val `fill`: kotlin.Int, 
+        val `stroke`: kotlin.Int?, 
+        val `strokeWidth`: kotlin.Float) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class Wedge(
+        val `cx`: kotlin.Float, 
+        val `cy`: kotlin.Float, 
+        val `rOuter`: kotlin.Float, 
+        val `rInner`: kotlin.Float, 
+        val `a0`: kotlin.Float, 
+        val `a1`: kotlin.Float, 
+        val `fill`: kotlin.Int, 
+        val `stroke`: kotlin.Int?, 
+        val `strokeWidth`: kotlin.Float) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class Circle(
+        val `cx`: kotlin.Float, 
+        val `cy`: kotlin.Float, 
+        val `r`: kotlin.Float, 
+        val `fill`: kotlin.Int?, 
+        val `stroke`: kotlin.Int?, 
+        val `strokeWidth`: kotlin.Float) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+    data class Text(
+        val `x`: kotlin.Float, 
+        val `y`: kotlin.Float, 
+        val `text`: kotlin.String, 
+        val `size`: kotlin.Float, 
+        val `color`: kotlin.Int, 
+        val `bold`: kotlin.Boolean, 
+        val `across`: io.github.shourovrm.rowcraft.engine.TextAnchor, 
+        val `down`: io.github.shourovrm.rowcraft.engine.TextAnchor, 
+        val `rotation`: kotlin.Float) : ChartPrim()
+        
+    {
+        
+
+        companion object
+    }
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeChartPrim : FfiConverterRustBuffer<ChartPrim>{
+    override fun read(buf: ByteBuffer): ChartPrim {
+        return when(buf.getInt()) {
+            1 -> ChartPrim.Rect(
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                )
+            2 -> ChartPrim.Line(
+                FfiConverterSequenceFloat.read(buf),
+                FfiConverterInt.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterBoolean.read(buf),
+                )
+            3 -> ChartPrim.Polygon(
+                FfiConverterSequenceFloat.read(buf),
+                FfiConverterInt.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterFloat.read(buf),
+                )
+            4 -> ChartPrim.Wedge(
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterInt.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterFloat.read(buf),
+                )
+            5 -> ChartPrim.Circle(
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterOptionalInt.read(buf),
+                FfiConverterFloat.read(buf),
+                )
+            6 -> ChartPrim.Text(
+                FfiConverterFloat.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterString.read(buf),
+                FfiConverterFloat.read(buf),
+                FfiConverterInt.read(buf),
+                FfiConverterBoolean.read(buf),
+                FfiConverterTypeTextAnchor.read(buf),
+                FfiConverterTypeTextAnchor.read(buf),
+                FfiConverterFloat.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: ChartPrim): ULong = when(value) {
+        is ChartPrim.Rect -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterFloat.allocationSize(value.`x`)
+                + FfiConverterFloat.allocationSize(value.`y`)
+                + FfiConverterFloat.allocationSize(value.`w`)
+                + FfiConverterFloat.allocationSize(value.`h`)
+                + FfiConverterOptionalInt.allocationSize(value.`fill`)
+                + FfiConverterOptionalInt.allocationSize(value.`stroke`)
+                + FfiConverterFloat.allocationSize(value.`strokeWidth`)
+                + FfiConverterFloat.allocationSize(value.`radius`)
+            )
+        }
+        is ChartPrim.Line -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterSequenceFloat.allocationSize(value.`points`)
+                + FfiConverterInt.allocationSize(value.`color`)
+                + FfiConverterFloat.allocationSize(value.`width`)
+                + FfiConverterBoolean.allocationSize(value.`dash`)
+            )
+        }
+        is ChartPrim.Polygon -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterSequenceFloat.allocationSize(value.`points`)
+                + FfiConverterInt.allocationSize(value.`fill`)
+                + FfiConverterOptionalInt.allocationSize(value.`stroke`)
+                + FfiConverterFloat.allocationSize(value.`strokeWidth`)
+            )
+        }
+        is ChartPrim.Wedge -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterFloat.allocationSize(value.`cx`)
+                + FfiConverterFloat.allocationSize(value.`cy`)
+                + FfiConverterFloat.allocationSize(value.`rOuter`)
+                + FfiConverterFloat.allocationSize(value.`rInner`)
+                + FfiConverterFloat.allocationSize(value.`a0`)
+                + FfiConverterFloat.allocationSize(value.`a1`)
+                + FfiConverterInt.allocationSize(value.`fill`)
+                + FfiConverterOptionalInt.allocationSize(value.`stroke`)
+                + FfiConverterFloat.allocationSize(value.`strokeWidth`)
+            )
+        }
+        is ChartPrim.Circle -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterFloat.allocationSize(value.`cx`)
+                + FfiConverterFloat.allocationSize(value.`cy`)
+                + FfiConverterFloat.allocationSize(value.`r`)
+                + FfiConverterOptionalInt.allocationSize(value.`fill`)
+                + FfiConverterOptionalInt.allocationSize(value.`stroke`)
+                + FfiConverterFloat.allocationSize(value.`strokeWidth`)
+            )
+        }
+        is ChartPrim.Text -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterFloat.allocationSize(value.`x`)
+                + FfiConverterFloat.allocationSize(value.`y`)
+                + FfiConverterString.allocationSize(value.`text`)
+                + FfiConverterFloat.allocationSize(value.`size`)
+                + FfiConverterInt.allocationSize(value.`color`)
+                + FfiConverterBoolean.allocationSize(value.`bold`)
+                + FfiConverterTypeTextAnchor.allocationSize(value.`across`)
+                + FfiConverterTypeTextAnchor.allocationSize(value.`down`)
+                + FfiConverterFloat.allocationSize(value.`rotation`)
+            )
+        }
+    }
+
+    override fun write(value: ChartPrim, buf: ByteBuffer) {
+        when(value) {
+            is ChartPrim.Rect -> {
+                buf.putInt(1)
+                FfiConverterFloat.write(value.`x`, buf)
+                FfiConverterFloat.write(value.`y`, buf)
+                FfiConverterFloat.write(value.`w`, buf)
+                FfiConverterFloat.write(value.`h`, buf)
+                FfiConverterOptionalInt.write(value.`fill`, buf)
+                FfiConverterOptionalInt.write(value.`stroke`, buf)
+                FfiConverterFloat.write(value.`strokeWidth`, buf)
+                FfiConverterFloat.write(value.`radius`, buf)
+                Unit
+            }
+            is ChartPrim.Line -> {
+                buf.putInt(2)
+                FfiConverterSequenceFloat.write(value.`points`, buf)
+                FfiConverterInt.write(value.`color`, buf)
+                FfiConverterFloat.write(value.`width`, buf)
+                FfiConverterBoolean.write(value.`dash`, buf)
+                Unit
+            }
+            is ChartPrim.Polygon -> {
+                buf.putInt(3)
+                FfiConverterSequenceFloat.write(value.`points`, buf)
+                FfiConverterInt.write(value.`fill`, buf)
+                FfiConverterOptionalInt.write(value.`stroke`, buf)
+                FfiConverterFloat.write(value.`strokeWidth`, buf)
+                Unit
+            }
+            is ChartPrim.Wedge -> {
+                buf.putInt(4)
+                FfiConverterFloat.write(value.`cx`, buf)
+                FfiConverterFloat.write(value.`cy`, buf)
+                FfiConverterFloat.write(value.`rOuter`, buf)
+                FfiConverterFloat.write(value.`rInner`, buf)
+                FfiConverterFloat.write(value.`a0`, buf)
+                FfiConverterFloat.write(value.`a1`, buf)
+                FfiConverterInt.write(value.`fill`, buf)
+                FfiConverterOptionalInt.write(value.`stroke`, buf)
+                FfiConverterFloat.write(value.`strokeWidth`, buf)
+                Unit
+            }
+            is ChartPrim.Circle -> {
+                buf.putInt(5)
+                FfiConverterFloat.write(value.`cx`, buf)
+                FfiConverterFloat.write(value.`cy`, buf)
+                FfiConverterFloat.write(value.`r`, buf)
+                FfiConverterOptionalInt.write(value.`fill`, buf)
+                FfiConverterOptionalInt.write(value.`stroke`, buf)
+                FfiConverterFloat.write(value.`strokeWidth`, buf)
+                Unit
+            }
+            is ChartPrim.Text -> {
+                buf.putInt(6)
+                FfiConverterFloat.write(value.`x`, buf)
+                FfiConverterFloat.write(value.`y`, buf)
+                FfiConverterString.write(value.`text`, buf)
+                FfiConverterFloat.write(value.`size`, buf)
+                FfiConverterInt.write(value.`color`, buf)
+                FfiConverterBoolean.write(value.`bold`, buf)
+                FfiConverterTypeTextAnchor.write(value.`across`, buf)
+                FfiConverterTypeTextAnchor.write(value.`down`, buf)
+                FfiConverterFloat.write(value.`rotation`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
+ * Where text sits down a cell.
+ */
+
+enum class Down {
+    
+    TOP,
+    CENTER,
+    BOTTOM,
+    JUSTIFY,
+    DISTRIBUTED;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeDown: FfiConverterRustBuffer<Down> {
+    override fun read(buf: ByteBuffer) = try {
+        Down.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: Down) = 4UL
+
+    override fun write(value: Down, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
 
 
 
@@ -1567,6 +5588,190 @@ public object FfiConverterTypeEngineError : FfiConverterRustBuffer<EngineExcepti
 
 
 
+enum class ObjectKind {
+    
+    CHART,
+    PICTURE;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeObjectKind: FfiConverterRustBuffer<ObjectKind> {
+    override fun read(buf: ByteBuffer) = try {
+        ObjectKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: ObjectKind) = 4UL
+
+    override fun write(value: ObjectKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * How a border line is drawn.
+ */
+
+enum class Stroke {
+    
+    THIN,
+    MEDIUM,
+    THICK,
+    DASHED,
+    DOTTED,
+    DOUBLE,
+    HAIR,
+    MEDIUM_DASHED,
+    DASH_DOT,
+    MEDIUM_DASH_DOT,
+    DASH_DOT_DOT,
+    MEDIUM_DASH_DOT_DOT,
+    SLANT_DASH_DOT;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeStroke: FfiConverterRustBuffer<Stroke> {
+    override fun read(buf: ByteBuffer) = try {
+        Stroke.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: Stroke) = 4UL
+
+    override fun write(value: Stroke, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * How text sits on its anchor point, across and down.
+ */
+
+enum class TextAnchor {
+    
+    START,
+    MIDDLE,
+    END;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTextAnchor: FfiConverterRustBuffer<TextAnchor> {
+    override fun read(buf: ByteBuffer) = try {
+        TextAnchor.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TextAnchor) = 4UL
+
+    override fun write(value: TextAnchor, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalInt: FfiConverterRustBuffer<kotlin.Int?> {
+    override fun read(buf: ByteBuffer): kotlin.Int? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterInt.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.Int?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterInt.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.Int?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterInt.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalBoolean: FfiConverterRustBuffer<kotlin.Boolean?> {
+    override fun read(buf: ByteBuffer): kotlin.Boolean? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterBoolean.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.Boolean?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterBoolean.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.Boolean?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterBoolean.write(value, buf)
+        }
+    }
+}
+
+
+
+
 /**
  * @suppress
  */
@@ -1602,6 +5807,510 @@ public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?>
 /**
  * @suppress
  */
+public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
+    override fun read(buf: ByteBuffer): kotlin.ByteArray? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterByteArray.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.ByteArray?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterByteArray.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.ByteArray?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterByteArray.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeCellIcon: FfiConverterRustBuffer<CellIcon?> {
+    override fun read(buf: ByteBuffer): CellIcon? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeCellIcon.read(buf)
+    }
+
+    override fun allocationSize(value: CellIcon?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeCellIcon.allocationSize(value)
+        }
+    }
+
+    override fun write(value: CellIcon?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeCellIcon.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeChartInfo: FfiConverterRustBuffer<ChartInfo?> {
+    override fun read(buf: ByteBuffer): ChartInfo? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeChartInfo.read(buf)
+    }
+
+    override fun allocationSize(value: ChartInfo?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeChartInfo.allocationSize(value)
+        }
+    }
+
+    override fun write(value: ChartInfo?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeChartInfo.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeCommentView: FfiConverterRustBuffer<CommentView?> {
+    override fun read(buf: ByteBuffer): CommentView? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeCommentView.read(buf)
+    }
+
+    override fun allocationSize(value: CommentView?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeCommentView.allocationSize(value)
+        }
+    }
+
+    override fun write(value: CommentView?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeCommentView.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeDataBar: FfiConverterRustBuffer<DataBar?> {
+    override fun read(buf: ByteBuffer): DataBar? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeDataBar.read(buf)
+    }
+
+    override fun allocationSize(value: DataBar?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeDataBar.allocationSize(value)
+        }
+    }
+
+    override fun write(value: DataBar?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeDataBar.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeEdge: FfiConverterRustBuffer<Edge?> {
+    override fun read(buf: ByteBuffer): Edge? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeEdge.read(buf)
+    }
+
+    override fun allocationSize(value: Edge?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeEdge.allocationSize(value)
+        }
+    }
+
+    override fun write(value: Edge?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeEdge.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeEntryAlert: FfiConverterRustBuffer<EntryAlert?> {
+    override fun read(buf: ByteBuffer): EntryAlert? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeEntryAlert.read(buf)
+    }
+
+    override fun allocationSize(value: EntryAlert?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeEntryAlert.allocationSize(value)
+        }
+    }
+
+    override fun write(value: EntryAlert?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeEntryAlert.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypePivotInfo: FfiConverterRustBuffer<PivotInfo?> {
+    override fun read(buf: ByteBuffer): PivotInfo? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePivotInfo.read(buf)
+    }
+
+    override fun allocationSize(value: PivotInfo?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePivotInfo.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PivotInfo?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePivotInfo.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeRowSpan: FfiConverterRustBuffer<RowSpan?> {
+    override fun read(buf: ByteBuffer): RowSpan? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeRowSpan.read(buf)
+    }
+
+    override fun allocationSize(value: RowSpan?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeRowSpan.allocationSize(value)
+        }
+    }
+
+    override fun write(value: RowSpan?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeRowSpan.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeSelectionStats: FfiConverterRustBuffer<SelectionStats?> {
+    override fun read(buf: ByteBuffer): SelectionStats? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeSelectionStats.read(buf)
+    }
+
+    override fun allocationSize(value: SelectionStats?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeSelectionStats.allocationSize(value)
+        }
+    }
+
+    override fun write(value: SelectionStats?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeSelectionStats.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeTableCards: FfiConverterRustBuffer<TableCards?> {
+    override fun read(buf: ByteBuffer): TableCards? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTableCards.read(buf)
+    }
+
+    override fun allocationSize(value: TableCards?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTableCards.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TableCards?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTableCards.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeTableInfo: FfiConverterRustBuffer<TableInfo?> {
+    override fun read(buf: ByteBuffer): TableInfo? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTableInfo.read(buf)
+    }
+
+    override fun allocationSize(value: TableInfo?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTableInfo.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TableInfo?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTableInfo.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeValidationRule: FfiConverterRustBuffer<ValidationRule?> {
+    override fun read(buf: ByteBuffer): ValidationRule? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeValidationRule.read(buf)
+    }
+
+    override fun allocationSize(value: ValidationRule?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeValidationRule.allocationSize(value)
+        }
+    }
+
+    override fun write(value: ValidationRule?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeValidationRule.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeValidationView: FfiConverterRustBuffer<ValidationView?> {
+    override fun read(buf: ByteBuffer): ValidationView? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeValidationView.read(buf)
+    }
+
+    override fun allocationSize(value: ValidationView?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeValidationView.allocationSize(value)
+        }
+    }
+
+    override fun write(value: ValidationView?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeValidationView.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceInt: FfiConverterRustBuffer<List<kotlin.Int>> {
+    override fun read(buf: ByteBuffer): List<kotlin.Int> {
+        val len = buf.getInt()
+        return List<kotlin.Int>(len) {
+            FfiConverterInt.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.Int>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterInt.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.Int>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterInt.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceFloat: FfiConverterRustBuffer<List<kotlin.Float>> {
+    override fun read(buf: ByteBuffer): List<kotlin.Float> {
+        val len = buf.getInt()
+        return List<kotlin.Float>(len) {
+            FfiConverterFloat.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.Float>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterFloat.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.Float>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterFloat.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
     override fun read(buf: ByteBuffer): List<kotlin.String> {
         val len = buf.getInt()
@@ -1620,6 +6329,454 @@ public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.Str
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterString.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCellRange: FfiConverterRustBuffer<List<CellRange>> {
+    override fun read(buf: ByteBuffer): List<CellRange> {
+        val len = buf.getInt()
+        return List<CellRange>(len) {
+            FfiConverterTypeCellRange.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CellRange>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCellRange.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CellRange>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCellRange.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCellView: FfiConverterRustBuffer<List<CellView>> {
+    override fun read(buf: ByteBuffer): List<CellView> {
+        val len = buf.getInt()
+        return List<CellView>(len) {
+            FfiConverterTypeCellView.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CellView>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCellView.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CellView>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCellView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCommentItem: FfiConverterRustBuffer<List<CommentItem>> {
+    override fun read(buf: ByteBuffer): List<CommentItem> {
+        val len = buf.getInt()
+        return List<CommentItem>(len) {
+            FfiConverterTypeCommentItem.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CommentItem>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCommentItem.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CommentItem>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCommentItem.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCommentReply: FfiConverterRustBuffer<List<CommentReply>> {
+    override fun read(buf: ByteBuffer): List<CommentReply> {
+        val len = buf.getInt()
+        return List<CommentReply>(len) {
+            FfiConverterTypeCommentReply.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CommentReply>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCommentReply.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CommentReply>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCommentReply.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeFilterValue: FfiConverterRustBuffer<List<FilterValue>> {
+    override fun read(buf: ByteBuffer): List<FilterValue> {
+        val len = buf.getInt()
+        return List<FilterValue>(len) {
+            FfiConverterTypeFilterValue.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<FilterValue>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeFilterValue.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<FilterValue>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeFilterValue.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeFitText: FfiConverterRustBuffer<List<FitText>> {
+    override fun read(buf: ByteBuffer): List<FitText> {
+        val len = buf.getInt()
+        return List<FitText>(len) {
+            FfiConverterTypeFitText.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<FitText>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeFitText.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<FitText>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeFitText.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeLine: FfiConverterRustBuffer<List<Line>> {
+    override fun read(buf: ByteBuffer): List<Line> {
+        val len = buf.getInt()
+        return List<Line>(len) {
+            FfiConverterTypeLine.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<Line>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeLine.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<Line>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeLine.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeOutlineGroupView: FfiConverterRustBuffer<List<OutlineGroupView>> {
+    override fun read(buf: ByteBuffer): List<OutlineGroupView> {
+        val len = buf.getInt()
+        return List<OutlineGroupView>(len) {
+            FfiConverterTypeOutlineGroupView.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<OutlineGroupView>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeOutlineGroupView.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<OutlineGroupView>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeOutlineGroupView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeRuleItem: FfiConverterRustBuffer<List<RuleItem>> {
+    override fun read(buf: ByteBuffer): List<RuleItem> {
+        val len = buf.getInt()
+        return List<RuleItem>(len) {
+            FfiConverterTypeRuleItem.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<RuleItem>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeRuleItem.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<RuleItem>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeRuleItem.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeSheetObject: FfiConverterRustBuffer<List<SheetObject>> {
+    override fun read(buf: ByteBuffer): List<SheetObject> {
+        val len = buf.getInt()
+        return List<SheetObject>(len) {
+            FfiConverterTypeSheetObject.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SheetObject>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSheetObject.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SheetObject>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSheetObject.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeSheetTab: FfiConverterRustBuffer<List<SheetTab>> {
+    override fun read(buf: ByteBuffer): List<SheetTab> {
+        val len = buf.getInt()
+        return List<SheetTab>(len) {
+            FfiConverterTypeSheetTab.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SheetTab>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSheetTab.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SheetTab>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSheetTab.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeSparklineView: FfiConverterRustBuffer<List<SparklineView>> {
+    override fun read(buf: ByteBuffer): List<SparklineView> {
+        val len = buf.getInt()
+        return List<SparklineView>(len) {
+            FfiConverterTypeSparklineView.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SparklineView>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSparklineView.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SparklineView>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSparklineView.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeSwatch: FfiConverterRustBuffer<List<Swatch>> {
+    override fun read(buf: ByteBuffer): List<Swatch> {
+        val len = buf.getInt()
+        return List<Swatch>(len) {
+            FfiConverterTypeSwatch.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<Swatch>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSwatch.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<Swatch>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSwatch.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTableCard: FfiConverterRustBuffer<List<TableCard>> {
+    override fun read(buf: ByteBuffer): List<TableCard> {
+        val len = buf.getInt()
+        return List<TableCard>(len) {
+            FfiConverterTypeTableCard.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TableCard>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTableCard.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TableCard>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTableCard.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeChartPrim: FfiConverterRustBuffer<List<ChartPrim>> {
+    override fun read(buf: ByteBuffer): List<ChartPrim> {
+        val len = buf.getInt()
+        return List<ChartPrim>(len) {
+            FfiConverterTypeChartPrim.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ChartPrim>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeChartPrim.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ChartPrim>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeChartPrim.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceSequenceTypeSwatch: FfiConverterRustBuffer<List<List<Swatch>>> {
+    override fun read(buf: ByteBuffer): List<List<Swatch>> {
+        val len = buf.getInt()
+        return List<List<Swatch>>(len) {
+            FfiConverterSequenceTypeSwatch.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<List<Swatch>>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterSequenceTypeSwatch.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<List<Swatch>>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterSequenceTypeSwatch.write(it, buf)
         }
     }
 }

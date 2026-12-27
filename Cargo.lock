@@ -1437,6 +1437,7 @@ name = "rowcraft-bridge"
 version = "0.0.1"
 dependencies = [
  "android_logger",
+ "gridcraft-chart",
  "gridcraft-engine",
  "log",
  "serde_json",

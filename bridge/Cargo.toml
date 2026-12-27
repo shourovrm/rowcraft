@@ -13,6 +13,7 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 # GridCraft v0.20.0. The tag is written as its commit so that it cannot move.
 gridcraft-engine = { version = "=0.20.0", git = "https://github.com/storytold/gridcraft", rev = "fc9fd456b70041e7beced6d295085b83349c3ea3" }
+gridcraft-chart = { version = "=0.20.0", git = "https://github.com/storytold/gridcraft", rev = "fc9fd456b70041e7beced6d295085b83349c3ea3" }
 serde_json = "1"
 thiserror = "2"
 log = "0.4"
