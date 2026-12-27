@@ -7,12 +7,12 @@ import org.junit.Test
 
 class RowAndNameTest {
     @Test
-    fun `only changed fields are written`() {
+    fun `only changed fields are written, as they were typed`() {
         val card = TableCard(3u, listOf("a", "1"))
         val table = TableCards("T", listOf("Name", "Qty"), 1u, listOf(card), false)
         assertEquals(
-            listOf(Command("cell.set", """{"cell":"C4","input":"2.5"}""")),
-            rowWrites(table, card, listOf("a", "২,৫"))
+            listOf(Command("cell.set", """{"cell":"C4","input":"2,500"}""")),
+            rowWrites(table, card, listOf("a", "2,500"))
         )
     }
 

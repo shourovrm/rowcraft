@@ -2,6 +2,7 @@ package io.github.shourovrm.rowcraft.tools
 
 import io.github.shourovrm.rowcraft.document.columnName
 import io.github.shourovrm.rowcraft.document.name
+import io.github.shourovrm.rowcraft.document.parseDecimal
 import io.github.shourovrm.rowcraft.engine.CellRange
 
 enum class SortBy(val engineName: String) {

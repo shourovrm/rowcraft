@@ -9,5 +9,5 @@ fun rowWrites(table: TableCards, card: TableCard, fields: List<String>): List<Co
     fields.mapIndexedNotNull { index, text ->
         if (text == card.values[index]) return@mapIndexedNotNull null
         val cell = cellName(card.row.toInt(), table.firstCol.toInt() + index)
-        command("cell.set", "cell" to cell, "input" to typedValue(text))
+        command("cell.set", "cell" to cell, "input" to text)
     }

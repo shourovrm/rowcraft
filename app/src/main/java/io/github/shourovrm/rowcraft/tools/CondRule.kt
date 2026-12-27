@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.tools
 
+import io.github.shourovrm.rowcraft.document.parseDecimal
 import io.github.shourovrm.rowcraft.engine.RuleItem
 
 /** What a rule's editor asks for besides its colours. */

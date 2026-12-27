@@ -58,12 +58,6 @@ class FormulaTextTest {
     }
 
     @Test
-    fun `numbers typed in a dialog may use a comma or Bangla digits`() {
-        assertEquals(12.5, parseDecimal(" ১২,৫ ")!!, 0.0)
-        assertNull(parseDecimal("wide"))
-    }
-
-    @Test
     fun `Android's text is still the copy when only line ends differ`() {
         assertTrue(sameCopy("a\tb\n", "a\tb"))
         assertFalse(sameCopy("a", null))

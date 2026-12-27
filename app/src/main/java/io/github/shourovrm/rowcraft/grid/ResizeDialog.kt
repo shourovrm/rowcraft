@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import io.github.shourovrm.rowcraft.R
 import io.github.shourovrm.rowcraft.document.WorkbookController
+import io.github.shourovrm.rowcraft.document.parseDecimal
 
 /** Asks for a row's height or a column's width. */
 @Composable
