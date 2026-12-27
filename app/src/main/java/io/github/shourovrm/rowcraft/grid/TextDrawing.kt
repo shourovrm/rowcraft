@@ -70,12 +70,18 @@ private fun drawOneLine(canvas: Canvas, text: CellText, drawing: PaneDrawing) {
         paint.textSize *= text.width.coerceAtLeast(1f) / width
         width = paint.measureText(text.cell.text)
     }
+    // A number cut short would read as a smaller one.
+    val tooWide = text.cell.numeric && width > text.box.width
+    val content = if (tooWide) hashes(text) else text.cell.text
     val room = roomFor(text, width - text.width, drawing)
     canvas.save()
     canvas.clipRect(room.left, room.top, room.right, room.bottom)
-    canvas.drawText(text.cell.text, startX(text, width), baseline(text), paint)
+    canvas.drawText(content, startX(text, paint.measureText(content)), baseline(text), paint)
     canvas.restore()
 }
+
+private fun hashes(text: CellText): String =
+    "#".repeat((text.width / text.paint.measureText("#")).toInt().coerceAtLeast(1))
 
 /** The cell's box, widened when a text that is too long may run into its neighbours. */
 private fun roomFor(text: CellText, missing: Float, drawing: PaneDrawing): Rect {
