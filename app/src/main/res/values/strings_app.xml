@@ -20,7 +20,7 @@
     <string name="app_more">More options</string>
     <string name="app_find">Find and replace</string>
     <string name="app_insert">Insert</string>
-    <string name="app_sort">Sort</string>
+    <string name="app_sort">Sort and filter</string>
     <string name="app_conditional_formats">Conditional formats</string>
     <string name="app_validation">Data validation</string>
     <string name="app_named_ranges">Named ranges</string>

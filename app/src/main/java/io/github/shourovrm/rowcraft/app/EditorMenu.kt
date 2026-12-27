@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.shourovrm.rowcraft.R
 import io.github.shourovrm.rowcraft.files.saveName
 import io.github.shourovrm.rowcraft.tools.ToolSheet
+import io.github.shourovrm.rowcraft.tools.opensInViewMode
 
 private data class MenuEntry(@StringRes val label: Int, val choose: () -> Unit)
 
@@ -35,6 +36,8 @@ private val editingSheets = listOf(
     R.string.app_pivot_table to ToolSheet.PivotTable,
     R.string.app_page_setup to ToolSheet.PageSetup
 )
+
+private val viewingSheets = editingSheets.filter { (_, sheet) -> sheet.opensInViewMode() }
 
 @Composable
 fun EditorMenu(editor: Editor) {
@@ -69,11 +72,8 @@ private fun menuEntries(editor: Editor): List<MenuEntry> {
     val panels = editor.panels
     val editing by editor.controller.editing.collectAsStateWithLifecycle()
     val find = MenuEntry(R.string.app_find) { panels.finding = true }
-    val sheets = if (editing) {
-        editingSheets.map { (label, sheet) -> MenuEntry(label) { panels.sheet = sheet } }
-    } else {
-        emptyList()
-    }
+    val sheets = (if (editing) editingSheets else viewingSheets)
+        .map { (label, sheet) -> MenuEntry(label) { panels.sheet = sheet } }
     return listOf(find) + sheets + fileEntries(editor)
 }
 
