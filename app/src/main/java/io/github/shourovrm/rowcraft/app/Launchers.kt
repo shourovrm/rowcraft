@@ -12,10 +12,7 @@ import io.github.shourovrm.rowcraft.files.openMimeTypes
 import io.github.shourovrm.rowcraft.files.saveMime
 
 /** The system pickers. Each takes what the picker should suggest and reports back itself. */
-data class Launchers(
-    val openFile: () -> Unit,
-    val saveCopy: (name: String) -> Unit
-)
+data class Launchers(val openFile: () -> Unit, val saveCopy: (name: String) -> Unit)
 
 /** Asks for a new file of the kind the suggested name says. */
 private class CreateWorkbook : CreateDocument(XLSX_MIME) {
