@@ -1,0 +1,41 @@
+# RowCraft
+
+A spreadsheet editor for Android phones on the GridCraft Rust engine. Sister app of WriteCraft
+(`~/repos/wordcraft-android`), with the same stack, layout and rules.
+
+## Stack
+android; profile copied from `~/.claude/stacks/android` (configs in repo root; do not edit), plus a
+Rust library. House style: Kotlin, Jetpack Compose only, no XML layouts; coroutines, no RxJava.
+
+## Commands (always use these, not raw tools)
+- `just check`              lint + types + dead code + tests, Kotlin and Rust; before a commit
+- `just engine <abi>`       build the Rust library into the app (needed before `just dev`)
+- `just bindings`           regenerate the Kotlin bindings after changing the bridge's exports
+- `just dev`                install the debug app
+- `just release`            every release APK and checksums, in `dist/`
+
+## Layout (where things go)
+bridge/    Rust crate over the engine; its exported functions are the app's only way to it
+bindgen/   generates the Kotlin bindings
+app/       the Android app; under app/src/main/java/io/github/shourovrm/rowcraft/:
+  app/       start screen
+  theme/     colours (values come from res/values/colors.xml and values-night)
+app/src/main/uniffi/  generated bindings, committed; never edited by hand
+docs/      scope, touch rules, and what WriteCraft taught us
+hooks/     agent hook that protects lint and rule files
+A new file goes in the directory whose role matches; a new directory is asked for.
+
+## Project facts
+- The engine is a git dependency pinned to the commit of GridCraft's tag v0.20.0. Follow numbered
+  releases, not nightlies.
+- When the engine needs a change, make a fork as WriteCraft did: one branch per engine release with
+  our few commits on top, and pin to a commit of that branch.
+- The engine calculates, reads and writes workbooks. It does not draw the grid: the app does.
+- `WorkbookSession.execute` runs any engine command by its id; the ids are in
+  `crates/engine/src/catalog.rs` of GridCraft.
+- Sheets, rows and columns count from 0 in the bridge; engine commands take `A1` names.
+- User text lives in string resources.
+
+## Notes
+- Read `docs/lessons-from-writecraft.md` before designing files, saving, touch or typing.
+- `docs/features.md` and `docs/interaction.md` are proposals until the user agrees to them.

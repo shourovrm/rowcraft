@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">RowCraft</string>
+    <string name="start_engine">Built on GridCraft %1$s</string>
+</resources>

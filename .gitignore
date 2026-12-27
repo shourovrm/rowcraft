@@ -1,0 +1,35 @@
+# Local Claude Code state (settings.json is shared and committed)
+/.claude/*
+!/.claude/settings.json
+
+# Secrets: signing keys
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Gradle and Android build outputs
+.gradle/
+build/
+.kotlin/
+local.properties
+captures/
+*.apk
+*.aab
+
+# Rust build outputs (the engine library is built by `just engine`)
+/target/
+/app/src/main/jniLibs/
+/dist/
+
+# IDEs and OS files
+.idea/
+*.iml
+.DS_Store
+
+# Design mockups (local only)
+.design-mockups/
+
+# Browser automation scratch
+.playwright-mcp/

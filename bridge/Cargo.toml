@@ -1,0 +1,25 @@
+[package]
+name = "rowcraft-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "The GridCraft engine as a native library for the RowCraft Android app"
+
+[lib]
+name = "rowcraft"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+# GridCraft v0.20.0. The tag is written as its commit so that it cannot move.
+gridcraft-engine = { version = "=0.20.0", git = "https://github.com/storytold/gridcraft", rev = "fc9fd456b70041e7beced6d295085b83349c3ea3" }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+uniffi = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = { version = "0.15", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"

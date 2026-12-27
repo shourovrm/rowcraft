@@ -1,0 +1,3 @@
+[crates.rowcraft.bindings.kotlin]
+package_name = "io.github.shourovrm.rowcraft.engine"
+cdylib_name = "rowcraft"

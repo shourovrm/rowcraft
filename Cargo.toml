@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["bridge", "bindgen"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+# Pinned together: the generated Kotlin only loads against a library built by the same release.
+uniffi = { version = "=0.32.2", default-features = false }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = "symbols"

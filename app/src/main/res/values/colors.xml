@@ -1,0 +1,33 @@
+<resources>
+    <color name="launcher_background">#FF1D5C4B</color>
+
+    <!-- Material colour roles; values-night/ holds the dark ones. Bottle green for actions, amber
+         for marks on the page, warm paper greys for surfaces. -->
+    <color name="primary">#FF1D5C4B</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FFD3E8DF</color>
+    <color name="on_primary_container">#FF0B3A2E</color>
+    <color name="secondary">#FF55615B</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="secondary_container">#FFE1E8E3</color>
+    <color name="on_secondary_container">#FF222B26</color>
+    <color name="tertiary">#FF8A5A00</color>
+    <color name="tertiary_container">#FFFFE0AC</color>
+    <color name="on_tertiary_container">#FF2C1B00</color>
+    <color name="background">#FFFBFAF7</color>
+    <color name="on_background">#FF1B1D1B</color>
+    <color name="surface">#FFFBFAF7</color>
+    <color name="on_surface">#FF1B1D1B</color>
+    <color name="surface_variant">#FFE9E8E3</color>
+    <color name="on_surface_variant">#FF4A4E4A</color>
+    <color name="surface_container_lowest">#FFFFFFFF</color>
+    <color name="surface_container_low">#FFF5F4F0</color>
+    <color name="surface_container">#FFEFEEEA</color>
+    <color name="surface_container_high">#FFE9E8E3</color>
+    <color name="surface_container_highest">#FFE3E2DD</color>
+    <color name="outline">#FF7A7E79</color>
+    <color name="outline_variant">#FFD2D2CC</color>
+    <color name="on_tertiary">#FFFFFFFF</color>
+    <color name="error">#FFB3261E</color>
+    <color name="on_error">#FFFFFFFF</color>
+</resources>
