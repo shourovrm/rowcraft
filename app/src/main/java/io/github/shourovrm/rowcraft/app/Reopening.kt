@@ -4,7 +4,9 @@ import io.github.shourovrm.rowcraft.files.FileAccess
 import io.github.shourovrm.rowcraft.files.LastOpen
 import io.github.shourovrm.rowcraft.files.LastOpenStore
 import io.github.shourovrm.rowcraft.files.RecoveryStore
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
 /** After the app has ended with a workbook open: the same workbook, place and mode again. */
@@ -17,7 +19,13 @@ class Reopening(
     suspend fun reopen(workspace: Workspace) {
         val last = withContext(Dispatchers.IO) { lastOpen.take() } ?: return
         workspace.controller.place = last.place
-        load(workspace, last)
+        try {
+            load(workspace, last)
+        } catch (e: CancellationException) {
+            // The app was left while the workbook loaded: it is still the one to open next time.
+            withContext(NonCancellable + Dispatchers.IO) { lastOpen.write(last) }
+            throw e
+        }
         // Nothing is there when the file has gone or waits for its password.
         if (workspace.documents.document.value != null) {
             if (last.place.editing) workspace.controller.startEditing()
