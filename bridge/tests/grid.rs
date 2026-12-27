@@ -80,7 +80,14 @@ fn a_filter_lists_the_values_of_its_column() {
 fn a_table_header_lists_its_filter_values() {
     let session = typed(&[("A1", "Name"), ("A2", "Rice"), ("A3", "Dal")]);
     run(&session, "insert.table", r#"{"range": "A1:A3", "headers": true}"#);
+    let revision = session.info().revision;
     assert_eq!(session.filter_column(0, 0).len(), 2);
+    assert_eq!(session.info().revision, revision);
+    assert!(!session.sheet_view().autofilter);
+    run(&session, "data.filterBy", r#"{"column": "A", "values": ["Rice"]}"#);
+    let shown: Vec<_> = session.filter_column(0, 0).into_iter().filter(|value| value.shown).collect();
+    assert_eq!(shown.len(), 1);
+    assert_eq!(shown[0].text, "Rice");
 }
 
 #[test]

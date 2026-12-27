@@ -39,9 +39,8 @@ private val conditionLabels = listOf(
 fun FilterSheet(controller: WorkbookController, filter: ToolSheet.Filter, close: () -> Unit) {
     var choices by remember(filter) { mutableStateOf<FilterChoices?>(null) }
     LaunchedEffect(filter) {
-        // A table gets its filter when its values are first asked for.
         choices = filterChoices(
-            controller.change { filterColumn(filter.row.toUInt(), filter.column.toUInt()) }
+            controller.query { filterColumn(filter.row.toUInt(), filter.column.toUInt()) }
         )
     }
     fun applyAndClose(command: Command) {
@@ -59,13 +58,13 @@ fun FilterSheet(controller: WorkbookController, filter: ToolSheet.Filter, close:
             applyAndClose(sortColumnCommand(filter.column, false))
         }
         SheetAction(R.string.tool_clear_filter) { applyAndClose(clearFilterCommand(filter.column)) }
-        ConditionSection(filter.column, ::applyAndClose)
         choices?.let { current ->
             ValueSection(current) { choices = it }
             ConfirmButton(R.string.tool_apply, current.ticked.isNotEmpty()) {
                 applyAndClose(valuesCommand(filter.column, current))
             }
         }
+        ConditionSection(filter.column, ::applyAndClose)
     }
 }
 
