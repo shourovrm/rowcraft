@@ -1,0 +1,15 @@
+RowCraft
+Copyright (c) 2026 Riad Mashrub Shourov and the RowCraft contributors.
+Licensed under the MIT License or the Apache License, Version 2.0, at your option.
+
+RowCraft is an independent app. It is not made or endorsed by the makers of GridCraft.
+
+It is built on:
+
+- GridCraft 0.20.0 (https://github.com/storytold/gridcraft), the spreadsheet engine, unmodified.
+  Copyright (c) 2026 ArtCraft Team and the GridCraft contributors. MIT OR Apache-2.0.
+- GridCraft for Android (https://github.com/bearcraft-studios/gridcraft-android). The Rust bridge's
+  reading of cells, charts and data is adapted from it.
+  Copyright (c) 2026 ArtCraft Team and the GridCraft contributors. MIT OR Apache-2.0.
+- UniFFI (https://github.com/mozilla/uniffi-rs), MPL-2.0.
+- JNA (https://github.com/java-native-access/jna), LGPL-2.1 OR Apache-2.0.
