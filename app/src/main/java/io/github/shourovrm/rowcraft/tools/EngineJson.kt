@@ -24,3 +24,17 @@ fun parseUsedRange(json: String, name: String): String? =
         ?.getString("usedRange")
 
 private fun JSONArray.objects(): List<JSONObject> = List(length()) { getJSONObject(it) }
+
+/** A rule's cell style; empty for a rule without one. */
+fun parseStyle(json: String): Map<String, Any?> =
+    if (json.isEmpty()) emptyMap() else JSONObject(json).values()
+
+private fun JSONObject.values(): Map<String, Any?> =
+    keys().asSequence().associateWith { plain(get(it)) }
+
+private fun plain(value: Any): Any? = when (value) {
+    JSONObject.NULL -> null
+    is JSONObject -> value.values()
+    is JSONArray -> List(value.length()) { plain(value.get(it)) }
+    else -> value
+}

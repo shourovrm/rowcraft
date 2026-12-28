@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class CondRuleTest {
-    private fun item(rule: String) = RuleItem(rule, "A1:A5", null, null, emptyList(), "")
+    private fun item(rule: String) = RuleItem(rule, "A1:A5", null, null, "", emptyList(), "")
 
     @Test
     fun `a comparison sends its operator, value and style`() {
@@ -46,6 +46,23 @@ class CondRuleTest {
         assertEquals("done", draftOf(item("Cell Value contains \"done\""))?.value)
         assertEquals(CondKind.BOTTOM_PERCENT, draftOf(item("Bottom 10%"))?.kind)
         assertEquals(CondKind.NOT_BLANKS, draftOf(item("No Blanks"))?.kind)
+    }
+
+    @Test
+    fun `a new colour leaves the rest of the rule's style`() {
+        val font = mapOf("bold" to true, "color" to "theme")
+        val draft = CondDraft(fill = null, style = mapOf("font" to font, "borders" to "thin"))
+        assertEquals(mapOf("font" to font, "borders" to "thin"), draft.wholeStyle())
+        assertEquals(
+            mapOf(
+                "fill" to "#00FF00",
+                "font" to mapOf("bold" to false, "color" to "theme"),
+                "borders" to "thin"
+            ),
+            draft.withFill(0xFF00FF00.toInt()).withBold(false).wholeStyle()
+        )
+        val red = draft.withTextColor(0xFFFF0000.toInt()).wholeStyle()
+        assertEquals(mapOf("bold" to true, "color" to "#FF0000"), red["font"])
     }
 
     @Test

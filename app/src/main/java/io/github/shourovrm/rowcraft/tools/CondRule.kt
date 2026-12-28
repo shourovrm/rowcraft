@@ -65,19 +65,40 @@ data class CondDraft(
     val fill: Int? = LIGHT_RED,
     val textColor: Int? = null,
     val scale: List<Int> = colorScales.first(),
-    val bar: Int = BLUE
+    val bar: Int = BLUE,
+    /** What the rule's style has besides the two colours above, and those until they change. */
+    val style: Map<String, Any?> = emptyMap()
 ) {
+    private val font: Map<*, *> get() = style["font"] as? Map<*, *> ?: emptyMap<String, Any?>()
+    val bold: Boolean get() = font["bold"] == true
+    val italic: Boolean get() = font["italic"] == true
+
     val complete: Boolean
         get() = when (kind.input) {
             CondInput.NONE -> true
             CondInput.ONE -> value.isNotBlank()
             CondInput.TWO -> value.isNotBlank() && value2.isNotBlank()
         }
-}
 
-private fun CondDraft.style(): Map<String, Any?> = buildMap {
-    fill?.let { put("fill", hexColor(it)) }
-    textColor?.let { put("font", mapOf("color" to hexColor(it))) }
+    fun withFill(color: Int?): CondDraft = copy(fill = color, style = style - "fill")
+
+    fun withTextColor(color: Int?): CondDraft =
+        copy(textColor = color, style = style + ("font" to font - "color"))
+
+    fun withBold(on: Boolean): CondDraft = withFont("bold", on)
+
+    fun withItalic(on: Boolean): CondDraft = withFont("italic", on)
+
+    private fun withFont(part: String, on: Boolean): CondDraft =
+        copy(style = style + ("font" to font + (part to on)))
+
+    fun wholeStyle(): Map<String, Any?> {
+        val fillPart = fill?.let { mapOf("fill" to hexColor(it)) }.orEmpty()
+        val colorPart = textColor?.let { mapOf("color" to hexColor(it)) }.orEmpty()
+        val wholeFont = colorPart + font
+        val fontPart = if (wholeFont.isEmpty()) emptyMap() else mapOf("font" to wholeFont)
+        return fillPart + style + fontPart
+    }
 }
 
 private fun MutableMap<String, Any?>.putValues(draft: CondDraft) {
@@ -115,7 +136,7 @@ fun ruleParams(draft: CondDraft): Map<String, Any?> = buildMap {
     draft.kind.operator?.let { put("operator", it) }
     putValues(draft)
     putExtras(draft)
-    if (draft.kind.usesStyle) put("style", draft.style())
+    if (draft.kind.usesStyle) put("style", draft.wholeStyle())
 }
 
 /** Adds a rule to the selection, or replaces the one at [index]. */

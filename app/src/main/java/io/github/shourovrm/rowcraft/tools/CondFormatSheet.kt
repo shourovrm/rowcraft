@@ -85,7 +85,9 @@ private fun RuleList(
         RuleRow(item)
         Row(Modifier.padding(horizontal = 4.dp)) {
             draftOf(item)?.let { draft ->
-                SheetAction(R.string.tool_edit) { open(OpenRule(index, draft)) }
+                SheetAction(R.string.tool_edit) {
+                    open(OpenRule(index, draft.copy(style = parseStyle(item.style))))
+                }
             }
             SheetAction(R.string.tool_delete) { controller.send(deleteRuleCommand(index)) }
         }
@@ -144,10 +146,12 @@ private fun StyleChoice(
 ) {
     SheetSection(R.string.tool_fill_color)
     draft.fill?.let { ColorPreview(it) }
-    ColorGrid(controller, R.string.tool_no_fill) { change(draft.copy(fill = it?.argb)) }
+    ColorGrid(controller, R.string.tool_no_fill) { change(draft.withFill(it?.argb)) }
     SheetSection(R.string.tool_text_color)
     draft.textColor?.let { ColorPreview(it) }
-    ColorGrid(controller, R.string.tool_automatic) { change(draft.copy(textColor = it?.argb)) }
+    ColorGrid(controller, R.string.tool_automatic) { change(draft.withTextColor(it?.argb)) }
+    SwitchRow(R.string.tool_bold, draft.bold) { change(draft.withBold(it)) }
+    SwitchRow(R.string.tool_italic, draft.italic) { change(draft.withItalic(it)) }
 }
 
 @Composable
