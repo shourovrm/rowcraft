@@ -9,8 +9,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AiOutlineTest {
-    private fun outline(sheets: List<SheetOutline>, private: Set<String> = emptySet()) =
-        outlineText(sheets, { private }, { it })
+    private fun outline(sheets: List<SheetOutline>, private: Set<String> = emptySet()): String {
+        val hider = Hider()
+        return outlineText(sheets, { private }, { hider.hide(it, AiPreferences(), private) })
+    }
 
     @Test
     fun `a sheet is a line and each column a line`() {
@@ -21,7 +23,7 @@ class AiOutlineTest {
         )
         assertEquals(
             "Sheet \"Pay\" (active), data in rows 2 to 10\n" +
-                "B City (text)\nD Private column (number)",
+                "B City (text)\nD Private column [PRIVATE 1] (number)",
             outline(listOf(sheet("Pay", true, columns)), setOf("Salary"))
         )
     }
@@ -36,6 +38,13 @@ class AiOutlineTest {
         assertEquals(600, text.lines().count { it.endsWith("(text)") })
         assertTrue(text.endsWith("Some sheets were left out."))
         assertTrue("Some columns of this sheet were left out." in text)
+    }
+
+    @Test
+    fun `a private heading with a line break stays private`() {
+        val sheets = listOf(sheet("S", true, listOf(column(0, "Net\nSalary"))))
+        val text = outline(sheets, setOf("Net\nSalary"))
+        assertEquals("A Private column [PRIVATE 1] (text)", text.lines()[1])
     }
 
     @Test
@@ -68,16 +77,16 @@ class AiAnswersTest {
     }
 
     @Test
-    fun `a missing or implausible format is General`() {
-        assertEquals(AiReply.Lines("=A1", "General", ""), readReply("FORMULA: =A1"))
+    fun `a missing or implausible format is none`() {
+        assertEquals(AiReply.Lines("=A1", null, ""), readReply("FORMULA: =A1"))
         val long = "FORMULA: =A1\nFORMAT: ${"0".repeat(51)}"
-        assertEquals(AiReply.Lines("=A1", "General", ""), readReply(long))
+        assertEquals(AiReply.Lines("=A1", null, ""), readReply(long))
     }
 
     @Test
     fun `an explanation may run over lines and a refusal gives its reason`() {
         assertEquals(
-            AiReply.Lines(null, "General", "It divides.\nBy zero."),
+            AiReply.Lines(null, null, "It divides.\nBy zero."),
             readReply("NOTE: It divides.\nBy zero.")
         )
         assertEquals(AiReply.Cannot("No such column."), readReply("Cannot: No such column."))

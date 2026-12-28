@@ -28,7 +28,7 @@ In view mode only Explain and Ask are offered.
 ## Privacy
 - Ask AI is off until the user connects a provider in Settings.
 - The provider can read what it is sent. The file's name, author, comments and pictures are never sent.
-- A column can be marked private in the panel. This is optional, and nothing asks for it. Its heading is then sent as `Private column`, and it cannot be tidied.
+- A column can be marked private in the panel. This is optional, and nothing asks for it. Its heading is then sent as `Private column [PRIVATE 1]`, a request that names it gets the same label, and it cannot be tidied.
 - Phone, ID and account numbers, e-mail addresses, and the words on the user's own list are replaced by labels such as [PHONE 1] and put back in the answer. Both kinds can be switched off.
 - "Never use AI on this workbook" closes all of it for that workbook.
 - Requests go from the phone straight to the provider. OpenRouter is asked for providers that neither train on the text nor keep it.

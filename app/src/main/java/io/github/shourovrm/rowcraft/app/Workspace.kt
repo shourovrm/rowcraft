@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.app
 
+import io.github.shourovrm.rowcraft.ai.AskAi
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.files.DocumentFiles
 import io.github.shourovrm.rowcraft.files.RecoveryKeeper
@@ -14,7 +15,8 @@ class Workspace(
     val controller: WorkbookController,
     val documents: DocumentFiles,
     val keeper: RecoveryKeeper,
-    val scheduler: SaveScheduler
+    val scheduler: SaveScheduler,
+    val askAi: AskAi
 ) {
     /** Sends every finished edit and every half-typed one on its way to private storage. */
     fun followEdits(scope: CoroutineScope, tasks: Tasks) {

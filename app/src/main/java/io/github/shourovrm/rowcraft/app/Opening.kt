@@ -93,6 +93,7 @@ class Opening(
     private fun show(place: Place = Place(), action: suspend Workspace.() -> Unit) = tasks.launch {
         whileBusy {
             val ready = workspace.await()
+            ready.askAi.close()
             ready.controller.stopEditing()
             // Before loading: the grid reads it as soon as the workbook is there.
             ready.controller.place = place

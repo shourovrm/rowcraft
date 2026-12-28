@@ -8,7 +8,8 @@ import io.github.shourovrm.rowcraft.files.OpenDocument
 data class ScreenHost(
     val viewModel: RowCraftViewModel,
     val launchers: Launchers,
-    val snackbar: SnackbarHostState
+    val snackbar: SnackbarHostState,
+    val openAskAiSettings: () -> Unit
 )
 
 /** What the editor screen's parts work with. */

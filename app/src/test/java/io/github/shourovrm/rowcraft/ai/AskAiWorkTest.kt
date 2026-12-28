@@ -141,7 +141,7 @@ class AskAiWorkTest {
         val message = client.requests.single().messages.single().text
         assertFalse("Pay" in message)
         assertTrue("Formula of A1: =Table1[[PRIVATE 1]]/0\nIt shows the error #DIV/0!" in message)
-        assertTrue("B Private column (number)" in message)
+        assertTrue("B Private column [PRIVATE 1] (number)" in message)
         assertEquals(AiResult.Note("Pay is divided by zero."), work.result())
     }
 

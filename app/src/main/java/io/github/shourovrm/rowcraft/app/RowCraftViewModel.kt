@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.shourovrm.rowcraft.RowCraftApplication
 import io.github.shourovrm.rowcraft.ai.AiAccounts
 import io.github.shourovrm.rowcraft.ai.AiPreferencesStore
+import io.github.shourovrm.rowcraft.ai.AskAiWork
 import io.github.shourovrm.rowcraft.ai.WorkbookPrivacy
 import io.github.shourovrm.rowcraft.document.EngineThreads
 import io.github.shourovrm.rowcraft.document.WorkbookController
@@ -122,6 +123,13 @@ class RowCraftViewModel(application: Application) : AndroidViewModel(application
             updateRecovery = { tasks.report { keeper.update(documents.document) } },
             autosave = { tasks.report { documents.autosave(settings.settings.value.autosave) } }
         )
-        return Workspace(controller, documents, keeper, scheduler)
+        val askAi = AskAiWork(
+            controller,
+            aiAccounts::client,
+            aiPreferences.current,
+            aiPrivacy,
+            viewModelScope
+        )
+        return Workspace(controller, documents, keeper, scheduler, askAi)
     }
 }

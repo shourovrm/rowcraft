@@ -27,10 +27,13 @@ data class AiTidyColumn(val texts: Int, val leftOut: Int, val private: Boolean)
 data class AiChange(val from: String, val to: String, val cells: UInt, val digitsDiffer: Boolean)
 
 sealed interface AiResult {
-    /** [trial] is null when the formula cannot be entered, and [problem] then says why. */
+    /**
+     * [trial] is null when the formula cannot be entered, and [problem] then says why. Without a
+     * [format] the cell keeps its own.
+     */
     data class Formula(
         val formula: String,
-        val format: String,
+        val format: String?,
         val note: String,
         val trial: FormulaTrial?,
         val problem: String = ""

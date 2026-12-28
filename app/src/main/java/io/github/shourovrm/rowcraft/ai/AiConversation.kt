@@ -59,7 +59,7 @@ internal class AiConversation(
         val cell = reading.cell
         if (task == AiTask.EXPLAIN) {
             lines += "Formula of ${cell.name}: ${hide(cell.formula)}"
-            val shown = tryOut(cell.formula, "General").trial
+            val shown = tryOut(cell.formula, null).trial
             if (shown?.isError == true) lines += "It shows the error ${shown.text}"
         }
         refused?.let {
@@ -93,9 +93,11 @@ internal class AiConversation(
         return tried
     }
 
-    private suspend fun tryOut(formula: String, format: String): AiResult.Formula = try {
+    private suspend fun tryOut(formula: String, format: String?): AiResult.Formula = try {
         val cell = reading.cell
-        val trial = controller.query { tryFormula(formula, cell.row, cell.col, format) }
+        val trial = controller.query {
+            tryFormula(formula, cell.row, cell.col, format ?: "General")
+        }
         AiResult.Formula(formula, format, "", trial)
     } catch (e: EngineException) {
         AiResult.Formula(formula, format, "", null, e.message.orEmpty())

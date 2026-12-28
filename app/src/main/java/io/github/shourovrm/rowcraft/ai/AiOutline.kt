@@ -38,7 +38,12 @@ internal val ColumnOutline.isListed: Boolean
     get() = heading.isNotEmpty() || kind != ColumnKind.EMPTY
 
 internal fun columnLine(column: ColumnOutline, private: Boolean, hide: (String) -> String): String {
-    val heading = if (private) "Private column" else hide(oneLine(column.heading))
+    // The label lets a request that names the column be matched to it.
+    val heading = if (private) {
+        "Private column ${hide(column.heading)}".trim()
+    } else {
+        hide(oneLine(column.heading))
+    }
     return listOf(column.name, heading, "(${kindName(column.kind)})")
         .filter { it.isNotEmpty() }
         .joinToString(" ")

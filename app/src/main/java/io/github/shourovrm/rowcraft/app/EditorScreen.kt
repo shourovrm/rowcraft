@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.shourovrm.rowcraft.ai.AskAiSheet
 import io.github.shourovrm.rowcraft.files.OpenDocument
 import io.github.shourovrm.rowcraft.grid.FormulaBar
 import io.github.shourovrm.rowcraft.grid.GridPane
@@ -111,6 +112,7 @@ private fun EditorOverlays(editor: Editor) {
     if (panels.exporting) ExportDialog(editor)
     panels.printing?.let { PrintSheet(editor, it) }
     PagesDialog(editor.viewModel.exporting)
+    AskAiSheet(editor.workspace.askAi, editor.screen.openAskAiSettings)
     val sheet = panels.sheet ?: return
     val hooks = ToolHooks(
         show = { panels.sheet = it },

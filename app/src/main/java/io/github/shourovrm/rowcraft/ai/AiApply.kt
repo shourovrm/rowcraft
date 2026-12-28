@@ -29,8 +29,10 @@ internal fun WorkbookSessionInterface.putAnswer(
 
 private fun WorkbookSessionInterface.insert(cell: AiCell, result: AiResult.Formula) {
     val set = jsonObject("cell" to cell.name, "input" to result.formula)
-    val format = jsonObject("range" to cell.name, "code" to result.format)
-    executeTogether(
-        listOf(CommandCall("cell.set", set), CommandCall("home.numberFormat", format))
-    )
+    val calls = mutableListOf(CommandCall("cell.set", set))
+    if (result.format != null) {
+        val format = jsonObject("range" to cell.name, "code" to result.format)
+        calls += CommandCall("home.numberFormat", format)
+    }
+    executeTogether(calls)
 }

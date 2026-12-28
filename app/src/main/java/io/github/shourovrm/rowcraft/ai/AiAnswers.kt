@@ -10,8 +10,8 @@ private val LONG_FIELDS = setOf("NOTE", "CANNOT")
 internal sealed interface AiReply {
     data class Cannot(val reason: String) : AiReply
 
-    /** [formula] is null when the answer holds none; [note] is empty when it has none. */
-    data class Lines(val formula: String?, val format: String, val note: String) : AiReply
+    /** What the answer does not hold is null, or empty for the [note]. */
+    data class Lines(val formula: String?, val format: String?, val note: String) : AiReply
 }
 
 /** The lines that say something: no code fences, surrounding backticks or blank lines. */
@@ -27,7 +27,7 @@ internal fun readReply(answer: String): AiReply? {
     val cannot = fields["CANNOT"]
     val formula = fields["FORMULA"]?.takeIf { it.isNotEmpty() }
     val note = fields["NOTE"].orEmpty()
-    val format = fields["FORMAT"]?.takeIf { it.length in 1..LONGEST_FORMAT } ?: "General"
+    val format = fields["FORMAT"]?.takeIf { it.length in 1..LONGEST_FORMAT }
     return when {
         cannot != null -> AiReply.Cannot(cannot)
         formula == null && note.isEmpty() -> null

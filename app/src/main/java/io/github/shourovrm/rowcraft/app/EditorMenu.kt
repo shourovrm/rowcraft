@@ -75,11 +75,12 @@ private fun menuEntries(editor: Editor): List<MenuEntry> {
     val panels = editor.panels
     val editing by editor.controller.editing.collectAsStateWithLifecycle()
     val find = MenuEntry(R.string.app_find) { panels.finding = true }
+    val askAi = MenuEntry(R.string.askai_title) { editor.workspace.askAi.open() }
     val sheets = (if (editing) editingSheets else viewingSheets)
         .map { (label, sheet) -> MenuEntry(label) { panels.sheet = sheet } }
     val password = MenuEntry(R.string.app_password_label) { panels.password = true }
     val protection = if (editing) listOf(password) else emptyList()
-    return listOf(find) + sheets + fileEntries(editor) + protection
+    return listOf(find, askAi) + sheets + fileEntries(editor) + protection
 }
 
 @Composable
