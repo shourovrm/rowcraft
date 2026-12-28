@@ -42,6 +42,7 @@ fun GridCanvas(grid: Grid, show: (ToolSheet) -> Unit, modifier: Modifier = Modif
     val touches = rememberTouches(grid, show) {
         if (!memory.typing.focused) focus.requestFocus()
     }
+    val clipboard = rememberClipboard(grid)
     val density = LocalDensity.current.density
     val state by controller.state.collectAsStateWithLifecycle()
     val description = state?.let { describeActiveCell(it) }.orEmpty()
@@ -53,12 +54,14 @@ fun GridCanvas(grid: Grid, show: (ToolSheet) -> Unit, modifier: Modifier = Modif
             }
             .pointerInput(touches) { gridTouches(touches) }
             .focusRequester(focus)
-            .onKeyEvent { controller.pressKey(memory.typing, it) }
+            .onKeyEvent {
+                controller.pressShortcut(clipboard, it) || controller.pressKey(memory.typing, it)
+            }
             .focusable()
             .semantics { contentDescription = description }
     ) {
         GridSurface(controller, memory)
-        GridMenuPopup(controller, memory)
+        GridMenuPopup(grid, clipboard)
         FrozenNote(memory, Modifier.align(Alignment.BottomCenter))
     }
 }

@@ -18,6 +18,13 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
@@ -43,6 +50,7 @@ fun EditorScreen(screen: ScreenHost, workspace: Workspace, document: OpenDocumen
     BackHandler(enabled = editing, onBack = controller::stopEditing)
     BackHandler(enabled = panels.finding) { panels.finding = false }
     Scaffold(
+        modifier = Modifier.onKeyEvent { pressShortcut(editor, it) },
         topBar = { EditorBar(editor) },
         contentWindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout),
         snackbarHost = { SnackbarHost(screen.snackbar, Modifier.imePadding()) }
@@ -53,6 +61,14 @@ fun EditorScreen(screen: ScreenHost, workspace: Workspace, document: OpenDocumen
         )
     }
     EditorOverlays(editor)
+}
+
+/** Ctrl+F finds and Ctrl+S saves, wherever the focus is. */
+private fun pressShortcut(editor: Editor, event: KeyEvent): Boolean {
+    val key = event.key.takeIf { event.type == KeyEventType.KeyDown && event.isCtrlPressed }
+    if (key == Key.F) editor.panels.finding = true
+    if (key == Key.S) editor.viewModel.closing.save()
+    return key == Key.F || key == Key.S
 }
 
 @Composable

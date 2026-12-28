@@ -79,16 +79,9 @@ private fun WorkbookTitle(editor: Editor) {
 private fun UndoRedo(controller: WorkbookController) {
     val state by controller.state.collectAsStateWithLifecycle()
     val undo = BarIcon(R.drawable.ic_app_undo, R.string.app_undo, state?.info?.canUndo == true)
-    BarButton(undo) { step(controller, "edit.undo") }
+    BarButton(undo) { controller.step("edit.undo") }
     val redo = BarIcon(R.drawable.ic_app_redo, R.string.app_redo, state?.info?.canRedo == true)
-    BarButton(redo) { step(controller, "edit.redo") }
-}
-
-private fun step(controller: WorkbookController, command: String) {
-    // An open entry goes in first, so that undo takes it back and not the edit before it.
-    controller.entries.commit()
-    controller.run(command)
-    controller.reveal()
+    BarButton(redo) { controller.step("edit.redo") }
 }
 
 @Composable

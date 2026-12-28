@@ -35,6 +35,7 @@ Google Sheets and Excel start editing a cell when the user only meant to move th
 - It starts with numbers for a number cell and letters for a text cell. An empty cell follows the cell above it. A button switches.
 - Tapping another cell during an entry saves the entry, selects that cell and keeps the keyboard open. In a formula it inserts a reference instead.
 - A row above it holds `= ( ) : , + - * / $`.
+- On a physical keyboard, Ctrl works with A, B, C, F, I, S, U, V, X, Y and Z as on a computer.
 - In a formula, tapping a cell inserts its name, and dragging that reference's handle extends it to a range. Any other drag still scrolls. Each reference has its own colour in the formula and on the grid.
 - After `=` and a letter, matching functions are offered. Inside a function its arguments are shown.
 - Enter confirms and moves down. Tab, or the next button, confirms and moves right.

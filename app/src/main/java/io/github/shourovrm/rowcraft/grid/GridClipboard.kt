@@ -2,6 +2,10 @@ package io.github.shourovrm.rowcraft.grid
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.document.jsonObject
 import io.github.shourovrm.rowcraft.document.name
@@ -53,6 +57,16 @@ class GridClipboard(
         } else {
             controller.run("edit.paste", "text" to outside)
         }
+    }
+}
+
+@Composable
+fun rememberClipboard(grid: Grid): GridClipboard {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    return remember(grid) {
+        val system = context.getSystemService(ClipboardManager::class.java)
+        GridClipboard(grid.controller, grid.memory, system, scope)
     }
 }
 

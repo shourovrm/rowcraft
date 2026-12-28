@@ -100,6 +100,13 @@ class WorkbookController(
     fun run(id: String, vararg params: Pair<String, Any?>): Job =
         edit { execute(id, jsonObject(*params)) }
 
+    /** Undoes or redoes. An open entry goes in first, so that undo takes it back. */
+    fun step(command: String) {
+        entries.commit()
+        run(command)
+        reveal()
+    }
+
     fun startEditing() {
         _editing.value = true
     }

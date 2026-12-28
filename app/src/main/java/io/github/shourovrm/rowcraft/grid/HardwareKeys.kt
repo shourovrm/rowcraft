@@ -5,6 +5,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
@@ -21,6 +22,32 @@ private val MOVES = mapOf(
     Key.NumPadEnter to (1 to 0),
     Key.Tab to (0 to 1)
 )
+
+/** A key pressed with Ctrl while the grid has the focus; true when it was used. */
+fun WorkbookController.pressShortcut(clipboard: GridClipboard, event: KeyEvent): Boolean {
+    if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed) return false
+    val action = shortcut(clipboard, event)
+    action?.invoke()
+    return action != null
+}
+
+private fun WorkbookController.shortcut(clipboard: GridClipboard, event: KeyEvent): (() -> Unit)? {
+    val range = state.value?.selection?.ranges?.lastOrNull() ?: return null
+    val reading = mapOf<Key, () -> Unit>(
+        Key.C to { clipboard.copy(range) },
+        Key.A to { run("edit.selectAll") }
+    )
+    val changing = mapOf<Key, () -> Unit>(
+        Key.X to { clipboard.cut(range) },
+        Key.V to { clipboard.paste() },
+        Key.Z to { step(if (event.isShiftPressed) "edit.redo" else "edit.undo") },
+        Key.Y to { step("edit.redo") },
+        Key.B to { run("home.bold") },
+        Key.I to { run("home.italic") },
+        Key.U to { run("home.underline") }
+    )
+    return reading[event.key] ?: changing[event.key].takeIf { editing.value }
+}
 
 /** A key of a physical keyboard while the grid has the focus; true when it was used. */
 fun WorkbookController.pressKey(typing: Typing, event: KeyEvent): Boolean {
