@@ -93,7 +93,7 @@ class Exporting(
     }
 
     private suspend fun bytes(name: String) =
-        workspace.await().controller.query { exportBytes(name) }
+        workspace.await().controller.query { exportBytes(name, null) }
 
     private suspend fun copy(folder: File, name: String): File {
         val bytes = bytes(name)

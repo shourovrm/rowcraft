@@ -86,7 +86,7 @@ class DocumentFiles(
     private suspend fun write(current: OpenDocument, uri: String): String = try {
         val own = uri == current.uri
         val name = if (own) current.name else withContext(io) { files.describe(uri) }.name
-        val bytes = controller.change { saveBytes(saveName(name)) }
+        val bytes = controller.change { saveBytes(saveName(name), null) }
         withContext(io) { files.write(uri, bytes) }
         name
     } catch (e: IOException) {

@@ -35,7 +35,7 @@ fn an_edit_updates_other_sheets_and_survives_saving() {
 
     let folder = tempfile::tempdir().unwrap();
     let saved = folder.path().join("saved.xlsx");
-    std::fs::write(&saved, session.export_bytes("saved.xlsx".into()).unwrap()).unwrap();
+    std::fs::write(&saved, session.export_bytes("saved.xlsx".into(), None).unwrap()).unwrap();
     assert_eq!(opened(&saved).cell_text(1, 0, 1).unwrap(), "50");
 }
 
@@ -55,6 +55,19 @@ fn a_protected_file_asks_for_its_password() {
     assert!(matches!(open(Some("wrong")), Err(EngineError::WrongPassword)));
     open(Some("rowcraft")).unwrap();
     assert_eq!(sheet_names(&session), ["Sales", "Summary"]);
+}
+
+#[test]
+fn a_workbook_saved_with_a_password_opens_only_with_it() {
+    let session = opened(Path::new(&fixture("sales.xlsx")));
+    let folder = tempfile::tempdir().unwrap();
+    let path = folder.path().join("locked.xlsx");
+    std::fs::write(&path, session.save_bytes("locked.xlsx".into(), Some("গোপন 1".into())).unwrap()).unwrap();
+    let open = |password: Option<&str>| session.open(path.display().to_string(), password.map(str::to_string));
+    assert!(matches!(open(None), Err(EngineError::NeedsPassword)));
+    open(Some("গোপন 1")).unwrap();
+    assert_eq!(sheet_names(&session), ["Sales", "Summary"]);
+    assert!(session.export_bytes("sales.csv".into(), Some("x".into())).is_err());
 }
 
 #[test]
@@ -90,13 +103,13 @@ fn an_edit_can_be_undone_and_redone() {
 #[test]
 fn a_format_the_engine_cannot_write_is_refused() {
     let session = WorkbookSession::new();
-    assert!(matches!(session.export_bytes("old.xls".into()), Err(EngineError::Save(_))));
+    assert!(matches!(session.export_bytes("old.xls".into(), None), Err(EngineError::Save(_))));
 }
 
 #[test]
 fn a_csv_file_holds_the_active_sheet() {
     let session = opened(Path::new(&fixture("sales.xlsx")));
-    let text = String::from_utf8(session.export_bytes("sales.csv".into()).unwrap()).unwrap();
+    let text = String::from_utf8(session.export_bytes("sales.csv".into(), None).unwrap()).unwrap();
     assert!(text.contains("Quantity,Price,Total"), "{text}");
 }
 
@@ -104,9 +117,9 @@ fn a_csv_file_holds_the_active_sheet() {
 fn saving_leaves_nothing_unsaved_and_exporting_does_not() {
     let session = WorkbookSession::new();
     session.execute("cell.set".into(), r#"{"cell": "A1", "input": "1"}"#.into()).unwrap();
-    session.export_bytes("copy.xlsx".into()).unwrap();
+    session.export_bytes("copy.xlsx".into(), None).unwrap();
     assert!(session.info().dirty);
-    session.save_bytes("own.xlsx".into()).unwrap();
+    session.save_bytes("own.xlsx".into(), None).unwrap();
     assert!(!session.info().dirty);
 }
 

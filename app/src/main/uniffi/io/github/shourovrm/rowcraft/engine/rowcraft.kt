@@ -677,6 +677,14 @@ internal object IntegrityCheckingUniffiLib {
     internal fun ensureInitialized() = Unit
     external fun uniffi_rowcraft_checksum_func_engine_version(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_column_texts(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_outline(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_replace_column_texts(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_try_formula(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_comment(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_comments(
@@ -799,6 +807,14 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_rowcraft_fn_constructor_workbooksession_new(uniffi_out_err: UniffiRustCallStatus, 
     ): Long
+    external fun uniffi_rowcraft_fn_method_workbooksession_column_texts(`ptr`: Long,`col`: Int,`headingRow`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_outline(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_replace_column_texts(`ptr`: Long,`col`: Int,`headingRow`: RustBuffer.ByValue,`changes`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): Int
+    external fun uniffi_rowcraft_fn_method_workbooksession_try_formula(`ptr`: Long,`formula`: RustBuffer.ByValue,`row`: Int,`col`: Int,`format`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_comment(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_comments(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -883,7 +899,7 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_text(`ptr`: Long,`sheet`: Int,`row`: Int,`column`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_rowcraft_fn_method_workbooksession_export_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_rowcraft_fn_method_workbooksession_export_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -891,7 +907,7 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_open(`ptr`: Long,`path`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_rowcraft_fn_method_workbooksession_save_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_rowcraft_fn_method_workbooksession_save_bytes(`ptr`: Long,`name`: RustBuffer.ByValue,`password`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_func_engine_version(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -1015,6 +1031,18 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_func_engine_version() and 0xFFFF) != 5256) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_column_texts() and 0xFFFF) != 19032) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_outline() and 0xFFFF) != 4891) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_replace_column_texts() and 0xFFFF) != 5735) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_try_formula() and 0xFFFF) != 14843) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_comment() and 0xFFFF) != 59933) {
@@ -1143,7 +1171,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_text() and 0xFFFF) != 35221) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_export_bytes() and 0xFFFF) != 49342) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_export_bytes() and 0xFFFF) != 58438) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_info() and 0xFFFF) != 55852) {
@@ -1155,7 +1183,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_open() and 0xFFFF) != 24587) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_save_bytes() and 0xFFFF) != 242) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_save_bytes() and 0xFFFF) != 3730) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_constructor_workbooksession_new() and 0xFFFF) != 22337) {
@@ -1681,6 +1709,29 @@ public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
 public interface WorkbookSessionInterface {
     
     /**
+     * The different texts typed below `heading_row` in a column of the active sheet, in the order
+     * they appear. Formulas and hidden rows are left out.
+     */
+    fun `columnTexts`(`col`: kotlin.UInt, `headingRow`: kotlin.UInt?): List<ColumnText>
+    
+    /**
+     * The visible sheets that hold something: their headings and what kind each column is.
+     */
+    fun `outline`(): List<SheetOutline>
+    
+    /**
+     * Replaces whole texts that [`Self::column_texts`] listed, in one undo step. Returns how many
+     * cells changed.
+     */
+    fun `replaceColumnTexts`(`col`: kotlin.UInt, `headingRow`: kotlin.UInt?, `changes`: List<TextChange>): kotlin.UInt
+    
+    /**
+     * Calculates `formula` as if it stood in the cell, and shows it in the number format
+     * `format`. A formula that cannot be entered, or that reaches outside the workbook, is refused.
+     */
+    fun `tryFormula`(`formula`: kotlin.String, `row`: kotlin.UInt, `col`: kotlin.UInt, `format`: kotlin.String): FormulaTrial
+    
+    /**
      * The note or comment thread on the active cell, if any.
      */
     fun `comment`(): CommentView?
@@ -1903,8 +1954,9 @@ public interface WorkbookSessionInterface {
     /**
      * The workbook as a file called `name`, whose ending chooses the format: .xlsx, .xlsm, or
      * the active sheet as .csv or .tsv. Only .xlsm keeps macros. The app writes the bytes.
+     * With `password`, only an Excel workbook, which then opens with that password.
      */
-    fun `exportBytes`(`name`: kotlin.String): kotlin.ByteArray
+    fun `exportBytes`(`name`: kotlin.String, `password`: kotlin.String?): kotlin.ByteArray
     
     /**
      * The workbook's title, sheets, revision and undo state.
@@ -1925,7 +1977,7 @@ public interface WorkbookSessionInterface {
      * [`Self::export_bytes`] for the workbook's own file: the workbook counts as saved from here,
      * so an edit made while the app writes the bytes is unsaved again.
      */
-    fun `saveBytes`(`name`: kotlin.String): kotlin.ByteArray
+    fun `saveBytes`(`name`: kotlin.String, `password`: kotlin.String?): kotlin.ByteArray
     
     companion object
 }
@@ -2041,6 +2093,84 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
             UniffiLib.uniffi_rowcraft_fn_clone_workbooksession(handle, status)
         }
     }
+
+    
+    /**
+     * The different texts typed below `heading_row` in a column of the active sheet, in the order
+     * they appear. Formulas and hidden rows are left out.
+     */override fun `columnTexts`(`col`: kotlin.UInt, `headingRow`: kotlin.UInt?): List<ColumnText> {
+            return FfiConverterSequenceTypeColumnText.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_column_texts(
+        it,
+        
+        FfiConverterUInt.lower(`col`),
+        FfiConverterOptionalUInt.lower(`headingRow`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The visible sheets that hold something: their headings and what kind each column is.
+     */override fun `outline`(): List<SheetOutline> {
+            return FfiConverterSequenceTypeSheetOutline.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_outline(
+        it,
+        _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Replaces whole texts that [`Self::column_texts`] listed, in one undo step. Returns how many
+     * cells changed.
+     */
+    @Throws(EngineException::class)override fun `replaceColumnTexts`(`col`: kotlin.UInt, `headingRow`: kotlin.UInt?, `changes`: List<TextChange>): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_replace_column_texts(
+        it,
+        
+        FfiConverterUInt.lower(`col`),
+        FfiConverterOptionalUInt.lower(`headingRow`),
+        FfiConverterSequenceTypeTextChange.lower(`changes`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Calculates `formula` as if it stood in the cell, and shows it in the number format
+     * `format`. A formula that cannot be entered, or that reaches outside the workbook, is refused.
+     */
+    @Throws(EngineException::class)override fun `tryFormula`(`formula`: kotlin.String, `row`: kotlin.UInt, `col`: kotlin.UInt, `format`: kotlin.String): FormulaTrial {
+            return FfiConverterTypeFormulaTrial.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_try_formula(
+        it,
+        
+        FfiConverterString.lower(`formula`),
+        FfiConverterUInt.lower(`row`),
+        FfiConverterUInt.lower(`col`),
+        FfiConverterString.lower(`format`),_status)
+}
+    }
+    )
+    }
+    
 
     
     /**
@@ -2776,15 +2906,17 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     /**
      * The workbook as a file called `name`, whose ending chooses the format: .xlsx, .xlsm, or
      * the active sheet as .csv or .tsv. Only .xlsm keeps macros. The app writes the bytes.
+     * With `password`, only an Excel workbook, which then opens with that password.
      */
-    @Throws(EngineException::class)override fun `exportBytes`(`name`: kotlin.String): kotlin.ByteArray {
+    @Throws(EngineException::class)override fun `exportBytes`(`name`: kotlin.String, `password`: kotlin.String?): kotlin.ByteArray {
             return FfiConverterByteArray.lift(
     callWithHandle {
     uniffiRustCallWithError(EngineException) { _status ->
     UniffiLib.uniffi_rowcraft_fn_method_workbooksession_export_bytes(
         it,
         
-        FfiConverterString.lower(`name`),_status)
+        FfiConverterString.lower(`name`),
+        FfiConverterOptionalString.lower(`password`),_status)
 }
     }
     )
@@ -2845,14 +2977,15 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
      * [`Self::export_bytes`] for the workbook's own file: the workbook counts as saved from here,
      * so an edit made while the app writes the bytes is unsaved again.
      */
-    @Throws(EngineException::class)override fun `saveBytes`(`name`: kotlin.String): kotlin.ByteArray {
+    @Throws(EngineException::class)override fun `saveBytes`(`name`: kotlin.String, `password`: kotlin.String?): kotlin.ByteArray {
             return FfiConverterByteArray.lift(
     callWithHandle {
     uniffiRustCallWithError(EngineException) { _status ->
     UniffiLib.uniffi_rowcraft_fn_method_workbooksession_save_bytes(
         it,
         
-        FfiConverterString.lower(`name`),_status)
+        FfiConverterString.lower(`name`),
+        FfiConverterOptionalString.lower(`password`),_status)
 }
     }
     )
@@ -3514,6 +3647,101 @@ public object FfiConverterTypeColorChoices: FfiConverterRustBuffer<ColorChoices>
 
 
 
+data class ColumnOutline (
+    var `col`: kotlin.UInt
+    , 
+    /**
+     * The column's letters.
+     */
+    var `name`: kotlin.String
+    , 
+    /**
+     * Empty when the sheet has no heading row, or the column no heading.
+     */
+    var `heading`: kotlin.String
+    , 
+    var `kind`: ColumnKind
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeColumnOutline: FfiConverterRustBuffer<ColumnOutline> {
+    override fun read(buf: ByteBuffer): ColumnOutline {
+        return ColumnOutline(
+            FfiConverterUInt.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeColumnKind.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ColumnOutline) = (
+            FfiConverterUInt.allocationSize(value.`col`) +
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterString.allocationSize(value.`heading`) +
+            FfiConverterTypeColumnKind.allocationSize(value.`kind`)
+    )
+
+    override fun write(value: ColumnOutline, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`col`, buf)
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterString.write(value.`heading`, buf)
+            FfiConverterTypeColumnKind.write(value.`kind`, buf)
+    }
+}
+
+
+
+/**
+ * A text of a column and how many cells hold it.
+ */
+data class ColumnText (
+    var `text`: kotlin.String
+    , 
+    var `cells`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeColumnText: FfiConverterRustBuffer<ColumnText> {
+    override fun read(buf: ByteBuffer): ColumnText {
+        return ColumnText(
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ColumnText) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterUInt.allocationSize(value.`cells`)
+    )
+
+    override fun write(value: ColumnText, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterUInt.write(value.`cells`, buf)
+    }
+}
+
+
+
 /**
  * An engine command and its parameters, a JSON object.
  */
@@ -4054,6 +4282,50 @@ public object FfiConverterTypeFitText: FfiConverterRustBuffer<FitText> {
             FfiConverterBoolean.write(value.`bold`, buf)
             FfiConverterBoolean.write(value.`italic`, buf)
             FfiConverterFloat.write(value.`extra`, buf)
+    }
+}
+
+
+
+/**
+ * What a formula gives, without putting it in the sheet.
+ */
+data class FormulaTrial (
+    /**
+     * The result as a cell with the number format shows it, or the error, such as `#N/A`.
+     */
+    var `text`: kotlin.String
+    , 
+    var `isError`: kotlin.Boolean
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFormulaTrial: FfiConverterRustBuffer<FormulaTrial> {
+    override fun read(buf: ByteBuffer): FormulaTrial {
+        return FormulaTrial(
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FormulaTrial) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterBoolean.allocationSize(value.`isError`)
+    )
+
+    override fun write(value: FormulaTrial, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterBoolean.write(value.`isError`, buf)
     }
 }
 
@@ -4851,6 +5123,73 @@ public object FfiConverterTypeSheetObject: FfiConverterRustBuffer<SheetObject> {
 
 
 /**
+ * A visible sheet without its data. Hidden columns are left out.
+ */
+data class SheetOutline (
+    var `name`: kotlin.String
+    , 
+    var `active`: kotlin.Boolean
+    , 
+    /**
+     * The row of the headings, from 0.
+     */
+    var `headingRow`: kotlin.UInt?
+    , 
+    /**
+     * The first and last row that hold data, from 0.
+     */
+    var `firstRow`: kotlin.UInt
+    , 
+    var `lastRow`: kotlin.UInt
+    , 
+    var `columns`: List<ColumnOutline>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSheetOutline: FfiConverterRustBuffer<SheetOutline> {
+    override fun read(buf: ByteBuffer): SheetOutline {
+        return SheetOutline(
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterOptionalUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterSequenceTypeColumnOutline.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SheetOutline) = (
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterBoolean.allocationSize(value.`active`) +
+            FfiConverterOptionalUInt.allocationSize(value.`headingRow`) +
+            FfiConverterUInt.allocationSize(value.`firstRow`) +
+            FfiConverterUInt.allocationSize(value.`lastRow`) +
+            FfiConverterSequenceTypeColumnOutline.allocationSize(value.`columns`)
+    )
+
+    override fun write(value: SheetOutline, buf: ByteBuffer) {
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterBoolean.write(value.`active`, buf)
+            FfiConverterOptionalUInt.write(value.`headingRow`, buf)
+            FfiConverterUInt.write(value.`firstRow`, buf)
+            FfiConverterUInt.write(value.`lastRow`, buf)
+            FfiConverterSequenceTypeColumnOutline.write(value.`columns`, buf)
+    }
+}
+
+
+
+/**
  * A sheet's tab.
  */
 data class SheetTab (
@@ -5347,6 +5686,44 @@ public object FfiConverterTypeTableInfo: FfiConverterRustBuffer<TableInfo> {
             FfiConverterBoolean.write(value.`inHeader`, buf)
             FfiConverterOptionalString.write(value.`totalColumn`, buf)
             FfiConverterString.write(value.`totalFunction`, buf)
+    }
+}
+
+
+
+data class TextChange (
+    var `from`: kotlin.String
+    , 
+    var `to`: kotlin.String
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTextChange: FfiConverterRustBuffer<TextChange> {
+    override fun read(buf: ByteBuffer): TextChange {
+        return TextChange(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TextChange) = (
+            FfiConverterString.allocationSize(value.`from`) +
+            FfiConverterString.allocationSize(value.`to`)
+    )
+
+    override fun write(value: TextChange, buf: ByteBuffer) {
+            FfiConverterString.write(value.`from`, buf)
+            FfiConverterString.write(value.`to`, buf)
     }
 }
 
@@ -6104,6 +6481,46 @@ public object FfiConverterTypeChartPrim : FfiConverterRustBuffer<ChartPrim>{
 
 
 /**
+ * What most of a column's values are.
+ */
+
+enum class ColumnKind {
+    
+    NUMBER,
+    DATE,
+    TEXT,
+    LOGICAL,
+    EMPTY;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeColumnKind: FfiConverterRustBuffer<ColumnKind> {
+    override fun read(buf: ByteBuffer) = try {
+        ColumnKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: ColumnKind) = 4UL
+
+    override fun write(value: ColumnKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Where text sits down a cell.
  */
 
@@ -6488,6 +6905,38 @@ public object FfiConverterTypeTextAnchor: FfiConverterRustBuffer<TextAnchor> {
 }
 
 
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalUInt: FfiConverterRustBuffer<kotlin.UInt?> {
+    override fun read(buf: ByteBuffer): kotlin.UInt? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterUInt.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.UInt?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterUInt.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.UInt?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterUInt.write(value, buf)
+        }
+    }
+}
 
 
 
@@ -7211,6 +7660,62 @@ public object FfiConverterSequenceTypeCellView: FfiConverterRustBuffer<List<Cell
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeColumnOutline: FfiConverterRustBuffer<List<ColumnOutline>> {
+    override fun read(buf: ByteBuffer): List<ColumnOutline> {
+        val len = buf.getInt()
+        return List<ColumnOutline>(len) {
+            FfiConverterTypeColumnOutline.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ColumnOutline>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeColumnOutline.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ColumnOutline>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeColumnOutline.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeColumnText: FfiConverterRustBuffer<List<ColumnText>> {
+    override fun read(buf: ByteBuffer): List<ColumnText> {
+        val len = buf.getInt()
+        return List<ColumnText>(len) {
+            FfiConverterTypeColumnText.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ColumnText>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeColumnText.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ColumnText>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeColumnText.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeCommandCall: FfiConverterRustBuffer<List<CommandCall>> {
     override fun read(buf: ByteBuffer): List<CommandCall> {
         val len = buf.getInt()
@@ -7547,6 +8052,34 @@ public object FfiConverterSequenceTypeSheetObject: FfiConverterRustBuffer<List<S
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeSheetOutline: FfiConverterRustBuffer<List<SheetOutline>> {
+    override fun read(buf: ByteBuffer): List<SheetOutline> {
+        val len = buf.getInt()
+        return List<SheetOutline>(len) {
+            FfiConverterTypeSheetOutline.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SheetOutline>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSheetOutline.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SheetOutline>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSheetOutline.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeSheetTab: FfiConverterRustBuffer<List<SheetTab>> {
     override fun read(buf: ByteBuffer): List<SheetTab> {
         val len = buf.getInt()
@@ -7649,6 +8182,34 @@ public object FfiConverterSequenceTypeTableCard: FfiConverterRustBuffer<List<Tab
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTableCard.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTextChange: FfiConverterRustBuffer<List<TextChange>> {
+    override fun read(buf: ByteBuffer): List<TextChange> {
+        val len = buf.getInt()
+        return List<TextChange>(len) {
+            FfiConverterTypeTextChange.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TextChange>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTextChange.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TextChange>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTextChange.write(it, buf)
         }
     }
 }

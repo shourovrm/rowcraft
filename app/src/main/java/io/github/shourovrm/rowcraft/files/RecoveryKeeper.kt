@@ -67,7 +67,7 @@ class RecoveryKeeper(
 
     private suspend fun writeCopy(document: OpenDocument) {
         // Read from the grid's snapshot, so a long calculation does not hold the copy back.
-        val bytes = controller.read { exportBytes(saveName(document.name)) }
+        val bytes = controller.read { exportBytes(saveName(document.name), null) }
         val entry = RecoveryEntry(document.id, document.name, document.uri, document.losesPassword)
         withContext(io) { stores.copies.write(entry, bytes) }
         rememberPlace(document)

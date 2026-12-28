@@ -774,7 +774,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-calc"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -787,7 +786,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-chart"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-calc",
  "gridcraft-core",
@@ -799,7 +797,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-core"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "chrono",
  "js-sys",
@@ -810,7 +807,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-engine"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "craft-csv",
  "craft-gridcraft-format",
@@ -836,7 +832,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-formula"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-core",
  "serde",
@@ -846,7 +841,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-functions"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-core",
  "regex",
@@ -855,7 +849,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-math"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "ratex-font",
  "ratex-layout",
@@ -866,7 +859,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-model"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-core",
  "gridcraft-formula",
@@ -881,7 +873,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-numfmt"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "gridcraft-core",
 ]
@@ -889,7 +880,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-pdf"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "craft-pdf",
  "craft-stream-codecs",
@@ -902,7 +892,6 @@ dependencies = [
 [[package]]
 name = "gridcraft-xlsx"
 version = "0.20.0"
-source = "git+https://github.com/shourovrm/gridcraft?rev=3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260#3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260"
 dependencies = [
  "craft-cfb",
  "craft-csv",

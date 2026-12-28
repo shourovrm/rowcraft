@@ -97,16 +97,17 @@ impl WorkbookSession {
 
     /// The workbook as a file called `name`, whose ending chooses the format: .xlsx, .xlsm, or
     /// the active sheet as .csv or .tsv. Only .xlsm keeps macros. The app writes the bytes.
-    pub fn export_bytes(&self, name: String) -> Result<Vec<u8>, EngineError> {
+    /// With `password`, only an Excel workbook, which then opens with that password.
+    pub fn export_bytes(&self, name: String, password: Option<String>) -> Result<Vec<u8>, EngineError> {
         let (workbook, _, _) = self.snapshot().ok_or_else(|| EngineError::Save("No workbook is open.".into()))?;
-        encode(&workbook, &name)
+        encode(&workbook, &name, password.as_deref())
     }
 
     /// [`Self::export_bytes`] for the workbook's own file: the workbook counts as saved from here,
     /// so an edit made while the app writes the bytes is unsaved again.
-    pub fn save_bytes(&self, name: String) -> Result<Vec<u8>, EngineError> {
+    pub fn save_bytes(&self, name: String, password: Option<String>) -> Result<Vec<u8>, EngineError> {
         let mut session = self.lock();
-        let bytes = encode(&session.doc()?.wb, &name)?;
+        let bytes = encode(&session.doc()?.wb, &name, password.as_deref())?;
         if let Some(document) = session.active_mut() {
             document.saved = document.wb.clone();
         }
@@ -114,8 +115,12 @@ impl WorkbookSession {
     }
 }
 
-fn encode(workbook: &Workbook, name: &str) -> Result<Vec<u8>, EngineError> {
-    io::save_bytes(workbook, name).map_err(|error| EngineError::Save(error.to_string()))
+fn encode(workbook: &Workbook, name: &str, password: Option<&str>) -> Result<Vec<u8>, EngineError> {
+    let bytes = match password {
+        Some(password) => io::save_bytes_with_password(workbook, name, password),
+        None => io::save_bytes(workbook, name),
+    };
+    bytes.map_err(|error| EngineError::Save(error.to_string()))
 }
 
 fn info(s: &Session) -> WorkbookInfo {

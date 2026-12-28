@@ -8,6 +8,7 @@ import io.github.shourovrm.rowcraft.engine.CellRange
 import io.github.shourovrm.rowcraft.engine.ChartInfo
 import io.github.shourovrm.rowcraft.engine.ChartPrim
 import io.github.shourovrm.rowcraft.engine.ColorChoices
+import io.github.shourovrm.rowcraft.engine.ColumnText
 import io.github.shourovrm.rowcraft.engine.CommandCall
 import io.github.shourovrm.rowcraft.engine.CommentItem
 import io.github.shourovrm.rowcraft.engine.CommentView
@@ -18,6 +19,7 @@ import io.github.shourovrm.rowcraft.engine.EntryAlert
 import io.github.shourovrm.rowcraft.engine.FilterColors
 import io.github.shourovrm.rowcraft.engine.FilterValue
 import io.github.shourovrm.rowcraft.engine.FitText
+import io.github.shourovrm.rowcraft.engine.FormulaTrial
 import io.github.shourovrm.rowcraft.engine.PivotInfo
 import io.github.shourovrm.rowcraft.engine.PrintChoice
 import io.github.shourovrm.rowcraft.engine.PrintPage
@@ -25,10 +27,12 @@ import io.github.shourovrm.rowcraft.engine.RuleItem
 import io.github.shourovrm.rowcraft.engine.SelectionStats
 import io.github.shourovrm.rowcraft.engine.SelectionView
 import io.github.shourovrm.rowcraft.engine.SheetObject
+import io.github.shourovrm.rowcraft.engine.SheetOutline
 import io.github.shourovrm.rowcraft.engine.SheetTab
 import io.github.shourovrm.rowcraft.engine.SheetView
 import io.github.shourovrm.rowcraft.engine.TableCards
 import io.github.shourovrm.rowcraft.engine.TableInfo
+import io.github.shourovrm.rowcraft.engine.TextChange
 import io.github.shourovrm.rowcraft.engine.ValidationRule
 import io.github.shourovrm.rowcraft.engine.ValidationView
 import io.github.shourovrm.rowcraft.engine.Viewport
@@ -42,6 +46,10 @@ open class FakeSession : WorkbookSessionInterface {
     val cells = mutableMapOf<Triple<UInt, UInt, UInt>, String>()
     val commands = mutableListOf<Pair<String, String>>()
     val opened = mutableListOf<Pair<String, String?>>()
+
+    /** The password of every file handed out, null for one without. */
+    val exportPasswords = mutableListOf<String?>()
+    var outlines = emptyList<SheetOutline>()
 
     /** What `execute` returns, by command id. */
     val results = mutableMapOf<String, String>()
@@ -212,7 +220,20 @@ open class FakeSession : WorkbookSessionInterface {
 
     override fun printPages(fileName: String, choice: PrintChoice): List<PrintPage> = emptyList()
 
-    override fun exportBytes(name: String): ByteArray = "$name $revision".toByteArray()
+    override fun exportBytes(name: String, password: String?): ByteArray {
+        exportPasswords += password
+        return "$name $revision".toByteArray()
+    }
+
+    override fun outline(): List<SheetOutline> = outlines
+
+    override fun tryFormula(formula: String, row: UInt, col: UInt, format: String): FormulaTrial =
+        notFaked()
+
+    override fun columnTexts(col: UInt, headingRow: UInt?): List<ColumnText> = notFaked()
+
+    override fun replaceColumnTexts(col: UInt, headingRow: UInt?, changes: List<TextChange>): UInt =
+        notFaked()
 
     override fun info(): WorkbookInfo = WorkbookInfo(
         documentId = 1uL,
@@ -242,9 +263,9 @@ open class FakeSession : WorkbookSessionInterface {
         savedRevision = ++revision
     }
 
-    override fun saveBytes(name: String): ByteArray {
+    override fun saveBytes(name: String, password: String?): ByteArray {
         savedRevision = revision
-        return exportBytes(name)
+        return exportBytes(name, password)
     }
 
     private fun notFaked(): Nothing = error("not faked")
