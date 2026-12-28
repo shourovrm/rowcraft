@@ -36,4 +36,5 @@
     <string name="grid_letters">Letter keyboard</string>
     <string name="grid_numbers">Number keyboard</string>
     <string name="grid_frozen_scrolls">The frozen rows or columns do not fit and now scroll.</string>
+    <string name="grid_open_link">Open %1$s</string>
 </resources>

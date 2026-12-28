@@ -2,6 +2,7 @@ package io.github.shourovrm.rowcraft.grid
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import kotlin.math.abs
 
 const val MIN_ZOOM = 0.5f
 const val MAX_ZOOM = 3f
@@ -15,6 +16,10 @@ data class Area(val left: Double, val top: Double, val right: Double, val bottom
         other.top >= top &&
         other.right <= right &&
         other.bottom <= bottom
+
+    /** Whether [point] is at most [reach] from the middle, across and down. */
+    fun isMiddle(point: SheetPoint, reach: Double): Boolean =
+        abs(point.x - (left + right) / 2) <= reach && abs(point.y - (top + bottom) / 2) <= reach
 }
 
 /**

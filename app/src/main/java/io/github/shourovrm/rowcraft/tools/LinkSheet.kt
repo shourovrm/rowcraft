@@ -38,18 +38,23 @@ fun LinkSheet(controller: WorkbookController, close: () -> Unit) {
     SheetFrame(R.string.tool_link, close) {
         current?.let { target ->
             Text(target, Modifier.padding(horizontal = 16.dp))
-            OpenLink(controller, target, close)
+            val open = linkOpener(controller)
+            SheetAction(R.string.tool_open) {
+                open(target)
+                close()
+            }
         }
         if (!editing) return@SheetFrame
         LinkForm(controller, current, close)
     }
 }
 
+/** Follows a link to another app or to its place in the workbook. */
 @Composable
-private fun OpenLink(controller: WorkbookController, target: String, close: () -> Unit) {
+fun linkOpener(controller: WorkbookController): (String) -> Unit {
     val uris = LocalUriHandler.current
     val failed = stringResource(R.string.tool_link_failed)
-    SheetAction(R.string.tool_open) {
+    return { target ->
         if (leavesWorkbook(target)) {
             try {
                 uris.openUri(target)
@@ -60,7 +65,6 @@ private fun OpenLink(controller: WorkbookController, target: String, close: () -
             controller.send(command("link.open", "url" to target))
             controller.reveal()
         }
-        close()
     }
 }
 

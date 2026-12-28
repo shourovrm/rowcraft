@@ -5,6 +5,7 @@ import io.github.shourovrm.rowcraft.document.AfterEntry
 import io.github.shourovrm.rowcraft.document.CellEntry
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.document.WorkbookState
+import io.github.shourovrm.rowcraft.document.cellName
 import io.github.shourovrm.rowcraft.tools.ToolSheet
 
 /** What a tap, a double tap and a long press do. */
@@ -19,13 +20,22 @@ class Presses(
 
     fun tap(touched: Touched) {
         when (touched) {
-            is Touched.Cell -> cells.tap(touched.id)
+            is Touched.Cell -> tapCell(touched)
             is Touched.ColumnHeading -> cells.selectHeading(HeadingLine(false, touched.index))
             is Touched.ColumnEdge -> cells.selectHeading(HeadingLine(false, touched.index))
             is Touched.RowHeading -> cells.selectHeading(HeadingLine(true, touched.index))
             is Touched.RowEdge -> cells.selectHeading(HeadingLine(true, touched.index))
             Touched.Corner -> cells.selectAll()
             else -> tapButton(touched)
+        }
+    }
+
+    private fun tapCell(touched: Touched.Cell) {
+        val typing = controller.entries.open.value != null
+        cells.tap(touched.id)
+        if (touched.onCheckbox && !typing) {
+            val name = cellName(touched.id.row, touched.id.column)
+            controller.run("cell.toggleCheckbox", "cell" to name)
         }
     }
 
@@ -59,7 +69,8 @@ class Presses(
 
     /** Edit mode on the cell, its content in the field and the keyboard open. */
     fun doubleTap(touched: Touched) {
-        if (touched !is Touched.Cell) return tap(touched)
+        // Two quick taps on a checkbox are two taps.
+        if (touched !is Touched.Cell || touched.onCheckbox) return tap(touched)
         val cell = touched.id
         val open = controller.entries.open.value
         if (open != null && !cells.isEntryCell(open, cell)) return cells.tap(cell)

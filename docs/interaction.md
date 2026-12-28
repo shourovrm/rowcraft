@@ -21,6 +21,8 @@ Google Sheets and Excel start editing a cell when the user only meant to move th
 | Pinch | Zooms | Zooms |
 | Tap a cell | Selects it and shows its content in the formula bar | Selects it; the keyboard stays as it was |
 | Tap the selected cell | Nothing | Nothing |
+| Tap a checkbox | Selects its cell | Selects its cell and ticks or clears the box |
+| Tap a cell with a link | Selects it and offers to open the link | Same |
 | Double tap a cell | Starts edit mode on that cell | Edits its content and opens the keyboard |
 | Long press a cell | Shows Copy | Selects it and shows Cut, Copy, Paste, Clear, Fill down, Fill right |
 | Drag a selection handle | Changes the range | Same |

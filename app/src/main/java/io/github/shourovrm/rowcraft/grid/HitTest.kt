@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import io.github.shourovrm.rowcraft.engine.ObjectKind
 import io.github.shourovrm.rowcraft.engine.OutlineGroupView
+import kotlin.math.abs
 
 /** Sizes of touch targets in dp. */
 private const val HANDLE_REACH_DP = 20f
@@ -15,12 +16,16 @@ const val CHOICE_ARROW_DP = 28f
 /** A filter button's side, in sheet units. */
 const val FILTER_BUTTON = 18.0
 
+/** How far from its middle a checkbox can be tapped, in sheet units; the box is 14 wide. */
+private const val CHECKBOX_REACH = 12.0
+
 /** What a finger went down on. */
 sealed interface Touched {
     /** Dragging it changes something; dragging anything else scrolls. */
     sealed interface Handle : Touched
 
-    data class Cell(val id: CellId) : Touched
+    /** [onCheckbox] is a touch on the box itself, which a tap ticks in edit mode. */
+    data class Cell(val id: CellId, val onCheckbox: Boolean = false) : Touched
     data class ColumnHeading(val index: Int) : Touched
     data class RowHeading(val index: Int) : Touched
     data object Corner : Touched
@@ -103,7 +108,7 @@ private fun Scene.headingAt(at: Offset): Touched? {
 private fun Scene.columnAt(at: Offset): Touched {
     val x = layout.sheetPoint(at).x
     val reach = EDGE_REACH_DP * layout.view.density / layout.view.scale
-    val edge = block.columns.firstOrNull { editing && kotlin.math.abs(it.end - x) <= reach }
+    val edge = block.columns.firstOrNull { editing && abs(it.end - x) <= reach }
     val line = block.columns.lineAt(x)
     return when {
         edge != null -> Touched.ColumnEdge(edge.index.toInt())
@@ -118,7 +123,7 @@ private fun Scene.rowAt(at: Offset): Touched {
     val line = block.rows.lineAt(y)
     // A row is low: only its boundary's surroundings within a third of it count as the edge.
     val edge = block.rows.firstOrNull {
-        editing && kotlin.math.abs(it.end - y) <= minOf(reach, it.size * EDGE_SHARE_OF_ROW)
+        editing && abs(it.end - y) <= minOf(reach, it.size * EDGE_SHARE_OF_ROW)
     }
     return when {
         edge != null -> Touched.RowEdge(edge.index.toInt())
@@ -146,9 +151,13 @@ private fun Scene.cellAt(at: Offset): Touched {
     val point = layout.sheetPoint(at)
     val cell = block.cellAt(point) ?: return Touched.Nothing
     val area = block.cellArea(cell)
-    val onButton = block.content.cells[cell]?.filterButton == true &&
+    val content = block.content.cells[cell]
+    val onButton = content?.filterButton == true &&
         area != null &&
         point.x >= area.right - FILTER_BUTTON &&
         point.y >= area.bottom - FILTER_BUTTON
-    return if (onButton) Touched.FilterButton(cell) else Touched.Cell(cell)
+    val onCheckbox = editing &&
+        content?.checkbox != null &&
+        area?.isMiddle(point, CHECKBOX_REACH) == true
+    return if (onButton) Touched.FilterButton(cell) else Touched.Cell(cell, onCheckbox)
 }
