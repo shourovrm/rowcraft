@@ -14,7 +14,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentDataType
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDataType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -80,7 +84,10 @@ private fun NewPasswordFields(password: MutableState<String>, repeated: MutableS
     }
 }
 
-/** The keyboard is told it is a password, so that it does not learn it. */
+/**
+ * The keyboard is told it is a password, so that it does not learn it. It is not a login: without
+ * a data type of none, password managers offer to save it.
+ */
 @Composable
 fun PasswordField(text: MutableState<String>, @StringRes label: Int, shown: Boolean) {
     val mask = if (shown) VisualTransformation.None else PasswordVisualTransformation()
@@ -90,6 +97,7 @@ fun PasswordField(text: MutableState<String>, @StringRes label: Int, shown: Bool
         singleLine = true,
         visualTransformation = mask,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-        label = { Text(stringResource(label)) }
+        label = { Text(stringResource(label)) },
+        modifier = Modifier.semantics { contentDataType = ContentDataType.None }
     )
 }
