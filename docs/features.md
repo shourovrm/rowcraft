@@ -17,6 +17,7 @@ Google Sheets and Excel fail at both of these on the user's phone. Neither may b
 - Export .csv and PDF, print, set up the page, and make a copy.
 - Before a print or a PDF, choose the print area, the selection, the whole sheet or all sheets, and for that one time the size, orientation, gridlines and headings.
 - Save automatically, with a recovery copy, as in WriteCraft.
+- Keep a workbook's password when saving, in its recovery copy too, and set, change or remove it. The password itself is never stored.
 
 ## Grid and editing
 - A grid that scrolls smoothly in both directions, with zoom and frozen rows and columns.
