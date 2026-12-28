@@ -36,12 +36,12 @@ class DocumentLoader(
         // A name without its ending would not be saved back as the kind it is.
         val named = details.name.endsWith(".$extension", ignoreCase = true)
         val name = if (named) details.name else "${details.name}.$extension"
-        return OpenDocument(id, name, uri, details.writable, losesPassword = password != null)
+        return OpenDocument(id, name, uri, details.writable, password = password)
     }
 
     /** A file that is gone or no longer readable makes the recovery copy a new workbook. */
-    suspend fun recover(entry: RecoveryEntry, copy: File): OpenDocument {
-        controller.change { open(copy.path, null) }
+    suspend fun recover(entry: RecoveryEntry, copy: File, password: String?): OpenDocument {
+        controller.change { open(copy.path, password) }
         val details = entry.uri?.let { withContext(io) { describeOrNull(it) } }
         return OpenDocument(
             id = entry.id,
@@ -49,7 +49,7 @@ class DocumentLoader(
             uri = entry.uri.takeIf { details != null },
             writable = details?.writable == true,
             unwritten = true,
-            losesPassword = entry.losesPassword
+            password = password
         )
     }
 

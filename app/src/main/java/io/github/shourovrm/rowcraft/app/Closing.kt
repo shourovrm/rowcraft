@@ -25,9 +25,6 @@ class Closing(
     var unsavedQuestion by mutableStateOf<(() -> Unit)?>(null)
         private set
 
-    /** What saves the workbook, while the user is told that its password will not be kept. */
-    var passwordWarning by mutableStateOf<(() -> Unit)?>(null)
-
     private var afterPlace: () -> Unit = {}
 
     /** Saves to the workbook's file, or asks where when there is none to write. */
@@ -35,10 +32,12 @@ class Closing(
         val ready = workspace.await()
         if (!ready.finishEntry()) return@launch
         val document = ready.documents.document.value ?: return@launch
-        if (document.losesPassword) {
-            passwordWarning = { saveNow(next) }
+        val uri = document.uri
+        if (uri == null || document.needsPlace) {
+            afterPlace = next
+            placeRequest = saveName(document.name)
         } else {
-            saveNow(next)
+            write(uri, next)
         }
     }
 
@@ -83,17 +82,6 @@ class Closing(
     }
 
     private fun discard(next: () -> Unit) = tasks.launch { close(next) }
-
-    private fun saveNow(next: () -> Unit) = tasks.launch {
-        val document = workspace.await().documents.document.value ?: return@launch
-        val uri = document.uri
-        if (uri == null || document.needsPlace) {
-            afterPlace = next
-            placeRequest = saveName(document.name)
-        } else {
-            write(uri, next)
-        }
-    }
 
     private suspend fun close(next: () -> Unit) {
         val ready = workspace.await()

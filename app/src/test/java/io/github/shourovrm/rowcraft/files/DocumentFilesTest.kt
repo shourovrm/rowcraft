@@ -4,6 +4,7 @@ import io.github.shourovrm.rowcraft.document.CellEntry
 import io.github.shourovrm.rowcraft.document.EngineThreads
 import io.github.shourovrm.rowcraft.document.FakeSession
 import io.github.shourovrm.rowcraft.document.WorkbookController
+import io.github.shourovrm.rowcraft.engine.EngineException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -148,12 +149,83 @@ class DocumentFilesTest {
     }
 
     @Test
-    fun `a workbook opened with a password is not saved without asking`() = runTest {
+    fun `saving a workbook opened with a password keeps the password`() = runTest {
         val parts = parts()
         parts.openFile(password = "secret")
-        assertFalse(parts.documents.document.value!!.canAutosave(true))
         parts.documents.saveTo(uri)
-        assertTrue(parts.documents.document.value!!.canAutosave(true))
+        parts.edit()
+        parts.documents.autosave(settingOn = true)
+        assertEquals(listOf("secret", "secret"), session.exportPasswords)
+        assertFalse(parts.documents.needsSaving())
+    }
+
+    @Test
+    fun `setting and removing a password each need saving, and autosave does it`() = runTest {
+        val parts = parts()
+        parts.openFile()
+        for (password in listOf("secret", null)) {
+            parts.documents.setPassword(password)
+            assertTrue(parts.documents.needsSaving())
+            parts.documents.autosave(settingOn = true)
+            assertFalse(parts.documents.needsSaving())
+            assertEquals(password, session.exportPasswords.last())
+        }
+    }
+
+    @Test
+    fun `the recovery copy is encrypted and its details do not hold the password`() = runTest {
+        val parts = parts()
+        parts.openFile(password = "secret")
+        parts.edit()
+        parts.keeper.update(parts.documents.document)
+        assertEquals("secret", session.exportPasswords.single())
+        val entry = stores.copies.entries().single()
+        assertTrue(entry.hasPassword)
+        assertFalse(recovery.resolve("${entry.id}.properties").readText().contains("secret"))
+        assertFalse(parts.documents.document.value.toString().contains("secret"))
+    }
+
+    @Test
+    fun `recovering keeps the copy until the right password is given`() = runTest {
+        val parts = parts()
+        stores.copies.write(RecoveryEntry("kept", "a.xlsx", null, true), byteArrayOf(1))
+        val entry = stores.copies.entries().single()
+        val copy = stores.copies.contentFile("kept")
+        val failures = listOf(
+            EngineException.NeedsPassword("needed"),
+            EngineException.WrongPassword("wrong")
+        )
+        for (failure in failures) {
+            session.failure = failure
+            assertTrue(runCatching { parts.documents.recover(entry, copy) }.isFailure)
+            assertNull(parts.documents.document.value)
+            assertEquals(1, stores.copies.entries().size)
+        }
+        session.failure = null
+        parts.documents.recover(entry, copy, "secret")
+        assertEquals("secret", parts.documents.document.value?.password)
+    }
+
+    @Test
+    fun `what is typed into a workbook with a password is not stored`() = runTest {
+        val parts = parts()
+        val entry = CellEntry(0, 0, 0, "৫")
+        parts.documents.create("Untitled.xlsx", "new")
+        parts.keeper.keepEntry("new", entry)
+        parts.documents.setPassword("secret")
+        assertNull(stores.entries.read("new"))
+        parts.keeper.keepEntry("new", entry)
+        assertNull(stores.entries.read("new"))
+        parts.documents.setPassword(null)
+        parts.keeper.keepEntry("new", entry)
+        assertEquals(entry, stores.entries.read("new"))
+    }
+
+    @Test
+    fun `only an Excel workbook gets the password`() {
+        val document = OpenDocument("1", "a.xlsx", password = "secret")
+        assertEquals("secret", document.passwordFor("a.xlsm"))
+        assertNull(document.passwordFor("a.csv"))
     }
 
     @Test

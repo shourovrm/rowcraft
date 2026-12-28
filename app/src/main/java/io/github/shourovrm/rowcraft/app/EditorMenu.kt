@@ -77,7 +77,9 @@ private fun menuEntries(editor: Editor): List<MenuEntry> {
     val find = MenuEntry(R.string.app_find) { panels.finding = true }
     val sheets = (if (editing) editingSheets else viewingSheets)
         .map { (label, sheet) -> MenuEntry(label) { panels.sheet = sheet } }
-    return listOf(find) + sheets + fileEntries(editor)
+    val password = MenuEntry(R.string.app_password_label) { panels.password = true }
+    val protection = if (editing) listOf(password) else emptyList()
+    return listOf(find) + sheets + fileEntries(editor) + protection
 }
 
 @Composable

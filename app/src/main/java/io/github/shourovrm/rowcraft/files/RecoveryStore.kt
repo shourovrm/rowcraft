@@ -8,8 +8,8 @@ data class RecoveryEntry(
     val id: String,
     val name: String,
     val uri: String?,
-    /** The file had a password, which neither the copy nor a saved file keeps. */
-    val losesPassword: Boolean = false,
+    /** The copy is encrypted with the workbook's password, which is not stored. */
+    val hasPassword: Boolean = false,
     val savedAt: Long = 0
 )
 
@@ -27,7 +27,7 @@ class RecoveryStore(private val folder: File) {
         val properties = Properties()
         properties["name"] = entry.name
         entry.uri?.let { properties["uri"] = it }
-        properties["losesPassword"] = entry.losesPassword.toString()
+        properties["hasPassword"] = entry.hasPassword.toString()
         replaceFile(detailsFile(entry.id)) { properties.store(it, null) }
     }
 
@@ -62,7 +62,7 @@ class RecoveryStore(private val folder: File) {
             // Details lost in a power cut must not hide the copy itself.
             name = properties.getProperty("name") ?: content.name,
             uri = properties.getProperty("uri"),
-            losesPassword = properties.getProperty("losesPassword").toBoolean(),
+            hasPassword = properties.getProperty("hasPassword").toBoolean(),
             savedAt = content.lastModified()
         )
     }

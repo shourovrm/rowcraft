@@ -22,17 +22,17 @@ class RecoveryStoreTest {
         val entry = store.entries().single()
         assertEquals("খসড়া.xlsx", entry.name)
         assertEquals("content://a", entry.uri)
-        assertFalse(entry.losesPassword)
+        assertFalse(entry.hasPassword)
         assertArrayEquals(byteArrayOf(2, 3), store.contentFile("1").readBytes())
     }
 
     @Test
     fun `the copy of an xlsm file is an xlsm file`() {
         store.write(RecoveryEntry("1", "a.xls", null), byteArrayOf(1))
-        store.write(RecoveryEntry("1", "a.xlsm", null, losesPassword = true), byteArrayOf(2))
+        store.write(RecoveryEntry("1", "a.xlsm", null, hasPassword = true), byteArrayOf(2))
         assertEquals("1.xlsm", store.contentFile("1").name)
         assertFalse(folder.root.resolve("recovery/1.xlsx").exists())
-        assertTrue(store.entries().single().losesPassword)
+        assertTrue(store.entries().single().hasPassword)
     }
 
     @Test

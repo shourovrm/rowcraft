@@ -27,6 +27,9 @@ class RecoveryKeeper(
     private val copyLock = Mutex()
     private val entryLock = Mutex()
 
+    /** A workbook with a password; guarded by [entryLock]. */
+    private var protectedId: String? = null
+
     /** Writes or drops the recovery copy of [document], read once it is this call's turn. */
     suspend fun update(document: StateFlow<OpenDocument?>) = copyLock.withLock {
         val current = document.value ?: return@withLock
@@ -42,7 +45,16 @@ class RecoveryKeeper(
     }
 
     suspend fun keepEntry(id: String, entry: CellEntry) = entryLock.withLock {
-        withContext(io) { stores.entries.write(id, entry) }
+        if (id != protectedId) withContext(io) { stores.entries.write(id, entry) }
+    }
+
+    /**
+     * The entry file is plain text, so what is typed into a workbook with a password is not stored
+     * on disk: it is lost when the app ends before the entry is finished.
+     */
+    suspend fun protect(document: OpenDocument) = entryLock.withLock {
+        protectedId = document.id.takeIf { document.password != null }
+        if (protectedId != null) withContext(io) { stores.entries.discard(document.id) }
     }
 
     suspend fun storedEntry(id: String): CellEntry? = withContext(io) { stores.entries.read(id) }
@@ -67,8 +79,10 @@ class RecoveryKeeper(
 
     private suspend fun writeCopy(document: OpenDocument) {
         // Read from the grid's snapshot, so a long calculation does not hold the copy back.
-        val bytes = controller.read { exportBytes(saveName(document.name), null) }
-        val entry = RecoveryEntry(document.id, document.name, document.uri, document.losesPassword)
+        val name = saveName(document.name)
+        val password = document.passwordFor(name)
+        val bytes = controller.read { exportBytes(name, password) }
+        val entry = RecoveryEntry(document.id, document.name, document.uri, password != null)
         withContext(io) { stores.copies.write(entry, bytes) }
         rememberPlace(document)
     }
