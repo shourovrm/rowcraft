@@ -43,13 +43,6 @@ internal fun HttpExchange.reply(body: String, status: Int = 200) {
     responseBody.use { it.write(body.toByteArray()) }
 }
 
-internal object FakeCipher : AiCipher {
-    override fun encrypt(plain: String) = "locked:${plain.reversed()}"
-
-    override fun decrypt(stored: String) =
-        stored.takeIf { it.startsWith("locked:") }?.removePrefix("locked:")?.reversed()
-}
-
 internal class FakePreferences : SharedPreferences {
     val values = mutableMapOf<String, Any>()
 

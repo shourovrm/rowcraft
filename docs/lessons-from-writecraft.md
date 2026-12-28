@@ -19,7 +19,7 @@ Losing edits when the app goes to the background was the user's main complaint a
 - `takePersistableUriPermission` keeps access after a restart. Some senders do not allow it, so the recent list must cope with an address that no longer opens.
 - WriteCraft does not appear for files that other apps send as `application/octet-stream`. Decide here whether to accept that type and check the name.
 - Another format is saved as a new file beside the original. GridCraft reads .xls, .xlsb and .ods but cannot write them.
-- GridCraft saves a password-protected workbook without its password. Tell the user before the first save.
+- GridCraft 0.20.0 saves a password-protected workbook without its password. Our fork saves it with the password.
 - A .csv file holds one sheet of plain values. Saving an edited workbook as .csv loses formulas, formats and other sheets, so ask first.
 - A workbook with a password to modify is refused with the text in `io::MODIFY_PASSWORD_REQUIRED`. The bridge passes this on as a plain `Open` error for now.
 

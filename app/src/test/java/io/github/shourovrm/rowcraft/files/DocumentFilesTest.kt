@@ -33,7 +33,7 @@ class DocumentFilesTest {
     private val stores by lazy {
         RecoveryStores(
             RecoveryStore(recovery),
-            EntryStore(recovery),
+            EntryStore(recovery, FakeCipher),
             LastOpenStore(recovery.resolve("last.open"))
         )
     }
@@ -207,18 +207,14 @@ class DocumentFilesTest {
     }
 
     @Test
-    fun `what is typed into a workbook with a password is not stored`() = runTest {
+    fun `what was typed into a workbook with a password comes back with it`() = runTest {
         val parts = parts()
         val entry = CellEntry(0, 0, 0, "৫")
-        parts.documents.create("Untitled.xlsx", "new")
-        parts.keeper.keepEntry("new", entry)
-        parts.documents.setPassword("secret")
-        assertNull(stores.entries.read("new"))
-        parts.keeper.keepEntry("new", entry)
-        assertNull(stores.entries.read("new"))
-        parts.documents.setPassword(null)
-        parts.keeper.keepEntry("new", entry)
-        assertEquals(entry, stores.entries.read("new"))
+        stores.copies.write(RecoveryEntry("kept", "a.xlsx", null, true), "copy".toByteArray())
+        stores.entries.write("kept", entry)
+        val copy = stores.copies.contentFile("kept")
+        parts.documents.recover(stores.copies.entries().single(), copy, "secret")
+        assertEquals(entry, parts.controller.entries.open.value)
     }
 
     @Test

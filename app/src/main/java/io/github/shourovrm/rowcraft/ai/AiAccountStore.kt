@@ -2,6 +2,7 @@ package io.github.shourovrm.rowcraft.ai
 
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import io.github.shourovrm.rowcraft.files.TextCipher
 
 private const val IN_USE = "ai_in_use"
 private const val ACCOUNT_ID = "ai_account_id"
@@ -10,7 +11,7 @@ private const val ENDING_LENGTH = 4
 /** What is kept about the accounts. A key is stored only encrypted. */
 internal class AiAccountStore(
     private val preferences: SharedPreferences,
-    private val cipher: AiCipher
+    private val cipher: TextCipher
 ) {
     var inUse: AiProvider
         get() = preferences.getString(IN_USE, null)?.let(AiProvider::valueOf)

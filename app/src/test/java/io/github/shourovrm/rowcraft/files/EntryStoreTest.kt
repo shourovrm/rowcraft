@@ -3,6 +3,7 @@ package io.github.shourovrm.rowcraft.files
 import io.github.shourovrm.rowcraft.document.CellEntry
 import io.github.shourovrm.rowcraft.document.Place
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -16,10 +17,11 @@ class EntryStoreTest {
 
     @Test
     fun `an entry is read back as it was, and the latest wins`() {
-        val store = EntryStore(folder.root)
+        val store = EntryStore(folder.root, FakeCipher)
         store.write("1", CellEntry(0, 0, 0, "old"))
         store.write("1", entry)
         assertEquals(entry, store.read("1"))
+        assertFalse("যোগ" in folder.root.resolve("1.entry").readText())
         store.discard("1")
         assertNull(store.read("1"))
     }
@@ -27,7 +29,7 @@ class EntryStoreTest {
     @Test
     fun `a file emptied by a power cut is no entry`() {
         folder.root.resolve("1.entry").writeText("")
-        assertNull(EntryStore(folder.root).read("1"))
+        assertNull(EntryStore(folder.root, FakeCipher).read("1"))
     }
 
     @Test

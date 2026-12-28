@@ -107,6 +107,7 @@ private fun EditorBar(editor: Editor) {
 private fun EditorOverlays(editor: Editor) {
     val panels = editor.panels
     if (panels.renaming) RenameDialog(editor)
+    if (panels.password) PasswordSettingDialog(editor)
     if (panels.exporting) ExportDialog(editor)
     panels.printing?.let { PrintSheet(editor, it) }
     PagesDialog(editor.viewModel.exporting)

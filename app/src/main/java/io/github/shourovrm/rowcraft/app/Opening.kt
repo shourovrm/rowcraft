@@ -15,9 +15,6 @@ import kotlinx.coroutines.Deferred
 /** Something waits for its password; [answer] tries again with one. */
 class PasswordRequest(val wrong: Boolean, val answer: (password: String) -> Unit)
 
-/** A file to open, and the recovery id it is to have. Not a data class: it holds a password. */
-class FileRequest(val uri: String, val password: String? = null, val id: String = newDocumentId())
-
 /** Puts a workbook on the screen: a new one, a file, or a recovery copy. */
 class Opening(
     private val workspace: Deferred<Workspace>,
@@ -34,46 +31,52 @@ class Opening(
         controller.startEditing()
     }
 
-    fun recover(entry: RecoveryEntry, password: String? = null) =
-        show { loadCopy(this, entry, password) }
+    fun recover(entry: RecoveryEntry) = show { loadCopy(this, entry) }
 
-    fun open(uri: String, password: String? = null) =
-        show { load(this, FileRequest(uri, password)) }
+    fun open(uri: String) = show { load(this, uri, newDocumentId()) }
 
-    /** Opens the file at [uri], asking for its password when it needs one. */
-    suspend fun load(ready: Workspace, request: FileRequest) {
-        val uri = request.uri
-        val opened = openOrAsk(retry = { open(uri, it) }) {
-            ready.documents.open(uri, request.password, request.id)
-        }
-        if (!opened) return
+    /** Opens the file at [uri] with the recovery id [id], asking for its password if it has one. */
+    suspend fun load(ready: Workspace, uri: String, id: String) = openOrAsk(ready) { password ->
+        ready.documents.open(uri, password, id)
         remembered.add(uri)
         val name = ready.documents.document.value?.name.orEmpty()
         if (opensAsValues(name)) tasks.show(R.string.app_formulas_are_values)
     }
 
     /** Opens a recovery copy; the copy stays whether or not its password is given. */
-    suspend fun loadCopy(ready: Workspace, entry: RecoveryEntry, password: String? = null) {
-        openOrAsk(retry = { recover(entry, it) }) {
-            ready.documents.recover(entry, recoveryCopy(entry.id), password)
+    suspend fun loadCopy(ready: Workspace, entry: RecoveryEntry) = openOrAsk(ready) { password ->
+        ready.documents.recover(entry, recoveryCopy(entry.id), password)
+    }
+
+    /** Goes on in the mode the workbook was left in, once it is open. */
+    fun resume(ready: Workspace, place: Place) {
+        // Nothing is there when the file has gone, or it or its copy waits for a password.
+        if (ready.documents.document.value == null) return
+        if (place.editing) ready.controller.startEditing()
+        ready.scheduler.recoveryNeeded()
+    }
+
+    private suspend fun openOrAsk(
+        ready: Workspace,
+        password: String? = null,
+        open: suspend (password: String?) -> Unit
+    ) {
+        passwordRequest = null
+        try {
+            open(password)
+        } catch (expected: EngineException.NeedsPassword) {
+            ask(ready.controller.place, wrong = false, open)
+        } catch (expected: EngineException.WrongPassword) {
+            ask(ready.controller.place, wrong = true, open)
         }
     }
 
-    /** False when [open] needs a password, which the user is then asked for. */
-    private suspend fun openOrAsk(
-        retry: (password: String) -> Unit,
-        open: suspend () -> Unit
-    ): Boolean {
-        passwordRequest = null
-        return try {
-            open()
-            true
-        } catch (expected: EngineException.NeedsPassword) {
-            passwordRequest = PasswordRequest(wrong = false, retry)
-            false
-        } catch (expected: EngineException.WrongPassword) {
-            passwordRequest = PasswordRequest(wrong = true, retry)
-            false
+    private fun ask(place: Place, wrong: Boolean, open: suspend (password: String?) -> Unit) {
+        passwordRequest = PasswordRequest(wrong) { password ->
+            show(place) {
+                openOrAsk(this, password, open)
+                resume(this, place)
+            }
         }
     }
 
@@ -87,12 +90,12 @@ class Opening(
         }
     }
 
-    private fun show(action: suspend Workspace.() -> Unit) = tasks.launch {
+    private fun show(place: Place = Place(), action: suspend Workspace.() -> Unit) = tasks.launch {
         whileBusy {
             val ready = workspace.await()
             ready.controller.stopEditing()
             // Before loading: the grid reads it as soon as the workbook is there.
-            ready.controller.place = Place()
+            ready.controller.place = place
             ready.action()
         }
     }

@@ -1,6 +1,8 @@
 package io.github.shourovrm.rowcraft.ai
 
 import android.content.SharedPreferences
+import io.github.shourovrm.rowcraft.files.KeystoreCipher
+import io.github.shourovrm.rowcraft.files.TextCipher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,7 +41,7 @@ data class AiAccountsState(val inUse: AiProvider, val accounts: Map<AiProvider, 
 
 class AiAccounts(
     preferences: SharedPreferences,
-    cipher: AiCipher = KeystoreAiCipher,
+    cipher: TextCipher = KeystoreCipher,
     private val json: AiJson = AndroidAiJson,
     private val addresses: AiAddresses = AiAddresses()
 ) {

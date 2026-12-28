@@ -59,9 +59,8 @@ class DocumentFiles(
     /** Takes effect at the next save; null removes it. */
     suspend fun setPassword(password: String?) = lock.withLock {
         val current = _document.value ?: return@withLock
-        val changed = current.copy(password = password, unwritten = true, newPassword = true)
-        keeper.protect(changed)
-        _document.value = changed
+        _document.value =
+            current.copy(password = password, unwritten = true, newPassword = true)
     }
 
     /** Writes to [uri]; the workbook's own, or a place just chosen. */
@@ -93,7 +92,6 @@ class DocumentFiles(
     private suspend fun show(opened: OpenDocument) {
         // Read before the workbook is shown: a recovery run for it would drop the stored entry.
         val typed = keeper.storedEntry(opened.id)
-        keeper.protect(opened)
         _document.value = opened
         if (typed != null) controller.entries.type(typed)
     }

@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.ai
 
+import io.github.shourovrm.rowcraft.files.FakeCipher
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

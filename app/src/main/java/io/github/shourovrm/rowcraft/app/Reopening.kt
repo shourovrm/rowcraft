@@ -26,11 +26,7 @@ class Reopening(
             withContext(NonCancellable + Dispatchers.IO) { lastOpen.write(last) }
             throw e
         }
-        // Nothing is there when the file has gone, or it or its copy waits for a password.
-        if (workspace.documents.document.value != null) {
-            if (last.place.editing) workspace.controller.startEditing()
-            workspace.scheduler.recoveryNeeded()
-        }
+        opening.resume(workspace, last.place)
     }
 
     private suspend fun load(workspace: Workspace, last: LastOpen) {
@@ -40,7 +36,7 @@ class Reopening(
         when {
             unsaved != null -> opening.loadCopy(workspace, unsaved)
 
-            last.uri != null -> opening.load(workspace, FileRequest(last.uri, id = last.id))
+            last.uri != null -> opening.load(workspace, last.uri, last.id)
             // A new workbook nothing was finished in; a half-typed entry comes back with its id.
             else -> workspace.documents.create(last.name, last.id)
         }
