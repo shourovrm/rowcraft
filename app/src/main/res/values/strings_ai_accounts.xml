@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_title">Ask AI</string>
+    <string name="ai_row_not_connected">Not connected</string>
+    <string name="ai_privacy">What you send goes straight from this phone to the company you pick. RowCraft has no server and sees nothing.</string>
+    <string name="ai_account">Account</string>
+    <string name="ai_connected">Connected</string>
+
+    <string name="ai_cloudflare" translatable="false">Cloudflare</string>
+    <string name="ai_openai" translatable="false">OpenAI</string>
+    <string name="ai_anthropic" translatable="false">Anthropic</string>
+    <string name="ai_openrouter" translatable="false">OpenRouter</string>
+
+    <string name="ai_cloudflare_cost">Free up to a daily limit.</string>
+    <string name="ai_openai_cost">You pay OpenAI.</string>
+    <string name="ai_anthropic_cost">You pay Anthropic.</string>
+    <string name="ai_openrouter_cost">You pay OpenRouter. Many models.</string>
+
+    <string name="ai_cloudflare_privacy">Does not train on your text or keep it.</string>
+    <string name="ai_keeps_30_days">Does not train on your text. May keep it 30 days.</string>
+    <string name="ai_openrouter_privacy">Asks for companies that do not train on your text or keep it.</string>
+
+    <string name="ai_cloudflare_steps">1. Open the key page and sign in.\n2. Tap \"Use REST API\".\n3. Tap \"Create a Workers AI API Token\", then \"Create API Token\".\n4. Copy the token and paste it below.\n5. The same page shows your Account ID. Copy and paste it too.</string>
+    <string name="ai_openai_steps">1. Open the key page and sign in.\n2. Create a new key.\n3. Copy it and paste it below.</string>
+    <string name="ai_anthropic_steps">1. Open the key page and sign in.\n2. Create a new key.\n3. Copy it and paste it below.</string>
+    <string name="ai_openrouter_steps">1. Open the key page and sign in.\n2. Create a new key.\n3. Copy it and paste it below.</string>
+
+    <string name="ai_open_key_page">Open the key page</string>
+    <string name="ai_account_id">Account ID</string>
+    <string name="ai_account_id_detail">Filled in by itself when the token allows it.</string>
+    <string name="ai_key">Key or token</string>
+    <string name="ai_show_key">Show the key</string>
+    <string name="ai_hide_key">Hide the key</string>
+    <string name="ai_save_and_test">Save and test</string>
+    <string name="ai_key_saved">Saved key: ••••••••%1$s</string>
+    <string name="ai_saved_account_id">Account ID: %1$s</string>
+    <string name="ai_change_key">Change key</string>
+    <string name="ai_remove_key">Remove key</string>
+    <string name="ai_keep_key">Keep this key</string>
+    <string name="ai_remove_key_title">Remove the key?</string>
+    <string name="ai_remove_key_text">This deletes the key from this phone. To use Ask AI again you will need to paste a key. The key itself stays in your account with the company until you delete it there.</string>
+    <string name="ai_test">Test</string>
+    <string name="ai_testing">Testing…</string>
+    <string name="ai_test_passed">It works. The model says: %1$s</string>
+    <string name="ai_needs_account_id">Paste your Account ID, then tap Save and test.</string>
+
+    <string name="ai_model">Model</string>
+    <string name="ai_search_models">Search models</string>
+    <string name="ai_recommended">Recommended</string>
+    <string name="ai_all_models">All models</string>
+
+    <string name="ai_before_sending">Before sending</string>
+    <string name="ai_hide_numbers">Hide numbers and e-mails</string>
+    <string name="ai_hide_words">Hide words on my list</string>
+    <string name="ai_hidden_words">My list of hidden words</string>
+    <string name="ai_hidden_words_detail">Names or other words. One on each line.</string>
+
+    <string name="ai_not_connected">No account is connected.</string>
+    <string name="ai_offline">No internet, or the company did not answer.</string>
+    <string name="ai_bad_key">The key is wrong or not allowed.</string>
+    <string name="ai_limit_reached">You have reached a limit. Try later, or check your account.</string>
+    <string name="ai_too_long">The request is too long for this model.</string>
+    <string name="ai_cut_short">The answer stopped before the end.</string>
+    <string name="ai_failed">It did not work. Try again or choose another model.</string>
+</resources>

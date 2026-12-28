@@ -5,5 +5,6 @@ import androidx.compose.material3.SnackbarHostState
 data class SettingsActions(
     val change: (Settings) -> Unit,
     val back: () -> Unit,
-    val snackbar: SnackbarHostState
+    val snackbar: SnackbarHostState,
+    val openAskAi: () -> Unit
 )

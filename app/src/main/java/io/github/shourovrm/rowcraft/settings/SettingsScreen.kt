@@ -26,10 +26,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.shourovrm.rowcraft.R
+import io.github.shourovrm.rowcraft.ai.AiProvider
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(settings: Settings, actions: SettingsActions) {
+fun SettingsScreen(settings: Settings, askAi: AiProvider?, actions: SettingsActions) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -41,6 +42,8 @@ fun SettingsScreen(settings: Settings, actions: SettingsActions) {
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             EditingSection(settings, actions.change)
+            HorizontalDivider()
+            AskAiRow(askAi, actions.openAskAi)
             HorizontalDivider()
             AboutSection()
         }

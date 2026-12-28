@@ -21,12 +21,19 @@ fun RowCraftApp(viewModel: RowCraftViewModel) {
     Messages(viewModel, snackbar)
     val screen = ScreenHost(viewModel, rememberLaunchers(viewModel), snackbar)
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    var showAskAiSettings by rememberSaveable { mutableStateOf(false) }
     val workspace = viewModel.workspace
     val document = workspace?.documents?.document?.collectAsStateWithLifecycle()?.value
     when {
+        // First, because it opens over the settings and goes back to them.
+        showAskAiSettings -> {
+            BackHandler { showAskAiSettings = false }
+            AskAiSettingsRoute(viewModel) { showAskAiSettings = false }
+        }
+
         showSettings -> {
             BackHandler { showSettings = false }
-            SettingsRoute(screen) { showSettings = false }
+            SettingsRoute(screen, { showAskAiSettings = true }) { showSettings = false }
         }
 
         workspace != null && document != null -> key(document.id) {

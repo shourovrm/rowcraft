@@ -11,6 +11,9 @@ import androidx.core.content.IntentCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.shourovrm.rowcraft.RowCraftApplication
+import io.github.shourovrm.rowcraft.ai.AiAccounts
+import io.github.shourovrm.rowcraft.ai.AiPreferencesStore
+import io.github.shourovrm.rowcraft.ai.WorkbookPrivacy
 import io.github.shourovrm.rowcraft.document.EngineThreads
 import io.github.shourovrm.rowcraft.document.WorkbookController
 import io.github.shourovrm.rowcraft.files.ContentFileAccess
@@ -28,6 +31,8 @@ import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -38,6 +43,14 @@ class RowCraftViewModel(application: Application) : AndroidViewModel(application
     private val recoveryFolder = File(app.filesDir, "recovery")
 
     val settings = SettingsStore(preferences)
+    val aiAccounts = AiAccounts(preferences)
+    val aiPreferences = AiPreferencesStore(preferences)
+
+    /** What is kept from AI models in the workbook that is open now. */
+    val aiPrivacy = WorkbookPrivacy(preferences) {
+        val document = workspace?.documents?.document?.value
+        setOfNotNull(document?.id, document?.uri)
+    }
     val tasks = Tasks(viewModelScope, app)
     val files = ContentFileAccess(app)
     val stores = RecoveryStores(
@@ -83,11 +96,20 @@ class RowCraftViewModel(application: Application) : AndroidViewModel(application
         val started = buildWorkspace(controller)
         started.followEdits(viewModelScope, tasks)
         workspace = started
+        viewModelScope.launch { followWorkbookNames(started) }
         val reopening = Reopening(opening, stores.lastOpen, stores.copies, files)
         opening.whileBusy { tasks.report { reopening.reopen(started) } }
         // Only now: a file another app asks for must find the reopened workbook and ask about it.
         ready.complete(started)
         settings.settings.collect { controller.edit { setAuthor(it.author) } }
+    }
+
+    /** "Save as" gives the workbook a new name, which has to keep the privacy choices. */
+    private suspend fun followWorkbookNames(workspace: Workspace) {
+        workspace.documents.document
+            .map { it?.uri }
+            .distinctUntilChanged()
+            .collect { aiPrivacy.followNames() }
     }
 
     private fun buildWorkspace(controller: WorkbookController): Workspace {
