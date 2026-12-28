@@ -37,6 +37,7 @@ Google Sheets and Excel fail at both of these on the user's phone. Neither may b
 ## Data
 - Sort by value or colour. Filter by value, condition or colour, with a search over the values.
 - A new filter covers the whole block of data around the selected cell.
+- Convert the selected cells to numbers, dates or text, and split a column of text into several.
 - Conditional formatting: show, create and edit rules, including colour scales.
 - Data validation: show, create and edit rules, including drop-down lists.
 - Named ranges, links, notes and comments.

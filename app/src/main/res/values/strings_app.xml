@@ -72,6 +72,7 @@
     <string name="app_engine_version">Engine version %1$s</string>
     <string name="app_independent">An independent app built on the open-source GridCraft engine.</string>
     <string name="app_licences">Licences</string>
+    <string name="app_convert">Convert and split</string>
     <string name="app_print_what">What to print</string>
     <string name="app_print_area">Print area</string>
     <string name="app_print_selection">Selection</string>

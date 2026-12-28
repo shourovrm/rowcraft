@@ -46,6 +46,7 @@ private fun DataSheet(controller: WorkbookController, sheet: ToolSheet, hooks: T
         ToolSheet.Choices -> ChoicesSheet(controller, close)
         ToolSheet.Sort -> SortSheet(controller, close)
         is ToolSheet.Filter -> FilterSheet(controller, sheet, close)
+        ToolSheet.Convert -> ConvertSheet(controller, hooks)
         ToolSheet.NamedRanges -> NamedRangesSheet(controller, close)
         else -> ObjectSheet(controller, sheet, hooks)
     }

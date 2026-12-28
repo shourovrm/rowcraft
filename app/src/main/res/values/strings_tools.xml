@@ -56,16 +56,22 @@
     <string name="tool_column">Column</string>
     <string name="tool_columns_left">Columns to the left</string>
     <string name="tool_columns_right">Columns to the right</string>
+    <string name="tool_comma">Comma</string>
     <string name="tool_comment">Comment</string>
     <string name="tool_comment_or_note">Comment or note</string>
     <string name="tool_comments">Comments and notes</string>
     <string name="tool_cond_formats">Conditional formatting</string>
     <string name="tool_condition">Condition</string>
+    <string name="tool_convert">Convert and split</string>
+    <string name="tool_convert_selection">Convert the selection</string>
+    <string name="tool_convert_to">Turn the selected cells into</string>
     <string name="tool_convert_to_range">Convert to range</string>
+    <string name="tool_converted">Converted: %1$d. Left as they were, because they could not be read: %2$d.</string>
     <string name="tool_count">Count</string>
     <string name="tool_create_table">Create table</string>
     <string name="tool_currency">Currency</string>
     <string name="tool_data_bar">Data bar</string>
+    <string name="tool_day_first">Date, day first</string>
     <string name="tool_decimal_less">Fewer decimals</string>
     <string name="tool_decimal_more">More decimals</string>
     <string name="tool_delete">Delete</string>
@@ -153,6 +159,7 @@
     <string name="tool_match_case">Match case</string>
     <string name="tool_merge">Merge cells</string>
     <string name="tool_message">Message</string>
+    <string name="tool_month_first">Date, month first</string>
     <string name="tool_more_of">More</string>
     <string name="tool_move_left">Move left</string>
     <string name="tool_move_right">Move right</string>
@@ -187,6 +194,7 @@
     <string name="tool_open">Open</string>
     <string name="tool_or">Or</string>
     <string name="tool_orientation">Orientation</string>
+    <string name="tool_other">Other</string>
     <string name="tool_overflow">Overflow</string>
     <string name="tool_page_setup">Page setup</string>
     <string name="tool_palette_1">Blue shades</string>
@@ -230,6 +238,8 @@
     <string name="tool_search">Search</string>
     <string name="tool_select_all">Select all</string>
     <string name="tool_select_none">Select none</string>
+    <string name="tool_semicolon">Semicolon</string>
+    <string name="tool_separator">Separator</string>
     <string name="tool_show">Show</string>
     <string name="tool_size">Size</string>
     <string name="tool_smallest">Smallest</string>
@@ -237,10 +247,15 @@
     <string name="tool_sort_ascending">Sort A to Z</string>
     <string name="tool_sort_descending">Sort Z to A</string>
     <string name="tool_sort_filter">Sort and filter</string>
+    <string name="tool_space">Space</string>
+    <string name="tool_split">Split one column of text at each</string>
+    <string name="tool_split_selection">Split into columns</string>
+    <string name="tool_split_warning">The parts replace what is in the columns to the right.</string>
     <string name="tool_stats">Sum %1$s   Average %2$s   Smallest %3$s   Largest %4$s</string>
     <string name="tool_stats_count">Count %1$d</string>
     <string name="tool_strike">Strikethrough</string>
     <string name="tool_sum">Sum</string>
+    <string name="tool_tab">Tab</string>
     <string name="tool_tab_color">Tab colour</string>
     <string name="tool_table">Table</string>
     <string name="tool_table_style">Style</string>
@@ -272,4 +287,5 @@
     <string name="tool_wrap">Wrap text</string>
     <string name="tool_x_title">Horizontal axis title</string>
     <string name="tool_y_title">Vertical axis title</string>
+    <string name="tool_year_first">Date, year first</string>
 </resources>

@@ -28,6 +28,7 @@ private data class MenuEntry(@StringRes val label: Int, val choose: () -> Unit)
 private val editingSheets = listOf(
     R.string.app_insert to ToolSheet.Insert,
     R.string.app_sort to ToolSheet.Sort,
+    R.string.app_convert to ToolSheet.Convert,
     R.string.app_conditional_formats to ToolSheet.ConditionalFormats,
     R.string.app_validation to ToolSheet.Validation,
     R.string.app_named_ranges to ToolSheet.NamedRanges,

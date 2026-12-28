@@ -22,6 +22,8 @@ sealed interface ToolSheet {
     /** The filter of the column whose heading cell is at [row], [column]. */
     data class Filter(val row: Int, val column: Int) : ToolSheet
 
+    data object Convert : ToolSheet
+
     data object NamedRanges : ToolSheet
 
     data object Link : ToolSheet
