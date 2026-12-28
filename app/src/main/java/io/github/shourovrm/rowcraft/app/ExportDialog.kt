@@ -35,7 +35,8 @@ fun ExportDialog(editor: Editor) {
                     export(ExportKind.XLSX)
                 }
                 Choice(R.string.app_export_pdf, R.string.app_export_pdf_detail) {
-                    export(ExportKind.PDF)
+                    close()
+                    editor.panels.printing = PagesFor.PDF_FILE
                 }
             }
         },

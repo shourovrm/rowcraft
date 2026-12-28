@@ -92,6 +92,8 @@ private fun EditorOverlays(editor: Editor) {
     val panels = editor.panels
     if (panels.renaming) RenameDialog(editor)
     if (panels.exporting) ExportDialog(editor)
+    panels.printing?.let { PrintSheet(editor, it) }
+    PagesDialog(editor.viewModel.exporting)
     val sheet = panels.sheet ?: return
     val hooks = ToolHooks(
         show = { panels.sheet = it },

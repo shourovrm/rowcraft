@@ -87,7 +87,7 @@ private fun fileEntries(editor: Editor): List<MenuEntry> {
         MenuEntry(R.string.app_save) { viewModel.closing.save() },
         MenuEntry(R.string.app_export) { editor.panels.exporting = true },
         MenuEntry(R.string.app_share) { viewModel.exporting.share(context, ExportKind.OWN) },
-        MenuEntry(R.string.app_print) { viewModel.exporting.print(context) },
+        MenuEntry(R.string.app_print) { editor.panels.printing = PagesFor.PRINTER },
         MenuEntry(R.string.app_save_copy) {
             editor.screen.launchers.saveCopy(saveName(editor.document.name))
         }

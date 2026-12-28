@@ -11,4 +11,5 @@ class EditorPanels {
     var finding by mutableStateOf(false)
     var renaming by mutableStateOf(false)
     var exporting by mutableStateOf(false)
+    var printing by mutableStateOf<PagesFor?>(null)
 }

@@ -15,6 +15,7 @@ Google Sheets and Excel fail at both of these on the user's phone. Neither may b
 - Treat .xlsb and .ods as imports. The engine reads only their data and last calculated values, so a formula arrives as a fixed value. The app says so on opening.
 - Save edits to .xls, .xlsb and .ods files as a new .xlsx file beside the original.
 - Export .csv and PDF, print, set up the page, and make a copy.
+- Before a print or a PDF, choose the print area, the selection, the whole sheet or all sheets, and for that one time the size, orientation, gridlines and headings.
 - Save automatically, with a recovery copy, as in WriteCraft.
 
 ## Grid and editing
