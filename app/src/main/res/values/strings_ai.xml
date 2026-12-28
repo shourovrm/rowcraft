@@ -1,0 +1,55 @@
+<resources>
+    <string name="askai_title">Ask AI</string>
+    <string name="askai_task_formula">Formula</string>
+    <string name="askai_task_explain">Explain</string>
+    <string name="askai_task_ask">Ask</string>
+    <string name="askai_task_tidy">Tidy a column</string>
+    <string name="askai_insert_in">Insert in %1$s</string>
+    <string name="askai_cell">Cell %1$s</string>
+    <string name="askai_hint_formula">What should the formula do?</string>
+    <string name="askai_hint_explain">Anything to add? (optional)</string>
+    <string name="askai_hint_ask">Your question</string>
+    <string name="askai_hint_tidy">How should the column be tidied?</string>
+    <string name="askai_send">Send</string>
+    <string name="askai_stop">Stop</string>
+    <string name="askai_working">Waiting for the answer…</string>
+    <string name="askai_insert">Insert</string>
+    <string name="askai_apply">Apply</string>
+    <string name="askai_result">Result: %1$s</string>
+    <string name="askai_result_error">The result is an error: %1$s</string>
+    <string name="askai_formula_refused">This formula cannot be used: %1$s Send again for another one.</string>
+    <string name="askai_changed">The workbook has changed since this was sent. Send again to use the answer.</string>
+    <string name="askai_nothing_to_change">Nothing to change.</string>
+    <string name="askai_change">%1$s → %2$s (%3$s)</string>
+    <string name="askai_digits_differ">The digits are not the same.</string>
+    <plurals name="askai_cells">
+        <item quantity="one">%d cell</item>
+        <item quantity="other">%d cells</item>
+    </plurals>
+    <plurals name="askai_tidy_sends">
+        <item quantity="one">%d different text of this column will be sent.</item>
+        <item quantity="other">%d different texts of this column will be sent.</item>
+    </plurals>
+    <plurals name="askai_tidy_left_out">
+        <item quantity="one">%d text is left out, being too long or one too many.</item>
+        <item quantity="other">%d texts are left out, being too long or too many.</item>
+    </plurals>
+    <string name="askai_tidy_private">This column is private, so it cannot be tidied.</string>
+    <string name="askai_see_sent">See what is sent</string>
+    <string name="askai_hide_sent">Hide what is sent</string>
+    <string name="askai_sent_instructions">Instructions</string>
+    <string name="askai_sent_message">Message</string>
+    <string name="askai_private_columns">Private columns</string>
+    <string name="askai_private_explained">The headings of private columns are not sent, and they cannot be tidied.</string>
+    <string name="askai_never">Never use AI on this workbook</string>
+    <string name="askai_blocked">Ask AI is off for this workbook.</string>
+    <string name="askai_no_account">Connect your AI account in Settings to use Ask AI.</string>
+    <string name="askai_open_settings">Open settings</string>
+    <string name="askai_offline">No internet connection.</string>
+    <string name="askai_bad_key">The provider did not accept the key. Check it in Settings.</string>
+    <string name="askai_limit">Your limit with the provider is reached. Try again later.</string>
+    <string name="askai_too_long">This is too long for the model.</string>
+    <string name="askai_cut_short">The answer stopped before its end. Try again.</string>
+    <string name="askai_failed">The request failed. Try again.</string>
+    <string name="askai_unreadable">The answer could not be read. Try again.</string>
+</resources>
