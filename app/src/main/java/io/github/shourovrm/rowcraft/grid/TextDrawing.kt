@@ -72,11 +72,12 @@ private fun drawOneLine(canvas: Canvas, text: CellText, drawing: PaneDrawing) {
     }
     // A number cut short would read as a smaller one.
     val tooWide = text.cell.numeric && width > text.box.width
-    val content = if (tooWide) hashes(text) else text.cell.text
     val room = roomFor(text, width - text.width, drawing)
+    val content = if (tooWide) hashes(text) else text.cell.text
+    if (tooWide) width = paint.measureText(content)
     canvas.save()
     canvas.clipRect(room.left, room.top, room.right, room.bottom)
-    canvas.drawText(content, startX(text, paint.measureText(content)), baseline(text), paint)
+    canvas.drawText(content, startX(text, width), baseline(text), paint)
     canvas.restore()
 }
 
