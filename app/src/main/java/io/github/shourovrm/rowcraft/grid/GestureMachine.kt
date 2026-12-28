@@ -24,15 +24,23 @@ sealed interface Gesture {
     data object PinchEnd : Gesture
 }
 
-/** The system's numbers that tell a tap from a drag and two taps from a double tap. */
-data class TouchLimits(val slop: Float, val doubleTapSlop: Float, val doubleTapMillis: Long)
+/**
+ * The system's numbers that tell a tap from a drag and two taps from a double tap. A long press may
+ * stray only by [stillness], less than the [slop]: a finger further off is starting to scroll.
+ */
+data class TouchLimits(
+    val slop: Float,
+    val stillness: Float,
+    val doubleTapSlop: Float,
+    val doubleTapMillis: Long
+)
 
 /**
  * Gives each touch exactly one meaning: fed the fingers' positions, it answers what they mean.
  * A touch that became a drag, a pinch or a long press can never turn back into a tap.
  */
 class GestureMachine(private val limits: TouchLimits) {
-    /** STOPPED: the touch stopped a fling. HELD: it was a long press. Neither can tap. */
+    /** STOPPED: it can still drag but not tap. HELD: it was a long press and does nothing more. */
     private enum class State { IDLE, PENDING, STOPPED, HELD, DRAGGING, PINCHING }
 
     private var state = State.IDLE
@@ -52,11 +60,13 @@ class GestureMachine(private val limits: TouchLimits) {
         fingers = listOf(at)
     }
 
+    /** The finger has been down for as long as a long press takes. */
     fun longPress(): Gesture? {
         if (!awaitsLongPress) return null
-        state = State.HELD
+        val still = (fingers.first() - start).getDistance() <= limits.stillness
+        state = if (still) State.HELD else State.STOPPED
         lastTap = null
-        return Gesture.LongPress(start)
+        return if (still) Gesture.LongPress(start) else null
     }
 
     /** All fingers now down, the first one first. */
@@ -84,6 +94,12 @@ class GestureMachine(private val limits: TouchLimits) {
             State.PINCHING -> Gesture.PinchEnd
             State.STOPPED, State.HELD, State.IDLE -> null
         }
+    }
+
+    /** The system took the touch over, as for its Back gesture: it was no tap. */
+    fun cancel(): Gesture? {
+        if (state == State.PENDING) state = State.STOPPED
+        return up(start, 0)
     }
 
     private fun startDrag(at: Offset): Gesture? {

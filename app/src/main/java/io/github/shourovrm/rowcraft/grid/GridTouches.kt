@@ -37,7 +37,9 @@ private class Touch(val machine: GestureMachine, val gestures: GridGestures, val
             on(machine.move(pressed.map { it.position }))
         } else {
             val last = event.changes.first()
-            on(machine.up(last.position, last.uptimeMillis))
+            // Compose reports a cancelled touch as lifted fingers someone else has already used.
+            val cancelled = last.isConsumed
+            on(if (cancelled) machine.cancel() else machine.up(last.position, last.uptimeMillis))
         }
     }
 }
@@ -47,6 +49,7 @@ suspend fun PointerInputScope.gridTouches(touches: GridTouches) {
     val machine = GestureMachine(
         TouchLimits(
             slop = viewConfiguration.touchSlop,
+            stillness = viewConfiguration.touchSlop / 2,
             doubleTapSlop = viewConfiguration.touchSlop * DOUBLE_TAP_SLOPS,
             doubleTapMillis = viewConfiguration.doubleTapTimeoutMillis
         )
@@ -67,9 +70,9 @@ private suspend fun AwaitPointerEventScope.follow(touch: Touch, down: PointerInp
     var now = down.uptimeMillis
     do {
         val event = nextEvent(touch, longPressAt - now)
-        event.changes.forEach { it.consume() }
         now = event.changes.first().uptimeMillis
         touch.read(event)
+        event.changes.forEach { it.consume() }
     } while (event.changes.any { it.pressed })
 }
 

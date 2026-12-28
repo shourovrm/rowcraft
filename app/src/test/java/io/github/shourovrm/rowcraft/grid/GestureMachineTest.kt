@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GestureMachineTest {
-    private val machine = GestureMachine(TouchLimits(8f, 32f, 300))
+    private val machine = GestureMachine(TouchLimits(8f, 4f, 32f, 300))
     private val start = Offset(100f, 100f)
 
     @Test
@@ -40,6 +40,31 @@ class GestureMachineTest {
         assertEquals(Gesture.LongPress(start), machine.longPress())
         assertNull(machine.move(listOf(start + Offset(50f, 0f))))
         assertNull(machine.up(start, 0))
+    }
+
+    @Test
+    fun `a finger that starts to scroll slowly is no long press and no tap`() {
+        machine.down(start, onHandle = false, stoppedFling = false)
+        machine.move(listOf(start + Offset(6f, 0f)))
+        assertNull(machine.longPress())
+        val moved = machine.move(listOf(start + Offset(20f, 0f)))
+        assertEquals(Gesture.Scroll(Offset(-20f, 0f)), moved)
+        machine.up(start, 0)
+
+        machine.down(start, onHandle = false, stoppedFling = false)
+        machine.move(listOf(start + Offset(6f, 0f)))
+        machine.longPress()
+        assertNull(machine.up(start, 0))
+    }
+
+    @Test
+    fun `a touch the system takes over is no tap`() {
+        machine.down(start, onHandle = false, stoppedFling = false)
+        assertNull(machine.cancel())
+
+        machine.down(start, onHandle = false, stoppedFling = false)
+        machine.move(listOf(start + Offset(0f, 30f)))
+        assertEquals(Gesture.ScrollEnd, machine.cancel())
     }
 
     @Test

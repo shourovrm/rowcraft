@@ -38,7 +38,7 @@ class GridGesturesTest {
 
     /** A finger on a grid showing [testBlock]. */
     private inner class Finger(val controller: WorkbookController) {
-        private val machine = GestureMachine(TouchLimits(8f, 32f, 300))
+        private val machine = GestureMachine(TouchLimits(8f, 4f, 32f, 300))
         private val gestures = GridGestures(
             memory,
             Presses(controller, memory) {},
