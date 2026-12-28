@@ -30,10 +30,10 @@ hooks/     agent hook that protects lint and rule files
 A new file goes in the directory whose role matches; a new directory is asked for.
 
 ## Project facts
-- The engine is a git dependency pinned to the commit of GridCraft's tag v0.20.0. Follow numbered
-  releases, not nightlies.
-- When the engine needs a change, make a fork as WriteCraft did: one branch per engine release with
-  our few commits on top, and pin to a commit of that branch.
+- The engine is a git dependency on our fork, `shourovrm/gridcraft`, pinned to a commit of its
+  branch `rowcraft/v0.20.0`: GridCraft's tag v0.20.0 with our few commits on top.
+- Follow numbered releases, not nightlies. A new release gets a new branch with our commits moved
+  onto it. The fork has its own `AGENTS.md`.
 - The engine calculates, reads and writes workbooks. It does not draw the grid: the app does.
 - `WorkbookSession.execute` runs any engine command by its id; ids and parameters are in
   `docs/engine-commands.txt`.

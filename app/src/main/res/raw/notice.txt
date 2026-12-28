@@ -6,7 +6,8 @@ RowCraft is an independent app. It is not made or endorsed by the makers of Grid
 
 It is built on:
 
-- GridCraft 0.20.0 (https://github.com/storytold/gridcraft), the spreadsheet engine, unmodified.
+- GridCraft 0.20.0 (https://github.com/storytold/gridcraft), the spreadsheet engine, with small
+  changes published at https://github.com/shourovrm/gridcraft in the branch rowcraft/v0.20.0.
   Copyright (c) 2026 ArtCraft Team and the GridCraft contributors. MIT OR Apache-2.0.
 - GridCraft for Android (https://github.com/bearcraft-studios/gridcraft-android). The Rust bridge's
   reading of cells, charts and data is adapted from it.

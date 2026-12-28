@@ -11,9 +11,9 @@ name = "rowcraft"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
-# GridCraft v0.20.0. The tag is written as its commit so that it cannot move.
-gridcraft-engine = { version = "=0.20.0", git = "https://github.com/storytold/gridcraft", rev = "fc9fd456b70041e7beced6d295085b83349c3ea3" }
-gridcraft-chart = { version = "=0.20.0", git = "https://github.com/storytold/gridcraft", rev = "fc9fd456b70041e7beced6d295085b83349c3ea3" }
+# Our fork's branch rowcraft/v0.20.0, written as its commit so that it cannot move.
+gridcraft-engine = { version = "=0.20.0", git = "https://github.com/shourovrm/gridcraft", rev = "3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260" }
+gridcraft-chart = { version = "=0.20.0", git = "https://github.com/shourovrm/gridcraft", rev = "3c2cb47608bcb8d1c3c8f3a7c87a0e88af49b260" }
 serde_json = "1"
 thiserror = "2"
 log = "0.4"

@@ -167,7 +167,7 @@ data.sortAscending | Sort A to Z | {range?, column?: "B"}
 data.sortDescending | Sort Z to A | {range?, column?}
 data.sort | Sort… | {range?, header?: bool, keys: [{column: "B", order: asc|desc, by?: values|cellColor|fontColor, customList?: [..]}], orientation?: rows|columns, matchCase?}
 data.filter | Filter | {range?} toggles AutoFilter on the current region
-data.filterBy | Filter Column | {column: "B" (or 0-based offset), values?: [..], blanks?: bool, custom?: {op: ">", value: "10", op2?, value2?, and?}, top?: {count, bottom?, percent?}, aboveAverage?: bool, clear?: bool}
+data.filterBy | Filter Column | {column: "B" (or 0-based offset), values?: [..], blanks?: bool, custom?: {op: ">", value: "10", op2?, value2?, and?}, top?: {count, bottom?, percent?}, aboveAverage?: bool, fillColor?: "#FF0000" | "none", fontColor?: "#FF0000" | "automatic", clear?: bool}
 data.clearFilter | Clear | {}
 data.reapply | Reapply | {}
 data.removeDuplicates | Remove Duplicates | {range?, columns?: ["A","C"], header?: bool}

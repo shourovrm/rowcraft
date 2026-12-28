@@ -1,6 +1,6 @@
 # RowCraft
 
-A spreadsheet editor for Android phones, built on [GridCraft](https://github.com/storytold/gridcraft), an open-source engine in Rust. It is the sister app of [WriteCraft](https://github.com/shourovrm/writecraft).
+A spreadsheet editor for Android phones, built on [GridCraft](https://github.com/storytold/gridcraft), an open-source engine in Rust, with [a few changes of our own](https://github.com/shourovrm/gridcraft/tree/rowcraft/v0.20.0). It is the sister app of [WriteCraft](https://github.com/shourovrm/writecraft).
 
 RowCraft opens, edits, recalculates and saves `.xlsx` workbooks and `.csv` files. It draws formats, tables, charts and conditional formats, and it sorts, filters and exports to PDF. There is no release yet.
 
