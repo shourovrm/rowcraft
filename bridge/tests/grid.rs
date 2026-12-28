@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use rowcraft::{CommandCall, WorkbookSession};
+use rowcraft::{CellKind, CellRange, CommandCall, Converted, PrintChoice, PrintFit, PrintWhat, WorkbookSession};
 
 fn typed(cells: &[(&str, &str)]) -> Arc<WorkbookSession> {
     let session = WorkbookSession::new();
@@ -130,7 +130,7 @@ fn commands_run_together_are_one_undo_step() {
 fn printed_pages_repeat_the_heading_row_and_number_themselves() {
     let session = typed(&[("A1", "Name"), ("A200", "last")]);
     run(&session, "pageLayout.pageSetup", r#"{"titleRows": "1:1", "footer": "&RPage &P of &N, &F"}"#);
-    let pages = session.print_pages("sales.xlsx".into());
+    let pages = session.print_pages("sales.xlsx".into(), as_set_up(PrintWhat::PrintArea));
     assert!(pages.len() > 1);
     let second = &pages[1];
     assert_eq!((second.blocks[0].cells.first_row, second.blocks[0].cells.last_row), (0, 0));
@@ -146,4 +146,96 @@ fn a_frozen_session_keeps_what_the_workbook_held() {
     run(&session, "cell.set", r#"{"cell": "A1", "input": "after"}"#);
     assert_eq!(frozen.viewport(0, 0, 0, 0, 7.0).cells[0].text, "before");
     assert_eq!(session.viewport(0, 0, 0, 0, 7.0).cells[0].text, "after");
+}
+
+fn as_set_up(what: PrintWhat) -> PrintChoice {
+    PrintChoice { what, fit: None, landscape: None, gridlines: None, headings: None }
+}
+
+#[test]
+fn a_print_choice_goes_before_the_page_setup_and_leaves_it_alone() {
+    let session = typed(&[("A1", "a"), ("C300", "b")]);
+    run(&session, "pageLayout.pageSetup", r#"{"printArea": "A1:B2"}"#);
+    let last_row = |pages: &[rowcraft::PrintPage]| pages.last().unwrap().blocks.last().unwrap().cells.last_row;
+    assert_eq!(last_row(&session.print_pages(String::new(), as_set_up(PrintWhat::Sheet))), 299);
+    let cells = CellRange { first_row: 4, first_col: 0, last_row: 5, last_col: 1 };
+    assert_eq!(session.print_pages(String::new(), as_set_up(PrintWhat::Cells { ranges: vec![cells] }))[0].blocks[0].cells, cells);
+    let one = PrintChoice { fit: Some(PrintFit::OnePage), headings: Some(true), landscape: Some(true), ..as_set_up(PrintWhat::Sheet) };
+    let pages = session.print_pages(String::new(), one);
+    assert_eq!(pages.len(), 1);
+    assert!(pages[0].width > pages[0].height && pages[0].heading_width > 0.0);
+    assert_eq!(last_row(&session.print_pages(String::new(), as_set_up(PrintWhat::PrintArea))), 1);
+}
+
+#[test]
+fn the_whole_workbook_prints_sheet_after_sheet() {
+    let session = typed(&[("A1", "first")]);
+    run(&session, "home.insertSheet", "{}");
+    run(&session, "cell.set", r#"{"cell": "A1", "input": "second"}"#);
+    let pages = session.print_pages(String::new(), as_set_up(PrintWhat::Workbook));
+    let texts: Vec<_> = pages.iter().map(|page| session.frozen_sheet(page.sheet).viewport(0, 0, 0, 0, 7.0).cells[0].text.clone()).collect();
+    assert_eq!(texts.len(), 2);
+    assert!(texts.contains(&"first".into()) && texts.contains(&"second".into()));
+}
+
+#[test]
+fn text_becomes_dates_and_numbers_in_one_undo_step() {
+    let session =
+        typed(&[("A1", "'25/12/2026"), ("A2", "'৫-৪-২৬"), ("A3", "'31/02/2026"), ("A4", "'3 Dec 2026 14:30"), ("B1", "'৳১,৫০০"), ("B2", "=1+1")]);
+    run(&session, "selection.set", r#"{"range": "A1:A4"}"#);
+    assert_eq!(session.convert_cells(CellKind::DayFirst).unwrap(), Converted { cells: 3, left: 1 });
+    let shown = |cell: u32| session.viewport(cell, 0, cell, 0, 7.0).cells[0].text.clone();
+    assert_eq!([shown(0), shown(1), shown(2), shown(3)], ["25/12/2026", "05/04/2026", "31/02/2026", "03/12/2026 14:30"]);
+    assert!(session.cell_format().col_width > 8.43, "the column widens for the dates");
+    run(&session, "cell.set", r#"{"cell": "C1", "input": "=A1+1"}"#);
+    run(&session, "edit.undo", "{}");
+    run(&session, "edit.undo", "{}");
+    run(&session, "selection.set", r#"{"range": "A1:B4"}"#);
+    assert_eq!(session.convert_cells(CellKind::Number).unwrap(), Converted { cells: 1, left: 4 });
+    assert_eq!(session.viewport(0, 1, 0, 1, 7.0).cells[0].text, "৳1,500");
+    assert_eq!(session.convert_cells(CellKind::Text).unwrap().cells, 1);
+    assert_eq!(session.convert_cells(CellKind::Number).unwrap().cells, 1);
+}
+
+#[test]
+fn a_rule_changed_with_its_style_keeps_bold() {
+    let session = typed(&[("A1", "5")]);
+    let bold =
+        r##"{"range": "A1:A3", "rule": {"type": "cellIs", "value": 1, "style": {"font": {"bold": true, "color": "#FF0000"}, "fill": "#00FF00"}}}"##;
+    run(&session, "home.conditionalFormat", bold);
+    let style = session.cond_formats()[0].style.clone();
+    run(&session, "home.manageRules", &format!(r#"{{"edit": 0, "rule": {{"type": "cellIs", "value": 2, "style": {style}}}}}"#));
+    let rule = &session.cond_formats()[0];
+    assert_eq!((rule.rule.as_str(), &rule.style), ("Cell Value > 2", &style));
+    assert!(style.contains(r#""bold":true"#));
+}
+
+#[test]
+fn filter_colors_are_those_shown() {
+    let session = typed(&[("A1", "Amount"), ("A2", "5"), ("A3", "50"), ("A4", "7")]);
+    run(&session, "home.fillColor", r##"{"range": "A3", "color": "#FF0000"}"##);
+    run(&session, "data.filter", r#"{"range": "A1:A4"}"#);
+    assert_eq!(session.filter_colors(0, 0).fills, [None, Some(0xFFFF_0000_u32 as i32)]);
+    run(&session, "data.filterBy", r##"{"column": "A", "fillColor": "#FF0000"}"##);
+    assert_eq!(session.viewport(0, 0, 3, 0, 7.0).rows.iter().filter(|row| row.size > 0.0).count(), 2);
+}
+
+#[test]
+fn a_selected_column_prints_as_far_as_it_is_used() {
+    let session = typed(&[("A1", "a"), ("B40", "b")]);
+    let column = |col| CellRange { first_row: 0, first_col: col, last_row: 1_048_575, last_col: col };
+    let pages = |col| session.print_pages(String::new(), as_set_up(PrintWhat::Cells { ranges: vec![column(col)] }));
+    assert_eq!(pages(1).last().unwrap().blocks[0].cells.last_row, 39);
+    assert!(pages(9).is_empty());
+}
+
+#[test]
+fn a_column_splits_at_the_app_s_separators() {
+    for separator in [",", "\\t", " ", "|"] {
+        let text = format!("one{separator}two");
+        let session = typed(&[("A1", &text)]);
+        run(&session, "data.textToColumns", &format!(r#"{{"delimiters": [], "other": "{separator}", "treatConsecutive": false}}"#));
+        let cells = session.viewport(0, 0, 0, 1, 7.0).cells;
+        assert_eq!(cells.iter().map(|cell| cell.text.as_str()).collect::<Vec<_>>(), ["one", "two"], "{separator}");
+    }
 }

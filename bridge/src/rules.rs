@@ -1,6 +1,6 @@
 //! The active sheet's conditional formatting rules.
 
-use gridcraft_engine::model::{Color, PatternType, Workbook};
+use gridcraft_engine::model::{Color, PatternType, Style, Workbook};
 
 use crate::WorkbookSession;
 use crate::look::argb;
@@ -15,6 +15,9 @@ pub struct RuleItem {
     /// Its fill and text colours (ARGB), for a swatch, when it sets them.
     pub fill: Option<i32>,
     pub text: Option<i32>,
+    /// Its whole cell style as JSON, in the form `home.manageRules` takes it back; empty for rules
+    /// without one.
+    pub style: String,
     /// A colour scale's colours (lowest first) or a data bar's colour.
     pub colors: Vec<i32>,
     /// An icon set's name (`3Arrows`), empty for other rules.
@@ -117,7 +120,17 @@ fn rule_item(wb: &Workbook, cf: &gridcraft_engine::model::CondFormat) -> RuleIte
         applies_to: cf.ranges.iter().map(|r| r.a1()).collect::<Vec<_>>().join(","),
         fill: style.filter(|s| s.fill.pattern != PatternType::None).and_then(|s| s.fill.fg.resolve(&wb.theme).map(argb)),
         text: style.filter(|s| s.font.color != Color::Auto).and_then(|s| s.font.color.resolve(&wb.theme).map(argb)),
+        style: style.map(|s| style_json(s)).unwrap_or_default(),
         colors,
         icons,
     }
+}
+
+fn style_json(style: &Style) -> String {
+    let mut json = serde_json::to_value(style).unwrap_or_default();
+    // What the file stated is the engine's own note, which its commands refuse.
+    if let Some(keys) = json.as_object_mut() {
+        keys.remove("dxf_stated");
+    }
+    json.to_string()
 }

@@ -60,6 +60,10 @@ impl WorkbookSession {
         Held { session: self.session.lock().unwrap_or_else(PoisonError::into_inner), published: &self.published }
     }
 
+    fn reading(snapshot: Option<Snapshot>) -> Arc<Self> {
+        Arc::new(Self { session: Mutex::new(Session::new()), published: Mutex::new(snapshot) })
+    }
+
     pub(crate) fn snapshot(&self) -> Option<Snapshot> {
         self.published.lock().unwrap_or_else(PoisonError::into_inner).clone()
     }
@@ -88,7 +92,12 @@ impl WorkbookSession {
 
     /// A session for reading the grid as it is now, whatever changes in this one afterwards.
     pub fn frozen(&self) -> Arc<Self> {
-        Arc::new(Self { session: Mutex::new(Session::new()), published: Mutex::new(self.snapshot()) })
+        Self::reading(self.snapshot())
+    }
+
+    /// Like [`Self::frozen`], with another sheet as the active one.
+    pub fn frozen_sheet(&self, sheet: u32) -> Arc<Self> {
+        Self::reading(self.snapshot().map(|(workbook, _, revision)| (workbook, sheet as usize, revision)))
     }
 
     /// Run the engine command `id` with `params`, a JSON object. Returns its result as JSON.

@@ -685,6 +685,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_set_author(
     ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_convert_cells(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_filter_colors(
+    ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_filter_column(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cell_format(
@@ -732,6 +736,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_rowcraft_checksum_method_workbooksession_execute_together(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_frozen(
+    ): Int
+    external fun uniffi_rowcraft_checksum_method_workbooksession_frozen_sheet(
     ): Int
     external fun uniffi_rowcraft_checksum_method_workbooksession_cell_at(
     ): Int
@@ -801,6 +807,10 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_set_author(`ptr`: Long,`name`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
+    external fun uniffi_rowcraft_fn_method_workbooksession_convert_cells(`ptr`: Long,`kind`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
+    external fun uniffi_rowcraft_fn_method_workbooksession_filter_colors(`ptr`: Long,`row`: Int,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
+    ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_filter_column(`ptr`: Long,`row`: Int,`col`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_format(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
@@ -827,7 +837,7 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_pivot_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_rowcraft_fn_method_workbooksession_print_pages(`ptr`: Long,`fileName`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
+    external fun uniffi_rowcraft_fn_method_workbooksession_print_pages(`ptr`: Long,`fileName`: RustBuffer.ByValue,`choice`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun uniffi_rowcraft_fn_method_workbooksession_cond_formats(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -848,6 +858,8 @@ internal object UniffiLib {
     external fun uniffi_rowcraft_fn_method_workbooksession_execute_together(`ptr`: Long,`commands`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_rowcraft_fn_method_workbooksession_frozen(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
+    ): Long
+    external fun uniffi_rowcraft_fn_method_workbooksession_frozen_sheet(`ptr`: Long,`sheet`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun uniffi_rowcraft_fn_method_workbooksession_cell_at(`ptr`: Long,`x`: Double,`y`: Double,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
@@ -1017,6 +1029,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_set_author() and 0xFFFF) != 11280) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_convert_cells() and 0xFFFF) != 45813) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_filter_colors() and 0xFFFF) != 56806) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_filter_column() and 0xFFFF) != 31414) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1056,7 +1074,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_pivot_info() and 0xFFFF) != 30490) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_print_pages() and 0xFFFF) != 10785) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_print_pages() and 0xFFFF) != 63835) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cond_formats() and 0xFFFF) != 21367) {
@@ -1087,6 +1105,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_frozen() and 0xFFFF) != 39662) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_frozen_sheet() and 0xFFFF) != 21757) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_cell_at() and 0xFFFF) != 30483) {
@@ -1680,6 +1701,17 @@ public interface WorkbookSessionInterface {
     fun `setAuthor`(`name`: kotlin.String)
     
     /**
+     * Converts the selected cells, in one undo step. Formulas and cells that already are what is
+     * asked for stay as they are.
+     */
+    fun `convertCells`(`kind`: CellKind): Converted
+    
+    /**
+     * The colours shown in the filter column at (`row`, `col`).
+     */
+    fun `filterColors`(`row`: kotlin.UInt, `col`: kotlin.UInt): FilterColors
+    
+    /**
      * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
      * for its filter list.
      */
@@ -1750,9 +1782,9 @@ public interface WorkbookSessionInterface {
     fun `pivotInfo`(): PivotInfo?
     
     /**
-     * The active sheet's pages, as its page setup says. Headers may show `file_name`.
+     * The pages to print. Headers may show `file_name`.
      */
-    fun `printPages`(`fileName`: kotlin.String): List<PrintPage>
+    fun `printPages`(`fileName`: kotlin.String, `choice`: PrintChoice): List<PrintPage>
     
     /**
      * The conditional formatting rules on the active sheet, in the order `home.manageRules`
@@ -1806,6 +1838,11 @@ public interface WorkbookSessionInterface {
      * A session for reading the grid as it is now, whatever changes in this one afterwards.
      */
     fun `frozen`(): WorkbookSession
+    
+    /**
+     * Like [`Self::frozen`], with another sheet as the active one.
+     */
+    fun `frozenSheet`(`sheet`: kotlin.UInt): WorkbookSession
     
     /**
      * The cell under the point (`x`, `y`), from the sheet's top left corner.
@@ -2071,6 +2108,43 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
 
     
     /**
+     * Converts the selected cells, in one undo step. Formulas and cells that already are what is
+     * asked for stay as they are.
+     */
+    @Throws(EngineException::class)override fun `convertCells`(`kind`: CellKind): Converted {
+            return FfiConverterTypeConverted.lift(
+    callWithHandle {
+    uniffiRustCallWithError(EngineException) { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_convert_cells(
+        it,
+        
+        FfiConverterTypeCellKind.lower(`kind`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * The colours shown in the filter column at (`row`, `col`).
+     */override fun `filterColors`(`row`: kotlin.UInt, `col`: kotlin.UInt): FilterColors {
+            return FfiConverterTypeFilterColors.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_filter_colors(
+        it,
+        
+        FfiConverterUInt.lower(`row`),
+        FfiConverterUInt.lower(`col`),_status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
      * The values of the filter column at (`row`, `col`) (a filter's or a table's header cell),
      * for its filter list.
      */override fun `filterColumn`(`row`: kotlin.UInt, `col`: kotlin.UInt): List<FilterValue> {
@@ -2301,15 +2375,16 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
 
     
     /**
-     * The active sheet's pages, as its page setup says. Headers may show `file_name`.
-     */override fun `printPages`(`fileName`: kotlin.String): List<PrintPage> {
+     * The pages to print. Headers may show `file_name`.
+     */override fun `printPages`(`fileName`: kotlin.String, `choice`: PrintChoice): List<PrintPage> {
             return FfiConverterSequenceTypePrintPage.lift(
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_rowcraft_fn_method_workbooksession_print_pages(
         it,
         
-        FfiConverterString.lower(`fileName`),_status)
+        FfiConverterString.lower(`fileName`),
+        FfiConverterTypePrintChoice.lower(`choice`),_status)
 }
     }
     )
@@ -2487,6 +2562,23 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     UniffiLib.uniffi_rowcraft_fn_method_workbooksession_frozen(
         it,
         _status)
+}
+    }
+    )
+    }
+    
+
+    
+    /**
+     * Like [`Self::frozen`], with another sheet as the active one.
+     */override fun `frozenSheet`(`sheet`: kotlin.UInt): WorkbookSession {
+            return FfiConverterTypeWorkbookSession.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_rowcraft_fn_method_workbooksession_frozen_sheet(
+        it,
+        
+        FfiConverterUInt.lower(`sheet`),_status)
 }
     }
     )
@@ -3638,6 +3730,47 @@ public object FfiConverterTypeCommentView: FfiConverterRustBuffer<CommentView> {
 
 
 /**
+ * How many cells were converted, and how many texts could not be read as what was asked.
+ */
+data class Converted (
+    var `cells`: kotlin.UInt
+    , 
+    var `left`: kotlin.UInt
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeConverted: FfiConverterRustBuffer<Converted> {
+    override fun read(buf: ByteBuffer): Converted {
+        return Converted(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: Converted) = (
+            FfiConverterUInt.allocationSize(value.`cells`) +
+            FfiConverterUInt.allocationSize(value.`left`)
+    )
+
+    override fun write(value: Converted, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`cells`, buf)
+            FfiConverterUInt.write(value.`left`, buf)
+    }
+}
+
+
+
+/**
  * A conditional format's data bar: how much of the cell's width it fills and its colour.
  */
 data class DataBar (
@@ -3768,6 +3901,48 @@ public object FfiConverterTypeEntryAlert: FfiConverterRustBuffer<EntryAlert> {
             FfiConverterString.write(value.`style`, buf)
             FfiConverterString.write(value.`title`, buf)
             FfiConverterString.write(value.`message`, buf)
+    }
+}
+
+
+
+/**
+ * The colours a filter column can be filtered by, in the order they appear. `None` is no fill, or
+ * the automatic text colour.
+ */
+data class FilterColors (
+    var `fills`: List<kotlin.Int?>
+    , 
+    var `texts`: List<kotlin.Int?>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFilterColors: FfiConverterRustBuffer<FilterColors> {
+    override fun read(buf: ByteBuffer): FilterColors {
+        return FilterColors(
+            FfiConverterSequenceOptionalInt.read(buf),
+            FfiConverterSequenceOptionalInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: FilterColors) = (
+            FfiConverterSequenceOptionalInt.allocationSize(value.`fills`) +
+            FfiConverterSequenceOptionalInt.allocationSize(value.`texts`)
+    )
+
+    override fun write(value: FilterColors, buf: ByteBuffer) {
+            FfiConverterSequenceOptionalInt.write(value.`fills`, buf)
+            FfiConverterSequenceOptionalInt.write(value.`texts`, buf)
     }
 }
 
@@ -4070,6 +4245,13 @@ data class PrintBlock (
     var `width`: kotlin.Float
     , 
     var `height`: kotlin.Float
+    , 
+    /**
+     * Whether column letters go above it, and row numbers left of it, when they are printed.
+     */
+    var `letters`: kotlin.Boolean
+    , 
+    var `numbers`: kotlin.Boolean
     
 ){
     
@@ -4091,6 +4273,8 @@ public object FfiConverterTypePrintBlock: FfiConverterRustBuffer<PrintBlock> {
             FfiConverterFloat.read(buf),
             FfiConverterFloat.read(buf),
             FfiConverterFloat.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
@@ -4099,7 +4283,9 @@ public object FfiConverterTypePrintBlock: FfiConverterRustBuffer<PrintBlock> {
             FfiConverterFloat.allocationSize(value.`x`) +
             FfiConverterFloat.allocationSize(value.`y`) +
             FfiConverterFloat.allocationSize(value.`width`) +
-            FfiConverterFloat.allocationSize(value.`height`)
+            FfiConverterFloat.allocationSize(value.`height`) +
+            FfiConverterBoolean.allocationSize(value.`letters`) +
+            FfiConverterBoolean.allocationSize(value.`numbers`)
     )
 
     override fun write(value: PrintBlock, buf: ByteBuffer) {
@@ -4108,6 +4294,64 @@ public object FfiConverterTypePrintBlock: FfiConverterRustBuffer<PrintBlock> {
             FfiConverterFloat.write(value.`y`, buf)
             FfiConverterFloat.write(value.`width`, buf)
             FfiConverterFloat.write(value.`height`, buf)
+            FfiConverterBoolean.write(value.`letters`, buf)
+            FfiConverterBoolean.write(value.`numbers`, buf)
+    }
+}
+
+
+
+/**
+ * What to print and how. An empty setting is the sheet's own page setup.
+ */
+data class PrintChoice (
+    var `what`: PrintWhat
+    , 
+    var `fit`: PrintFit?
+    , 
+    var `landscape`: kotlin.Boolean?
+    , 
+    var `gridlines`: kotlin.Boolean?
+    , 
+    var `headings`: kotlin.Boolean?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintChoice: FfiConverterRustBuffer<PrintChoice> {
+    override fun read(buf: ByteBuffer): PrintChoice {
+        return PrintChoice(
+            FfiConverterTypePrintWhat.read(buf),
+            FfiConverterOptionalTypePrintFit.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PrintChoice) = (
+            FfiConverterTypePrintWhat.allocationSize(value.`what`) +
+            FfiConverterOptionalTypePrintFit.allocationSize(value.`fit`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`landscape`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`gridlines`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`headings`)
+    )
+
+    override fun write(value: PrintChoice, buf: ByteBuffer) {
+            FfiConverterTypePrintWhat.write(value.`what`, buf)
+            FfiConverterOptionalTypePrintFit.write(value.`fit`, buf)
+            FfiConverterOptionalBoolean.write(value.`landscape`, buf)
+            FfiConverterOptionalBoolean.write(value.`gridlines`, buf)
+            FfiConverterOptionalBoolean.write(value.`headings`, buf)
     }
 }
 
@@ -4117,6 +4361,8 @@ public object FfiConverterTypePrintBlock: FfiConverterRustBuffer<PrintBlock> {
  * One printed page. Its measures are in points, from the page's top left corner.
  */
 data class PrintPage (
+    var `sheet`: kotlin.UInt
+    , 
     var `width`: kotlin.Float
     , 
     var `height`: kotlin.Float
@@ -4127,6 +4373,13 @@ data class PrintPage (
     var `scale`: kotlin.Float
     , 
     var `gridlines`: kotlin.Boolean
+    , 
+    /**
+     * The room for row numbers and column letters beside the cells; zero when they are not printed.
+     */
+    var `headingWidth`: kotlin.Float
+    , 
+    var `headingHeight`: kotlin.Float
     , 
     /**
      * The page's own cells, and the heading rows and columns repeated beside them.
@@ -4150,29 +4403,38 @@ data class PrintPage (
 public object FfiConverterTypePrintPage: FfiConverterRustBuffer<PrintPage> {
     override fun read(buf: ByteBuffer): PrintPage {
         return PrintPage(
+            FfiConverterUInt.read(buf),
             FfiConverterFloat.read(buf),
             FfiConverterFloat.read(buf),
             FfiConverterFloat.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
             FfiConverterSequenceTypePrintBlock.read(buf),
             FfiConverterSequenceTypePrintText.read(buf),
         )
     }
 
     override fun allocationSize(value: PrintPage) = (
+            FfiConverterUInt.allocationSize(value.`sheet`) +
             FfiConverterFloat.allocationSize(value.`width`) +
             FfiConverterFloat.allocationSize(value.`height`) +
             FfiConverterFloat.allocationSize(value.`scale`) +
             FfiConverterBoolean.allocationSize(value.`gridlines`) +
+            FfiConverterFloat.allocationSize(value.`headingWidth`) +
+            FfiConverterFloat.allocationSize(value.`headingHeight`) +
             FfiConverterSequenceTypePrintBlock.allocationSize(value.`blocks`) +
             FfiConverterSequenceTypePrintText.allocationSize(value.`texts`)
     )
 
     override fun write(value: PrintPage, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`sheet`, buf)
             FfiConverterFloat.write(value.`width`, buf)
             FfiConverterFloat.write(value.`height`, buf)
             FfiConverterFloat.write(value.`scale`, buf)
             FfiConverterBoolean.write(value.`gridlines`, buf)
+            FfiConverterFloat.write(value.`headingWidth`, buf)
+            FfiConverterFloat.write(value.`headingHeight`, buf)
             FfiConverterSequenceTypePrintBlock.write(value.`blocks`, buf)
             FfiConverterSequenceTypePrintText.write(value.`texts`, buf)
     }
@@ -4309,6 +4571,12 @@ data class RuleItem (
     var `text`: kotlin.Int?
     , 
     /**
+     * Its whole cell style as JSON, in the form `home.manageRules` takes it back; empty for rules
+     * without one.
+     */
+    var `style`: kotlin.String
+    , 
+    /**
      * A colour scale's colours (lowest first) or a data bar's colour.
      */
     var `colors`: List<kotlin.Int>
@@ -4337,6 +4605,7 @@ public object FfiConverterTypeRuleItem: FfiConverterRustBuffer<RuleItem> {
             FfiConverterString.read(buf),
             FfiConverterOptionalInt.read(buf),
             FfiConverterOptionalInt.read(buf),
+            FfiConverterString.read(buf),
             FfiConverterSequenceInt.read(buf),
             FfiConverterString.read(buf),
         )
@@ -4347,6 +4616,7 @@ public object FfiConverterTypeRuleItem: FfiConverterRustBuffer<RuleItem> {
             FfiConverterString.allocationSize(value.`appliesTo`) +
             FfiConverterOptionalInt.allocationSize(value.`fill`) +
             FfiConverterOptionalInt.allocationSize(value.`text`) +
+            FfiConverterString.allocationSize(value.`style`) +
             FfiConverterSequenceInt.allocationSize(value.`colors`) +
             FfiConverterString.allocationSize(value.`icons`)
     )
@@ -4356,6 +4626,7 @@ public object FfiConverterTypeRuleItem: FfiConverterRustBuffer<RuleItem> {
             FfiConverterString.write(value.`appliesTo`, buf)
             FfiConverterOptionalInt.write(value.`fill`, buf)
             FfiConverterOptionalInt.write(value.`text`, buf)
+            FfiConverterString.write(value.`style`, buf)
             FfiConverterSequenceInt.write(value.`colors`, buf)
             FfiConverterString.write(value.`icons`, buf)
     }
@@ -5465,6 +5736,55 @@ public object FfiConverterTypeAcross: FfiConverterRustBuffer<Across> {
 
 
 /**
+ * What cells become.
+ */
+
+enum class CellKind {
+    
+    NUMBER,
+    /**
+     * Dates written `25/12/2026`.
+     */
+    DAY_FIRST,
+    /**
+     * Dates written `12/25/2026`.
+     */
+    MONTH_FIRST,
+    /**
+     * Dates written `2026-12-25`.
+     */
+    YEAR_FIRST,
+    TEXT;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellKind: FfiConverterRustBuffer<CellKind> {
+    override fun read(buf: ByteBuffer) = try {
+        CellKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: CellKind) = 4UL
+
+    override fun write(value: CellKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * One drawing step of a chart, in the chart's own space (origin top left, y down, the size asked
  * for). Points are flattened `x, y` pairs; angles are radians clockwise from 12 o'clock.
  */
@@ -5930,6 +6250,154 @@ public object FfiConverterTypeObjectKind: FfiConverterRustBuffer<ObjectKind> {
 
     override fun write(value: ObjectKind, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+
+enum class PrintFit {
+    
+    ACTUAL_SIZE,
+    PAGE_WIDE,
+    ONE_PAGE;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintFit: FfiConverterRustBuffer<PrintFit> {
+    override fun read(buf: ByteBuffer) = try {
+        PrintFit.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: PrintFit) = 4UL
+
+    override fun write(value: PrintFit, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Which cells are printed.
+ */
+sealed class PrintWhat {
+    
+    /**
+     * The active sheet's print area, or all of the sheet when it has none.
+     */
+    object PrintArea : PrintWhat()
+    
+    
+    /**
+     * All of the active sheet.
+     */
+    object Sheet : PrintWhat()
+    
+    
+    data class Cells(
+        val `ranges`: List<io.github.shourovrm.rowcraft.engine.CellRange>) : PrintWhat()
+        
+    {
+        
+
+        companion object
+    }
+    
+    /**
+     * Every visible sheet, each as its own print area says.
+     */
+    object Workbook : PrintWhat()
+    
+    
+
+    
+
+    
+    
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintWhat : FfiConverterRustBuffer<PrintWhat>{
+    override fun read(buf: ByteBuffer): PrintWhat {
+        return when(buf.getInt()) {
+            1 -> PrintWhat.PrintArea
+            2 -> PrintWhat.Sheet
+            3 -> PrintWhat.Cells(
+                FfiConverterSequenceTypeCellRange.read(buf),
+                )
+            4 -> PrintWhat.Workbook
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PrintWhat): ULong = when(value) {
+        is PrintWhat.PrintArea -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PrintWhat.Sheet -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is PrintWhat.Cells -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterSequenceTypeCellRange.allocationSize(value.`ranges`)
+            )
+        }
+        is PrintWhat.Workbook -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: PrintWhat, buf: ByteBuffer) {
+        when(value) {
+            is PrintWhat.PrintArea -> {
+                buf.putInt(1)
+                Unit
+            }
+            is PrintWhat.Sheet -> {
+                buf.putInt(2)
+                Unit
+            }
+            is PrintWhat.Cells -> {
+                buf.putInt(3)
+                FfiConverterSequenceTypeCellRange.write(value.`ranges`, buf)
+                Unit
+            }
+            is PrintWhat.Workbook -> {
+                buf.putInt(4)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
     }
 }
 
@@ -6571,6 +7039,38 @@ public object FfiConverterOptionalTypeValidationView: FfiConverterRustBuffer<Val
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypePrintFit: FfiConverterRustBuffer<PrintFit?> {
+    override fun read(buf: ByteBuffer): PrintFit? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePrintFit.read(buf)
+    }
+
+    override fun allocationSize(value: PrintFit?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePrintFit.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PrintFit?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePrintFit.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceInt: FfiConverterRustBuffer<List<kotlin.Int>> {
     override fun read(buf: ByteBuffer): List<kotlin.Int> {
         val len = buf.getInt()
@@ -7177,6 +7677,34 @@ public object FfiConverterSequenceTypeChartPrim: FfiConverterRustBuffer<List<Cha
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeChartPrim.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceOptionalInt: FfiConverterRustBuffer<List<kotlin.Int?>> {
+    override fun read(buf: ByteBuffer): List<kotlin.Int?> {
+        val len = buf.getInt()
+        return List<kotlin.Int?>(len) {
+            FfiConverterOptionalInt.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.Int?>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterOptionalInt.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.Int?>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterOptionalInt.write(it, buf)
         }
     }
 }

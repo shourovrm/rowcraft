@@ -9,6 +9,7 @@
 uniffi::setup_scaffolding!();
 
 mod comments;
+mod convert;
 mod drawing;
 mod error;
 mod filter;
@@ -27,6 +28,9 @@ mod validation;
 mod version;
 mod workbook;
 
+pub use convert::{CellKind, Converted};
 pub use error::EngineError;
+pub use grid::CellRange;
+pub use print::{PrintChoice, PrintFit, PrintPage, PrintWhat};
 pub use session::{CommandCall, WorkbookSession};
 pub use version::engine_version;

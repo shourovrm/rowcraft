@@ -3,6 +3,7 @@ package io.github.shourovrm.rowcraft.document
 import io.github.shourovrm.rowcraft.engine.Across
 import io.github.shourovrm.rowcraft.engine.CellAt
 import io.github.shourovrm.rowcraft.engine.CellFormat
+import io.github.shourovrm.rowcraft.engine.CellKind
 import io.github.shourovrm.rowcraft.engine.CellRange
 import io.github.shourovrm.rowcraft.engine.ChartInfo
 import io.github.shourovrm.rowcraft.engine.ChartPrim
@@ -10,12 +11,15 @@ import io.github.shourovrm.rowcraft.engine.ColorChoices
 import io.github.shourovrm.rowcraft.engine.CommandCall
 import io.github.shourovrm.rowcraft.engine.CommentItem
 import io.github.shourovrm.rowcraft.engine.CommentView
+import io.github.shourovrm.rowcraft.engine.Converted
 import io.github.shourovrm.rowcraft.engine.Down
 import io.github.shourovrm.rowcraft.engine.EngineException
 import io.github.shourovrm.rowcraft.engine.EntryAlert
+import io.github.shourovrm.rowcraft.engine.FilterColors
 import io.github.shourovrm.rowcraft.engine.FilterValue
 import io.github.shourovrm.rowcraft.engine.FitText
 import io.github.shourovrm.rowcraft.engine.PivotInfo
+import io.github.shourovrm.rowcraft.engine.PrintChoice
 import io.github.shourovrm.rowcraft.engine.PrintPage
 import io.github.shourovrm.rowcraft.engine.RuleItem
 import io.github.shourovrm.rowcraft.engine.SelectionStats
@@ -200,7 +204,13 @@ open class FakeSession : WorkbookSessionInterface {
 
     override fun frozen(): WorkbookSession = notFaked()
 
-    override fun printPages(fileName: String): List<PrintPage> = emptyList()
+    override fun frozenSheet(sheet: UInt): WorkbookSession = notFaked()
+
+    override fun convertCells(kind: CellKind): Converted = notFaked()
+
+    override fun filterColors(row: UInt, col: UInt): FilterColors = notFaked()
+
+    override fun printPages(fileName: String, choice: PrintChoice): List<PrintPage> = emptyList()
 
     override fun exportBytes(name: String): ByteArray = "$name $revision".toByteArray()
 

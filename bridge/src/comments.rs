@@ -77,7 +77,7 @@ impl WorkbookSession {
     pub fn link(&self) -> Option<String> {
         let s = self.lock();
         let d = s.active()?;
-        Some(d.wb.active()?.hyperlinks.get(&d.selection.active)?.target.clone())
+        Some(gridcraft_engine::links::cell_link(&d.wb, d.wb.active_sheet(), d.selection.active)?.target)
     }
 
     /// The name comments are signed with.
