@@ -34,7 +34,7 @@ fun ColorGrid(controller: WorkbookController, none: Int, choose: (Swatch?) -> Un
         for (row in choices.theme + listOf(choices.standard)) {
             Row {
                 for (swatch in row) {
-                    SwatchBox(swatch, Modifier.weight(1f)) { choose(swatch) }
+                    SwatchBox(swatch.argb, Modifier.weight(1f)) { choose(swatch) }
                 }
             }
         }
@@ -42,13 +42,13 @@ fun ColorGrid(controller: WorkbookController, none: Int, choose: (Swatch?) -> Un
 }
 
 @Composable
-private fun SwatchBox(swatch: Swatch, modifier: Modifier, onClick: () -> Unit) {
-    val description = stringResource(R.string.tool_color_swatch, hexColor(swatch.argb))
+fun SwatchBox(color: Int, modifier: Modifier, onClick: () -> Unit) {
+    val description = stringResource(R.string.tool_color_swatch, hexColor(color))
     Box(
         modifier
             .aspectRatio(1f)
             .padding(2.dp)
-            .background(Color(swatch.argb))
+            .background(Color(color))
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant)
             .clickable(onClick = onClick)
             .semantics { contentDescription = description }

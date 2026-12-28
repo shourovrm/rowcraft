@@ -1,11 +1,14 @@
 package io.github.shourovrm.rowcraft.tools
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.shourovrm.rowcraft.R
 import io.github.shourovrm.rowcraft.document.WorkbookController
+import io.github.shourovrm.rowcraft.engine.FilterColors
 
 /** A list longer than this is searched rather than scrolled. */
 private const val SHOWN_VALUES = 200
@@ -58,6 +62,7 @@ fun FilterSheet(controller: WorkbookController, filter: ToolSheet.Filter, close:
             applyAndClose(sortColumnCommand(filter.column, false))
         }
         SheetAction(R.string.tool_clear_filter) { applyAndClose(clearFilterCommand(filter.column)) }
+        ColorSection(controller, filter, ::applyAndClose)
         choices?.let { current ->
             ValueSection(current) { choices = it }
             ConfirmButton(R.string.tool_apply, current.ticked.isNotEmpty()) {
@@ -65,6 +70,47 @@ fun FilterSheet(controller: WorkbookController, filter: ToolSheet.Filter, close:
             }
         }
         ConditionSection(filter.column, ::applyAndClose)
+    }
+}
+
+/** The colours the column shows, when there is more than one to choose from. */
+@Composable
+private fun ColorSection(
+    controller: WorkbookController,
+    filter: ToolSheet.Filter,
+    apply: (Command) -> Unit
+) {
+    val colors = engineValue(controller, FilterColors(emptyList(), emptyList())) {
+        filterColors(filter.row.toUInt(), filter.column.toUInt())
+    }
+    if (colors.fills.size > 1) {
+        SheetSection(R.string.tool_fill_color)
+        ColorChoice(colors.fills, R.string.tool_no_fill) {
+            apply(fillFilterCommand(filter.column, it))
+        }
+    }
+    if (colors.texts.size > 1) {
+        SheetSection(R.string.tool_text_color)
+        ColorChoice(colors.texts, R.string.tool_automatic) {
+            apply(textFilterCommand(filter.column, it))
+        }
+    }
+}
+
+/** [none] is the label of the choice without a colour. */
+@Composable
+private fun ColorChoice(colors: List<Int?>, none: Int, choose: (Int?) -> Unit) {
+    FlowRow(
+        Modifier.padding(horizontal = 12.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
+    ) {
+        for (color in colors) {
+            if (color == null) {
+                TextButton(onClick = { choose(null) }) { Text(stringResource(none)) }
+            } else {
+                SwatchBox(color, Modifier.size(48.dp)) { choose(color) }
+            }
+        }
     }
 }
 

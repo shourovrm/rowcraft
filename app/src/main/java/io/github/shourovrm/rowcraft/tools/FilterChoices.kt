@@ -37,6 +37,20 @@ fun valuesCommand(column: Int, choices: FilterChoices): Command {
     )
 }
 
+/** Shows the rows whose cells have this fill; null is no fill. */
+fun fillFilterCommand(column: Int, color: Int?): Command = command(
+    "data.filterBy",
+    "column" to columnName(column),
+    "fillColor" to (color?.let(::hexColor) ?: "none")
+)
+
+/** Shows the rows whose text has this colour; null is the automatic one. */
+fun textFilterCommand(column: Int, color: Int?): Command = command(
+    "data.filterBy",
+    "column" to columnName(column),
+    "fontColor" to (color?.let(::hexColor) ?: "automatic")
+)
+
 fun clearFilterCommand(column: Int): Command =
     command("data.filterBy", "column" to columnName(column), "clear" to true)
 
