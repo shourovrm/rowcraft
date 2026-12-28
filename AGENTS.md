@@ -22,6 +22,7 @@ app/       the Android app; under app/src/main/java/io/github/shourovrm/rowcraft
   document/  the controller every screen uses to reach the engine, and typing into cells
   files/     opening, saving, recovery copies and recent files
   grid/      the sheet: drawing, touch, selection, the formula bar
+  ai/        Ask AI: the providers, the key storage and the panel; see docs/ask-ai.md
   tools/     toolbar, sheet tabs, and the sheets for formatting, data, comments and charts
   theme/     colours (values come from res/values/colors.xml and values-night)
 app/src/main/uniffi/  generated bindings, committed; never edited by hand
