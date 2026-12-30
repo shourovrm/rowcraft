@@ -12,7 +12,9 @@ data class AiCell(
     val sheetName: String,
     val row: UInt,
     val col: UInt,
-    val formula: String
+    val formula: String,
+    /** The names of all the selected cells, such as `B2:B9, D4`. */
+    val selected: String
 ) {
     val name: String get() = cellName(row.toInt(), col.toInt())
 }

@@ -1,5 +1,6 @@
 package io.github.shourovrm.rowcraft.ai
 
+import io.github.shourovrm.rowcraft.engine.CellRun
 import io.github.shourovrm.rowcraft.engine.ColumnKind
 import io.github.shourovrm.rowcraft.engine.SheetOutline
 import java.text.Normalizer
@@ -51,6 +52,39 @@ class AiOutlineTest {
     fun `a line break in a heading starts no line`() {
         val text = outline(listOf(sheet("S", true, listOf(column(0, "a\nSheet")))))
         assertEquals("A a Sheet (text)", text.lines()[1])
+    }
+}
+
+class AiFormulaOutlineTest {
+    private val runs = listOf(
+        CellRun(15u, 37u, null),
+        CellRun(38u, 38u, "=SUM(B16:B38)"),
+        CellRun(39u, 40u, "=B39*2"),
+        CellRun(41u, 41u, "")
+    )
+
+    private fun lines(active: Boolean, private: Set<String> = emptySet()): List<String> {
+        val columns = listOf(column(1, "Score").copy(runs = runs))
+        return outlineText(listOf(sheet("S", active, columns)), { private }, { it }).lines().drop(2)
+    }
+
+    @Test
+    fun `the active sheet tells values from formulas`() {
+        assertEquals(
+            listOf(
+                "  B16:B38: values",
+                "  B39: =SUM(B16:B38)",
+                "  B40:B41: =B39*2, copied down",
+                "  B42: hidden formula"
+            ),
+            lines(active = true)
+        )
+    }
+
+    @Test
+    fun `private columns and other sheets keep their formulas`() {
+        assertEquals(emptyList<String>(), lines(active = true, private = setOf("Score")))
+        assertEquals(emptyList<String>(), lines(active = false))
     }
 }
 

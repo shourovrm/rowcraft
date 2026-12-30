@@ -29,7 +29,7 @@ mod validation;
 mod version;
 mod workbook;
 
-pub use ask::{ColumnKind, ColumnText, FormulaTrial, TextChange};
+pub use ask::{CellRun, ColumnKind, ColumnText, FormulaTrial, TextChange};
 pub use convert::{CellKind, Converted};
 pub use error::EngineError;
 pub use grid::CellRange;

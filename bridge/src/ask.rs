@@ -6,7 +6,9 @@ use std::collections::HashMap;
 use gridcraft_engine::core::addr::col_to_letters;
 use gridcraft_engine::core::parse::parse_input;
 use gridcraft_engine::core::{CellRef, RangeRef, Value};
+use gridcraft_engine::display::formula_hidden;
 use gridcraft_engine::formula::ast::{Expr, Reference, SheetSel};
+use gridcraft_engine::formula::print_r1c1;
 use gridcraft_engine::model::sheet::Visibility;
 use gridcraft_engine::model::{Sheet, Workbook};
 use gridcraft_engine::numfmt::{NumberFormat, format_value};
@@ -14,9 +16,10 @@ use serde_json::json;
 
 use crate::{CommandCall, EngineError, WorkbookSession};
 
-/// How far down the heading row is looked for.
-const HEADING_ROWS: u32 = 10;
+/// How far down the heading row is looked for: forms have a title, details and notes first.
+const HEADING_ROWS: u32 = 30;
 const MAX_TEXTS: usize = 2_000;
+const MAX_RUNS: usize = 100;
 
 /// Functions that reach outside the workbook, here or in another app that opens the file.
 const OUTSIDE: [&str; 9] = ["WEBSERVICE", "FILTERXML", "IMAGE", "HYPERLINK", "RTD", "CALL", "REGISTER.ID", "STOCKHISTORY", "INFO"];
@@ -31,6 +34,16 @@ pub enum ColumnKind {
     Empty,
 }
 
+/// Rows of a column that hold typed values, blank ones between them included, or one formula
+/// copied down.
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
+pub struct CellRun {
+    pub first_row: u32,
+    pub last_row: u32,
+    /// The first row's formula, without its text when the sheet hides it; none for typed values.
+    pub formula: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct ColumnOutline {
     pub col: u32,
@@ -39,6 +52,8 @@ pub struct ColumnOutline {
     /// Empty when the sheet has no heading row, or the column no heading.
     pub heading: String,
     pub kind: ColumnKind,
+    /// What the visible rows below the heading hold, from the top.
+    pub runs: Vec<CellRun>,
 }
 
 /// A visible sheet without its data. Hidden columns are left out.
@@ -170,6 +185,7 @@ fn sheet_outline(workbook: &Workbook, sheet: &Sheet, active: bool) -> Option<She
         name: col_to_letters(col),
         heading: heading_row.map(|row| sheet.value(CellRef::new(row, col)).display()).unwrap_or_default(),
         kind: column_kind(workbook, sheet, col, (first_row, used.end.row)),
+        runs: cell_runs(workbook, sheet, col, (first_row, used.end.row)),
     });
     Some(SheetOutline { name: sheet.name.clone(), active, heading_row, first_row, last_row: used.end.row, columns: columns.collect() })
 }
@@ -189,6 +205,35 @@ fn heading_row(sheet: &Sheet, used: RangeRef) -> Option<u32> {
         }
     }
     best
+}
+
+fn cell_runs(workbook: &Workbook, sheet: &Sheet, col: u32, (first, last): (u32, u32)) -> Vec<CellRun> {
+    let mut runs: Vec<CellRun> = Vec::new();
+    // Written relative to its cell, a formula copied down reads the same in every row.
+    let mut last_relative = None;
+    for (at, cell) in sheet.cells.iter_range(RangeRef::new(CellRef::new(first, col), CellRef::new(last, col))) {
+        if sheet.is_row_hidden(at.row) || (cell.formula.is_none() && sheet.value(at).is_empty()) {
+            continue;
+        }
+        let expression = cell.formula.as_ref().and_then(|formula| formula.expr.as_ref());
+        let relative = expression.map(|expression| print_r1c1(expression, at));
+        let run = runs.last_mut().filter(|run| match &cell.formula {
+            Some(_) => run.last_row + 1 == at.row && relative.is_some() && relative == last_relative,
+            None => run.formula.is_none(),
+        });
+        last_relative = relative;
+        if let Some(run) = run {
+            run.last_row = at.row;
+            continue;
+        }
+        if runs.len() == MAX_RUNS {
+            break;
+        }
+        let hidden = formula_hidden(workbook, sheet, at);
+        let formula = cell.formula.as_ref().map(|formula| if hidden { String::new() } else { format!("={}", formula.text) });
+        runs.push(CellRun { first_row: at.row, last_row: at.row, formula });
+    }
+    runs
 }
 
 /// The commonest kind among the column's cells.

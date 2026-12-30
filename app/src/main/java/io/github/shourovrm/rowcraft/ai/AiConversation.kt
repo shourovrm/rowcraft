@@ -23,7 +23,9 @@ internal class AiConversation(
     /** Exactly what sending [words] sends. */
     suspend fun request(task: AiTask, words: String): AiRequest {
         val material = if (task == AiTask.TIDY) columnMaterial() else sheetMaterial(task)
-        val sentence = taskSentence(task, reading.cell.name)
+        val taskOnly = taskSentence(task, reading.cell.name)
+        val sentence =
+            if (task == AiTask.TIDY) taskOnly else "$taskOnly ${selectionSentence(reading.cell)}"
         val message = userMessage(sentence, hide(words), material)
         return AiRequest(AI_INSTRUCTIONS, listOf(AiMessage(fromUser = true, message)))
     }
@@ -83,11 +85,11 @@ internal class AiConversation(
             is AiReply.Lines -> fromLines(task, reply)
         }
 
-    /** Only an explanation may come without a formula. */
+    /** Only an explanation and an answer about the sheet itself may come without a formula. */
     private suspend fun fromLines(task: AiTask, lines: AiReply.Lines): AiResult? {
         val note = hider.restore(lines.note)
         val formula = lines.formula?.let(hider::restore)
-        if (formula == null) return AiResult.Note(note).takeIf { task == AiTask.EXPLAIN }
+        if (formula == null) return AiResult.Note(note).takeIf { task != AiTask.FORMULA }
         val tried = tryOut(formula, lines.format).copy(note = note)
         refused = tried.takeIf { it.trial == null }
         return tried

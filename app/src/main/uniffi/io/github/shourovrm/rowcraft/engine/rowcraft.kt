@@ -3296,6 +3296,56 @@ public object FfiConverterTypeCellRange: FfiConverterRustBuffer<CellRange> {
 
 
 /**
+ * Rows of a column that hold typed values, blank ones between them included, or one formula
+ * copied down.
+ */
+data class CellRun (
+    var `firstRow`: kotlin.UInt
+    , 
+    var `lastRow`: kotlin.UInt
+    , 
+    /**
+     * The first row's formula, without its text when the sheet hides it; none for typed values.
+     */
+    var `formula`: kotlin.String?
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCellRun: FfiConverterRustBuffer<CellRun> {
+    override fun read(buf: ByteBuffer): CellRun {
+        return CellRun(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterOptionalString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: CellRun) = (
+            FfiConverterUInt.allocationSize(value.`firstRow`) +
+            FfiConverterUInt.allocationSize(value.`lastRow`) +
+            FfiConverterOptionalString.allocationSize(value.`formula`)
+    )
+
+    override fun write(value: CellRun, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`firstRow`, buf)
+            FfiConverterUInt.write(value.`lastRow`, buf)
+            FfiConverterOptionalString.write(value.`formula`, buf)
+    }
+}
+
+
+
+/**
  * A cell as the grid draws it.
  */
 data class CellView (
@@ -3661,6 +3711,11 @@ data class ColumnOutline (
     var `heading`: kotlin.String
     , 
     var `kind`: ColumnKind
+    , 
+    /**
+     * What the visible rows below the heading hold, from the top.
+     */
+    var `runs`: List<CellRun>
     
 ){
     
@@ -3681,6 +3736,7 @@ public object FfiConverterTypeColumnOutline: FfiConverterRustBuffer<ColumnOutlin
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
             FfiConverterTypeColumnKind.read(buf),
+            FfiConverterSequenceTypeCellRun.read(buf),
         )
     }
 
@@ -3688,7 +3744,8 @@ public object FfiConverterTypeColumnOutline: FfiConverterRustBuffer<ColumnOutlin
             FfiConverterUInt.allocationSize(value.`col`) +
             FfiConverterString.allocationSize(value.`name`) +
             FfiConverterString.allocationSize(value.`heading`) +
-            FfiConverterTypeColumnKind.allocationSize(value.`kind`)
+            FfiConverterTypeColumnKind.allocationSize(value.`kind`) +
+            FfiConverterSequenceTypeCellRun.allocationSize(value.`runs`)
     )
 
     override fun write(value: ColumnOutline, buf: ByteBuffer) {
@@ -3696,6 +3753,7 @@ public object FfiConverterTypeColumnOutline: FfiConverterRustBuffer<ColumnOutlin
             FfiConverterString.write(value.`name`, buf)
             FfiConverterString.write(value.`heading`, buf)
             FfiConverterTypeColumnKind.write(value.`kind`, buf)
+            FfiConverterSequenceTypeCellRun.write(value.`runs`, buf)
     }
 }
 
@@ -7703,6 +7761,34 @@ public object FfiConverterSequenceTypeCellRange: FfiConverterRustBuffer<List<Cel
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeCellRange.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeCellRun: FfiConverterRustBuffer<List<CellRun>> {
+    override fun read(buf: ByteBuffer): List<CellRun> {
+        val len = buf.getInt()
+        return List<CellRun>(len) {
+            FfiConverterTypeCellRun.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<CellRun>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeCellRun.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<CellRun>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeCellRun.write(it, buf)
         }
     }
 }

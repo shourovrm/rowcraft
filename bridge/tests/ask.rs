@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use rowcraft::{ColumnKind, EngineError, TextChange, WorkbookSession};
+use rowcraft::{CellRun, ColumnKind, EngineError, TextChange, WorkbookSession};
 
 fn sales() -> Arc<WorkbookSession> {
     let session = WorkbookSession::new();
@@ -35,6 +35,51 @@ fn an_outline_tells_headings_and_kinds_but_no_data() {
     assert_eq!((outline.heading_row, outline.first_row, outline.last_row), (Some(2), 3, 5));
     let columns: Vec<_> = outline.columns.iter().map(|column| (column.heading.as_str(), column.kind)).collect();
     assert_eq!(columns, [("Date", ColumnKind::Date), ("City", ColumnKind::Text), ("Amount", ColumnKind::Number)]);
+}
+
+/// A form: a title, two details, a note, and only then the table with its totals.
+fn form() -> Arc<WorkbookSession> {
+    let session = WorkbookSession::new();
+    let mut cells: Vec<(String, String)> = [
+        ("A1", "Training facilities"),
+        ("A3", "Course:"),
+        ("B3", "Bakery"),
+        ("A13", "Read this first"),
+        ("A15", "Item"),
+        ("B15", "Weight"),
+        ("C15", "Score"),
+        ("A19", "Sum"),
+        ("B19", "=SUM(B16:B18)"),
+        ("C19", "=SUM(C16:C18)"),
+        ("C20", "=C19/B19*100"),
+    ]
+    .map(|(cell, input)| (cell.to_string(), input.to_string()))
+    .into();
+    for row in 16..=18 {
+        cells.extend([(format!("A{row}"), format!("Pan {row}")), (format!("B{row}"), "5".into()), (format!("C{row}"), format!("=B{row}*2"))]);
+    }
+    for (cell, input) in cells {
+        session.execute("cell.set".into(), format!(r#"{{"cell": "{cell}", "input": "{input}"}}"#)).unwrap();
+    }
+    session
+}
+
+fn run(first_row: u32, last_row: u32, formula: Option<&str>) -> CellRun {
+    CellRun { first_row, last_row, formula: formula.map(String::from) }
+}
+
+#[test]
+fn the_headings_of_a_table_far_down_a_form_are_found() {
+    let outline = &form().outline()[0];
+    assert_eq!(outline.heading_row, Some(14));
+    assert_eq!(outline.columns.iter().map(|column| column.heading.as_str()).collect::<Vec<_>>(), ["Item", "Weight", "Score"]);
+}
+
+#[test]
+fn an_outline_tells_values_from_formulas_and_joins_one_copied_down() {
+    let columns = &form().outline()[0].columns;
+    assert_eq!(columns[1].runs, [run(15, 17, None), run(18, 18, Some("=SUM(B16:B18)"))]);
+    assert_eq!(columns[2].runs, [run(15, 17, Some("=B16*2")), run(18, 18, Some("=SUM(C16:C18)")), run(19, 19, Some("=C19/B19*100"))]);
 }
 
 #[test]

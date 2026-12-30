@@ -14,7 +14,7 @@ RowCraft opens, edits, recalculates and saves `.xlsx` workbooks and `.csv` files
 Ask AI helps with formulas and with untidy columns. It is the only part of RowCraft that uses the internet, and it is off until you connect an AI account of your own (Cloudflare, OpenAI, Anthropic or OpenRouter) in Settings.
 
 - Nothing is sent without a tap on Send, and "See what is sent" shows the exact text first.
-- To write, explain or fix a formula, or to answer a question, it sends your request, and each visible sheet's name, data rows, column letters, headings and kinds. It sends no cell of the data; explaining or fixing also sends the selected cell's formula and the error it shows.
+- To write, explain or fix a formula, or to answer a question, it sends your request, and each visible sheet's name, data rows, column letters, headings and kinds. Of the sheet you are on, it also sends which cells you selected and the formulas in each column. It sends no value from the data; explaining or fixing also sends the error the cell shows.
 - To tidy a column, it sends your request and that column's different texts. This is the only task that sends cell contents.
 - The file's name, author, comments and pictures are never sent. Columns marked private are never sent, phone, ID and account numbers, e-mail addresses and words on your list are replaced by labels (both can be switched off), and a workbook can be closed to AI altogether.
 - Requests go from your phone straight to the company you pick. Your key is encrypted on the phone.

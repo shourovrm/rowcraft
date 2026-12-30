@@ -1,6 +1,7 @@
 package io.github.shourovrm.rowcraft.ai
 
 import io.github.shourovrm.rowcraft.document.columnName
+import io.github.shourovrm.rowcraft.document.name
 import io.github.shourovrm.rowcraft.engine.ColumnKind
 import io.github.shourovrm.rowcraft.engine.ColumnOutline
 import io.github.shourovrm.rowcraft.engine.ColumnText
@@ -9,6 +10,7 @@ import io.github.shourovrm.rowcraft.engine.WorkbookSessionInterface
 
 private const val MOST_TEXTS = 200
 private const val LONGEST_TEXT = 200
+private const val MOST_RANGES = 10
 
 /** What the panel read of the workbook when it opened. */
 internal data class AiReading(
@@ -25,7 +27,7 @@ internal data class AiReading(
 
     /** The cell's column; a column without data is not in the outline. */
     val column: ColumnOutline = activeSheet?.columns?.firstOrNull { it.col == cell.col }
-        ?: ColumnOutline(cell.col, columnName(cell.col.toInt()), "", ColumnKind.EMPTY)
+        ?: ColumnOutline(cell.col, columnName(cell.col.toInt()), "", ColumnKind.EMPTY, emptyList())
 
     /** The texts that Tidy sends. One with a line break would break the numbered list. */
     val tidyTexts: List<ColumnText> = texts
@@ -68,7 +70,8 @@ internal fun WorkbookSessionInterface.readForAi(): AiReading {
         sheetName = names[info.activeSheet.toInt()],
         row = selection.activeRow,
         col = selection.activeCol,
-        formula = selection.formula
+        formula = selection.formula,
+        selected = selection.ranges.takeLast(MOST_RANGES).joinToString { it.name() }
     )
     val headingRow = outlines.firstOrNull { it.active }?.headingRow
     val texts = columnTexts(cell.col, headingRow)

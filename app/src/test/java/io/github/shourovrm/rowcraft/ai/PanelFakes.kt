@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 fun column(col: Int, heading: String, kind: ColumnKind = ColumnKind.TEXT) =
-    ColumnOutline(col.toUInt(), ('A' + col % 26).toString(), heading, kind)
+    ColumnOutline(col.toUInt(), ('A' + col % 26).toString(), heading, kind, emptyList())
 
 fun sheet(name: String, active: Boolean, columns: List<ColumnOutline>) =
     SheetOutline(name, active, 0u, 1u, 9u, columns)

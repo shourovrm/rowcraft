@@ -192,6 +192,26 @@ class AskAiWorkTest {
     }
 
     @Test
+    fun `every request about the sheet says what is selected`() = runTest {
+        val work = open()
+        for (task in listOf(AiTask.FORMULA, AiTask.ASK)) {
+            work.choose(task)
+            send(work, SUM, "sum this column")
+            val message = client.requests.last().messages.single().text
+            assertTrue("selected A1 on the active sheet" in message)
+            assertTrue("\"this column\" means column A" in message)
+        }
+    }
+
+    @Test
+    fun `a question may be answered in words`() = runTest {
+        val work = open()
+        work.choose(AiTask.ASK)
+        send(work, "NOTE: The sum leaves out row 9.", "is the sum right?")
+        assertEquals(AiResult.Note("The sum leaves out row 9."), work.result())
+    }
+
+    @Test
     fun `stop and close end the request`() = runTest {
         val work = open()
         work.send("total")

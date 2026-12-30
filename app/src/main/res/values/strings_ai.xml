@@ -40,7 +40,7 @@
     <string name="askai_sent_instructions">Instructions</string>
     <string name="askai_sent_message">Message</string>
     <string name="askai_private_columns">Private columns</string>
-    <string name="askai_private_explained">The headings of private columns are not sent, and they cannot be tidied.</string>
+    <string name="askai_private_explained">The headings and formulas of private columns are not sent, and they cannot be tidied.</string>
     <string name="askai_never">Never use AI on this workbook</string>
     <string name="askai_blocked">Ask AI is off for this workbook.</string>
     <string name="askai_no_account">Connect your AI account in Settings to use Ask AI.</string>
