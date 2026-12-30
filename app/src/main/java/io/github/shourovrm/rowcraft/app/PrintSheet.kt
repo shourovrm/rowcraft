@@ -58,6 +58,7 @@ private val asPageSetup = PrintChoice(
     what = PrintWhat.PrintArea,
     fit = null,
     landscape = null,
+    paper = null,
     gridlines = null,
     headings = null
 )

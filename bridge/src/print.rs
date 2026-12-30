@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use gridcraft_engine::cmd::print::{HfContext, PrintOptions, SheetLayout, expand_header_footer, hf_date_time, layouts};
 use gridcraft_engine::core::{CellRef, MAX_COLS, MAX_ROWS, RangeRef};
-use gridcraft_engine::model::{Orientation, PrintSettings, Sheet};
+use gridcraft_engine::model::{Orientation, PrintSettings, Sheet, paper};
 
 use crate::WorkbookSession;
 use crate::drawing::TextAnchor;
@@ -35,12 +35,21 @@ pub enum PrintFit {
     OnePage,
 }
 
+/// A paper as it lies in the printer, in points: landscape when it is wider than high.
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+pub struct PrintPaper {
+    pub width: f32,
+    pub height: f32,
+}
+
 /// What to print and how. An empty setting is the sheet's own page setup.
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct PrintChoice {
     pub what: PrintWhat,
     pub fit: Option<PrintFit>,
     pub landscape: Option<bool>,
+    /// Goes before `landscape`. A size the engine has no name for only turns the sheet's paper.
+    pub paper: Option<PrintPaper>,
     pub gridlines: Option<bool>,
     pub headings: Option<bool>,
 }
@@ -150,7 +159,12 @@ fn apply(choice: &PrintChoice, settings: &mut PrintSettings) {
     if choice.what == PrintWhat::Sheet {
         settings.print_area = None;
     }
-    if let Some(landscape) = choice.landscape {
+    if let Some(PrintPaper { width, height }) = choice.paper
+        && let Some(name) = paper::for_size(width.min(height), width.max(height))
+    {
+        settings.paper = name.into();
+    }
+    if let Some(landscape) = choice.paper.map(|paper| paper.width > paper.height).or(choice.landscape) {
         settings.orientation = if landscape { Orientation::Landscape } else { Orientation::Portrait };
     }
     match choice.fit {

@@ -4583,6 +4583,11 @@ data class PrintChoice (
     , 
     var `landscape`: kotlin.Boolean?
     , 
+    /**
+     * Goes before `landscape`. A size the engine has no name for only turns the sheet's paper.
+     */
+    var `paper`: PrintPaper?
+    , 
     var `gridlines`: kotlin.Boolean?
     , 
     var `headings`: kotlin.Boolean?
@@ -4605,6 +4610,7 @@ public object FfiConverterTypePrintChoice: FfiConverterRustBuffer<PrintChoice> {
             FfiConverterTypePrintWhat.read(buf),
             FfiConverterOptionalTypePrintFit.read(buf),
             FfiConverterOptionalBoolean.read(buf),
+            FfiConverterOptionalTypePrintPaper.read(buf),
             FfiConverterOptionalBoolean.read(buf),
             FfiConverterOptionalBoolean.read(buf),
         )
@@ -4614,6 +4620,7 @@ public object FfiConverterTypePrintChoice: FfiConverterRustBuffer<PrintChoice> {
             FfiConverterTypePrintWhat.allocationSize(value.`what`) +
             FfiConverterOptionalTypePrintFit.allocationSize(value.`fit`) +
             FfiConverterOptionalBoolean.allocationSize(value.`landscape`) +
+            FfiConverterOptionalTypePrintPaper.allocationSize(value.`paper`) +
             FfiConverterOptionalBoolean.allocationSize(value.`gridlines`) +
             FfiConverterOptionalBoolean.allocationSize(value.`headings`)
     )
@@ -4622,6 +4629,7 @@ public object FfiConverterTypePrintChoice: FfiConverterRustBuffer<PrintChoice> {
             FfiConverterTypePrintWhat.write(value.`what`, buf)
             FfiConverterOptionalTypePrintFit.write(value.`fit`, buf)
             FfiConverterOptionalBoolean.write(value.`landscape`, buf)
+            FfiConverterOptionalTypePrintPaper.write(value.`paper`, buf)
             FfiConverterOptionalBoolean.write(value.`gridlines`, buf)
             FfiConverterOptionalBoolean.write(value.`headings`, buf)
     }
@@ -4709,6 +4717,47 @@ public object FfiConverterTypePrintPage: FfiConverterRustBuffer<PrintPage> {
             FfiConverterFloat.write(value.`headingHeight`, buf)
             FfiConverterSequenceTypePrintBlock.write(value.`blocks`, buf)
             FfiConverterSequenceTypePrintText.write(value.`texts`, buf)
+    }
+}
+
+
+
+/**
+ * A paper as it lies in the printer, in points: landscape when it is wider than high.
+ */
+data class PrintPaper (
+    var `width`: kotlin.Float
+    , 
+    var `height`: kotlin.Float
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePrintPaper: FfiConverterRustBuffer<PrintPaper> {
+    override fun read(buf: ByteBuffer): PrintPaper {
+        return PrintPaper(
+            FfiConverterFloat.read(buf),
+            FfiConverterFloat.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PrintPaper) = (
+            FfiConverterFloat.allocationSize(value.`width`) +
+            FfiConverterFloat.allocationSize(value.`height`)
+    )
+
+    override fun write(value: PrintPaper, buf: ByteBuffer) {
+            FfiConverterFloat.write(value.`width`, buf)
+            FfiConverterFloat.write(value.`height`, buf)
     }
 }
 
@@ -7286,6 +7335,38 @@ public object FfiConverterOptionalTypePivotInfo: FfiConverterRustBuffer<PivotInf
         } else {
             buf.put(1)
             FfiConverterTypePivotInfo.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypePrintPaper: FfiConverterRustBuffer<PrintPaper?> {
+    override fun read(buf: ByteBuffer): PrintPaper? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePrintPaper.read(buf)
+    }
+
+    override fun allocationSize(value: PrintPaper?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePrintPaper.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PrintPaper?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePrintPaper.write(value, buf)
         }
     }
 }

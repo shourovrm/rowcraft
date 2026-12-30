@@ -65,9 +65,8 @@ private fun DrawScope.drawGridlines(drawing: PaneDrawing) {
 
 /** A merged block has no gridlines inside. */
 private fun DrawScope.drawMergedGround(drawing: PaneDrawing) {
-    for (merge in drawing.block.content.merges) {
-        val box = drawing.block.area(merge)?.let { drawing.pane.rect(it) } ?: continue
-        val inside = box.deflate(1f)
+    for (merge in drawing.block.content.mergeAreas.values) {
+        val inside = drawing.pane.rect(merge).deflate(1f)
         drawRect(drawing.colors.background, inside.topLeft, inside.size)
     }
 }

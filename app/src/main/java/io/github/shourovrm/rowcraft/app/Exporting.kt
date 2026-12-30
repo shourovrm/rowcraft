@@ -8,7 +8,7 @@ import io.github.shourovrm.rowcraft.files.FileAccess
 import io.github.shourovrm.rowcraft.files.OpenDocument
 import io.github.shourovrm.rowcraft.files.PDF_MIME
 import io.github.shourovrm.rowcraft.files.XLSX_MIME
-import io.github.shourovrm.rowcraft.files.printPdf
+import io.github.shourovrm.rowcraft.files.printPages
 import io.github.shourovrm.rowcraft.files.readyShareFolder
 import io.github.shourovrm.rowcraft.files.saveMime
 import io.github.shourovrm.rowcraft.files.saveName
@@ -58,9 +58,17 @@ class Exporting(
         shareFile(activity, file, PDF_MIME)
     }
 
-    fun print(activity: Context, choice: PrintChoice) = drawPages(activity, choice) { file ->
-        val bytes = withContext(Dispatchers.IO) { file.readBytes() }
-        printPdf(activity, file.name, bytes)
+    fun print(activity: Context, choice: PrintChoice) = tasks.launch {
+        val name = finishedDocument()?.name ?: return@launch
+        val pages = workspace.await().controller.query { printPages(name, choice) }
+        if (pages.isEmpty()) {
+            tasks.show(R.string.app_nothing_to_print)
+        } else {
+            activity.printPages(withExtension(name, "pdf"), pages.first()) { paper ->
+                val folder = readyShareFolder(activity)
+                checkNotNull(pdf(folder, name, choice.copy(paper = paper)))
+            }
+        }
     }
 
     fun stopPages() {

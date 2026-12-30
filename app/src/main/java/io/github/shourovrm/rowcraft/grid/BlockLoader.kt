@@ -62,12 +62,7 @@ fun WorkbookSessionInterface.printBlock(cells: CellRange, objects: List<PlacedOb
     val printed = part.copy(
         cells = part.cells.map { it.copy(filterButton = false, comment = false) }
     )
-    val area = Area(
-        colLeft(cells.firstCol),
-        rowTop(cells.firstRow),
-        colLeft(cells.lastCol + 1u),
-        rowTop(cells.lastRow + 1u)
-    )
+    val area = areaOf(cells)
     return SheetBlock(
         sheet = part.sheet.toInt(),
         revision = part.revision,
@@ -109,8 +104,17 @@ private fun WorkbookSessionInterface.content(parts: List<Viewport>): BlockConten
     val pictures = cells.filterValues { it.picture }.mapNotNull { (id, cell) ->
         decoded(cellPicture(cell.row, cell.col))?.let { id to it }
     }
-    return BlockContent(cells, parts.flatMap { it.merges }.distinct(), sparklines, pictures.toMap())
+    val merges = parts.flatMap { it.merges }.distinct()
+    val mergeAreas = merges.associate { it.firstCell to areaOf(it) }
+    return BlockContent(cells, merges, mergeAreas, sparklines, pictures.toMap())
 }
+
+private fun WorkbookSessionInterface.areaOf(cells: CellRange) = Area(
+    colLeft(cells.firstCol),
+    rowTop(cells.firstRow),
+    colLeft(cells.lastCol + 1u),
+    rowTop(cells.lastRow + 1u)
+)
 
 private fun WorkbookSessionInterface.placed(shape: SheetObject): PlacedObject = when (shape.kind) {
     ObjectKind.CHART -> PlacedObject(

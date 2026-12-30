@@ -33,6 +33,6 @@ pub use ask::{ColumnKind, ColumnText, FormulaTrial, TextChange};
 pub use convert::{CellKind, Converted};
 pub use error::EngineError;
 pub use grid::CellRange;
-pub use print::{PrintChoice, PrintFit, PrintPage, PrintWhat};
+pub use print::{PrintChoice, PrintFit, PrintPage, PrintPaper, PrintWhat};
 pub use session::{CommandCall, WorkbookSession};
 pub use version::engine_version;

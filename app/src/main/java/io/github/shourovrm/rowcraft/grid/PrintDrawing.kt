@@ -17,7 +17,6 @@ import io.github.shourovrm.rowcraft.engine.PrintPage
 import io.github.shourovrm.rowcraft.engine.PrintText
 import io.github.shourovrm.rowcraft.engine.WorkbookSessionInterface
 import java.io.File
-import kotlin.math.roundToInt
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -72,11 +71,8 @@ private suspend fun WorkbookSessionInterface.addSheet(
 }
 
 private fun PdfDocument.addPage(page: PrintPage, number: Int, drawings: List<PaneDrawing>) {
-    val size = PdfDocument.PageInfo.Builder(
-        page.width.roundToInt(),
-        page.height.roundToInt(),
-        number
-    )
+    // Cut off, not rounded: the print system scales a page that is a point larger than its paper.
+    val size = PdfDocument.PageInfo.Builder(page.width.toInt(), page.height.toInt(), number)
     val sheet = startPage(size.create())
     val paper = Size(page.width, page.height)
     // One unit of the drawing is one point of the page.
@@ -133,7 +129,7 @@ private fun DrawScope.drawHeadingBox(drawing: PaneDrawing, box: Rect, label: Str
 
 private fun PrintText.paint(): Paint {
     val style = (if (bold) Typeface.BOLD else 0) or (if (italic) Typeface.ITALIC else 0)
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    val paint = Paint(TEXT_FLAGS)
     paint.typeface = Typeface.defaultFromStyle(style)
     paint.textSize = size
     paint.textAlign = across.paintAlign

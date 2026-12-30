@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use rowcraft::{CellKind, CellRange, CommandCall, Converted, PrintChoice, PrintFit, PrintWhat, WorkbookSession};
+use rowcraft::{CellKind, CellRange, CommandCall, Converted, PrintChoice, PrintFit, PrintPaper, PrintWhat, WorkbookSession};
 
 fn typed(cells: &[(&str, &str)]) -> Arc<WorkbookSession> {
     let session = WorkbookSession::new();
@@ -149,7 +149,7 @@ fn a_frozen_session_keeps_what_the_workbook_held() {
 }
 
 fn as_set_up(what: PrintWhat) -> PrintChoice {
-    PrintChoice { what, fit: None, landscape: None, gridlines: None, headings: None }
+    PrintChoice { what, fit: None, landscape: None, paper: None, gridlines: None, headings: None }
 }
 
 #[test]
@@ -165,6 +165,27 @@ fn a_print_choice_goes_before_the_page_setup_and_leaves_it_alone() {
     assert_eq!(pages.len(), 1);
     assert!(pages[0].width > pages[0].height && pages[0].heading_width > 0.0);
     assert_eq!(last_row(&session.print_pages(String::new(), as_set_up(PrintWhat::PrintArea))), 1);
+}
+
+#[test]
+fn pages_are_laid_out_for_the_paper_in_the_printer() {
+    let session = typed(&[("A1", "a"), ("C300", "b")]);
+    run(&session, "pageLayout.pageSetup", r#"{"paper": "Letter", "orientation": "landscape"}"#);
+    let on = |width, height| {
+        let choice = PrintChoice { paper: Some(PrintPaper { width, height }), ..as_set_up(PrintWhat::Sheet) };
+        let page = session.print_pages(String::new(), choice).remove(0);
+        (page.width.floor(), page.height.floor())
+    };
+    assert_eq!(on(595.0, 841.0), (595.0, 841.0));
+    assert_eq!(on(841.0, 595.0), (841.0, 595.0));
+}
+
+#[test]
+fn a_merged_block_shows_when_its_first_cell_is_out_of_view() {
+    let session = typed(&[("A1", "Score out of 100")]);
+    run(&session, "home.mergeCells", r#"{"range": "A1:E2"}"#);
+    let cells = session.viewport(1, 3, 5, 8, 7.0).cells;
+    assert_eq!((cells[0].row, cells[0].col, cells[0].text.as_str()), (0, 0, "Score out of 100"));
 }
 
 #[test]

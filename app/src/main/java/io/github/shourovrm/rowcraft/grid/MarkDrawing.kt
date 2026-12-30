@@ -35,7 +35,7 @@ fun DrawScope.drawGlyph(glyph: String, at: Offset, paint: Paint) {
     drawIntoCanvas { it.nativeCanvas.drawText(glyph, at.x, y, paint) }
 }
 
-fun glyphPaint(color: Color, size: Float): Paint = Paint(Paint.ANTI_ALIAS_FLAG).also {
+fun glyphPaint(color: Color, size: Float): Paint = Paint(TEXT_FLAGS).also {
     it.color = color.toArgb()
     it.textSize = size
 }

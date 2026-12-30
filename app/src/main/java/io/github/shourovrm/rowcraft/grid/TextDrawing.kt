@@ -18,6 +18,9 @@ private const val PADDING_UNITS = 3f
 private const val INDENT_UNITS = 9f
 private const val STACKED = 255
 
+/** Lines break at this one size, so that paper and the screen at any zoom break them alike. */
+private const val LINES_SCALE = 4f
+
 /** Where General text goes: numbers right, logical values and errors in the middle. */
 val CellView.alignment: Across
     get() = when {
@@ -115,7 +118,9 @@ private fun baseline(text: CellText): Float {
 }
 
 private fun drawLines(canvas: Canvas, text: CellText, content: String) {
-    val width = text.width.toInt().coerceAtLeast(1)
+    val shrink = text.scale / LINES_SCALE
+    text.paint.textSize /= shrink
+    val width = (text.width / shrink).toInt().coerceAtLeast(1)
     val alignment = when (text.cell.alignment) {
         Across.RIGHT -> Layout.Alignment.ALIGN_OPPOSITE
         Across.CENTER -> Layout.Alignment.ALIGN_CENTER
@@ -124,7 +129,7 @@ private fun drawLines(canvas: Canvas, text: CellText, content: String) {
     val layout = StaticLayout.Builder.obtain(content, 0, content.length, text.paint, width)
         .setAlignment(alignment)
         .build()
-    val spare = text.box.height - layout.height
+    val spare = text.box.height - layout.height * shrink
     val top = text.box.top + when (text.cell.down) {
         Down.TOP -> 0f
         Down.CENTER -> spare / 2
@@ -133,6 +138,7 @@ private fun drawLines(canvas: Canvas, text: CellText, content: String) {
     canvas.save()
     canvas.clipRect(text.box.left, text.box.top, text.box.right, text.box.bottom)
     canvas.translate(text.box.left + text.padding + text.indent, top)
+    canvas.scale(shrink, shrink)
     layout.draw(canvas)
     canvas.restore()
 }

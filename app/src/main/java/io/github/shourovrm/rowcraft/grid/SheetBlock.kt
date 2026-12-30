@@ -15,6 +15,8 @@ data class CellId(val row: Int, val column: Int)
 data class BlockContent(
     val cells: Map<CellId, CellView> = emptyMap(),
     val merges: List<CellRange> = emptyList(),
+    /** Where each merged block is, by its first cell: it may reach beyond the lines read. */
+    val mergeAreas: Map<CellId, Area> = emptyMap(),
     val sparklines: Map<CellId, List<ChartPrim>> = emptyMap(),
     /** The pictures placed in cells. */
     val pictures: Map<CellId, ImageBitmap> = emptyMap()
@@ -90,6 +92,8 @@ fun SheetBlock.area(range: CellRange): Area? {
 fun CellRange.contains(cell: CellId): Boolean = cell.row in firstRow.toInt()..lastRow.toInt() &&
     cell.column in firstCol.toInt()..lastCol.toInt()
 
+val CellRange.firstCell: CellId get() = CellId(firstRow.toInt(), firstCol.toInt())
+
 fun CellId.asRange(): CellRange =
     CellRange(row.toUInt(), column.toUInt(), row.toUInt(), column.toUInt())
 
@@ -110,8 +114,10 @@ fun SheetBlock.cellAt(point: SheetPoint): CellId? {
     val row = rows.lineAt(point.y)
     val column = columns.lineAt(point.x)
     if (row == null || column == null) return null
-    val merged = mergedRange(CellId(row.index.toInt(), column.index.toInt()))
-    return CellId(merged.firstRow.toInt(), merged.firstCol.toInt())
+    return mergedRange(CellId(row.index.toInt(), column.index.toInt())).firstCell
 }
 
-fun SheetBlock.cellArea(cell: CellId): Area? = area(mergedRange(cell))
+fun SheetBlock.cellArea(cell: CellId): Area? {
+    val merged = mergedRange(cell)
+    return content.mergeAreas[merged.firstCell] ?: area(merged)
+}

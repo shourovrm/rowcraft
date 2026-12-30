@@ -245,94 +245,95 @@ fn build_viewport(wb: &Workbook, si: usize, revision: u64, area: (u32, u32, u32,
     let merges: Vec<CellRange> = sh.merges.iter().filter(|m| m.intersection(&area).is_some()).map(|m| CellRange::from(*m)).collect();
     let mut cf = CfCache::default();
     let mut cells = Vec::new();
-    for r in &rows {
-        for col in &cols {
-            let c = CellRef::new(r.index, col.index);
-            // a merged block is drawn by its first cell, across the whole block
-            let merge = sh.merge_at(c);
-            if merge.is_some_and(|m| m.start != c) {
-                continue;
-            }
-            let width = match merge {
-                Some(m) => (sh.col_left(m.end.col.saturating_add(1)) - sh.col_left(m.start.col)) as f32,
-                None => col.size,
-            };
-            let (style, fill, cfl) = look(wb, si, sh, c, &mut cf);
-            let value = sh.value(c);
-            let hide = cfl.as_ref().is_some_and(|l| l.hide_value);
-            // a picture placed in the cell shows instead of its value
-            let picture = sh.cell_pictures.contains_key(&c);
-            let (text, fmt_color, numeric, repeat) =
-                if value.is_empty() || hide || picture { (String::new(), None, false, None) } else { shown(wb, sh, c, &value, &style, width, digit) };
-            let b = &style.borders;
-            let (left, top, right, bottom) = (edge(b.left, wb), edge(b.top, wb), edge(b.right, wb), edge(b.bottom, wb));
-            let bar = cfl.as_ref().and_then(|l| l.bar).map(|(f, rgb, gradient)| DataBar { fraction: f.clamp(0.0, 1.0), color: argb(rgb), gradient });
-            let icon = cfl.as_ref().and_then(|l| l.icon.clone()).map(|(set, i)| CellIcon { set, index: u32::try_from(i).unwrap_or(0) });
-            let comment = sh.comments.contains_key(&c);
-            let threaded_comment = sh.comments.get(&c).is_some_and(|cm| cm.threaded);
-            let link = sh.hyperlinks.contains_key(&c);
-            let filter_button = sh.has_filter_button(c);
-            let filtered = filter_button && column_filtered(sh, c);
-            let checkbox = match value {
-                Value::Bool(b) if style.num_fmt.as_str() == "checkbox" => Some(b),
-                Value::Empty if style.num_fmt.as_str() == "checkbox" => Some(false),
-                _ => None,
-            };
-            let shows = checkbox.is_some()
-                || picture
-                || !text.is_empty()
-                || fill.is_some()
-                || [left, top, right, bottom].iter().any(Option::is_some)
-                || bar.is_some()
-                || icon.is_some()
-                || comment
-                || filter_button;
-            if !shows {
-                continue;
-            }
-            let font = &style.font;
-            let a = &style.align;
-            cells.push(CellView {
-                row: c.row,
-                col: c.col,
-                text,
-                color: fmt_color.unwrap_or_else(|| color_or(font.color, wb, [0, 0, 0])),
-                auto_color: fmt_color.is_none() && font.color == Color::Auto,
-                fill,
-                font: font.name.clone(),
-                size: font.size,
-                bold: font.bold,
-                italic: font.italic,
-                underline: match font.underline {
-                    Underline::None => 0,
-                    Underline::Double | Underline::DoubleAccounting => 2,
-                    _ => 1,
-                },
-                strike: font.strike,
-                across: across(a.h),
-                down: down(a.v),
-                numeric,
-                centred: matches!(value, Value::Bool(_) | Value::Error(_)),
-                wrap: a.wrap,
-                shrink: a.shrink,
-                indent: a.indent,
-                rotation: a.rotation,
-                repeat: repeat.map(String::from),
-                left,
-                top,
-                right,
-                bottom,
-                bar,
-                icon,
-                comment,
-                threaded_comment,
-                link,
-                filter_button,
-                filtered,
-                checkbox,
-                picture,
-            });
+    let has = |lines: &[Line], index: u32| lines.binary_search_by_key(&index, |line| line.index).is_ok();
+    // a merged block may reach in from a first cell that is hidden or beyond the edge
+    let outside = merges.iter().map(|m| CellRef::new(m.first_row, m.first_col)).filter(|c| !has(&rows, c.row) || !has(&cols, c.col));
+    let inside = rows.iter().flat_map(|r| cols.iter().map(|col| CellRef::new(r.index, col.index)));
+    for c in inside.chain(outside) {
+        // a merged block is drawn by its first cell, across the whole block
+        let merge = sh.merge_at(c);
+        if merge.is_some_and(|m| m.start != c) {
+            continue;
         }
+        let width = match merge {
+            Some(m) => (sh.col_left(m.end.col.saturating_add(1)) - sh.col_left(m.start.col)) as f32,
+            None => sh.col_width(c.col),
+        };
+        let (style, fill, cfl) = look(wb, si, sh, c, &mut cf);
+        let value = sh.value(c);
+        let hide = cfl.as_ref().is_some_and(|l| l.hide_value);
+        // a picture placed in the cell shows instead of its value
+        let picture = sh.cell_pictures.contains_key(&c);
+        let (text, fmt_color, numeric, repeat) =
+            if value.is_empty() || hide || picture { (String::new(), None, false, None) } else { shown(wb, sh, c, &value, &style, width, digit) };
+        let b = &style.borders;
+        let (left, top, right, bottom) = (edge(b.left, wb), edge(b.top, wb), edge(b.right, wb), edge(b.bottom, wb));
+        let bar = cfl.as_ref().and_then(|l| l.bar).map(|(f, rgb, gradient)| DataBar { fraction: f.clamp(0.0, 1.0), color: argb(rgb), gradient });
+        let icon = cfl.as_ref().and_then(|l| l.icon.clone()).map(|(set, i)| CellIcon { set, index: u32::try_from(i).unwrap_or(0) });
+        let comment = sh.comments.contains_key(&c);
+        let threaded_comment = sh.comments.get(&c).is_some_and(|cm| cm.threaded);
+        let link = sh.hyperlinks.contains_key(&c);
+        let filter_button = sh.has_filter_button(c);
+        let filtered = filter_button && column_filtered(sh, c);
+        let checkbox = match value {
+            Value::Bool(b) if style.num_fmt.as_str() == "checkbox" => Some(b),
+            Value::Empty if style.num_fmt.as_str() == "checkbox" => Some(false),
+            _ => None,
+        };
+        let shows = checkbox.is_some()
+            || picture
+            || !text.is_empty()
+            || fill.is_some()
+            || [left, top, right, bottom].iter().any(Option::is_some)
+            || bar.is_some()
+            || icon.is_some()
+            || comment
+            || filter_button;
+        if !shows {
+            continue;
+        }
+        let font = &style.font;
+        let a = &style.align;
+        cells.push(CellView {
+            row: c.row,
+            col: c.col,
+            text,
+            color: fmt_color.unwrap_or_else(|| color_or(font.color, wb, [0, 0, 0])),
+            auto_color: fmt_color.is_none() && font.color == Color::Auto,
+            fill,
+            font: font.name.clone(),
+            size: font.size,
+            bold: font.bold,
+            italic: font.italic,
+            underline: match font.underline {
+                Underline::None => 0,
+                Underline::Double | Underline::DoubleAccounting => 2,
+                _ => 1,
+            },
+            strike: font.strike,
+            across: across(a.h),
+            down: down(a.v),
+            numeric,
+            centred: matches!(value, Value::Bool(_) | Value::Error(_)),
+            wrap: a.wrap,
+            shrink: a.shrink,
+            indent: a.indent,
+            rotation: a.rotation,
+            repeat: repeat.map(String::from),
+            left,
+            top,
+            right,
+            bottom,
+            bar,
+            icon,
+            comment,
+            threaded_comment,
+            link,
+            filter_button,
+            filtered,
+            checkbox,
+            picture,
+        });
     }
     // sparklines, drawn inside their cells with a small margin
     let mut sparklines = Vec::new();
