@@ -82,7 +82,9 @@ private fun EditorBody(editor: Editor, modifier: Modifier) {
         FormulaBar(controller)
         GridPane(controller, { panels.sheet = it }, Modifier.weight(1f))
         // Find and the keyboard leave too little of the sheet to spare room for these.
-        if (editing && !panels.finding) EditingToolbar(controller, { panels.sheet = it })
+        if (editing && !panels.finding) {
+            EditingToolbar(controller, editor.workspace.askAi::open) { panels.sheet = it }
+        }
         if (!panels.finding) SheetTabs(controller, { panels.sheet = it })
     }
 }

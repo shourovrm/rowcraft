@@ -3,7 +3,11 @@ package io.github.shourovrm.rowcraft.tools
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -13,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.shourovrm.rowcraft.R
 import io.github.shourovrm.rowcraft.document.WorkbookController
@@ -20,34 +27,47 @@ import io.github.shourovrm.rowcraft.engine.Across
 import io.github.shourovrm.rowcraft.engine.CellFormat
 import io.github.shourovrm.rowcraft.engine.Down
 
-/** The row of buttons under the grid in edit mode. */
+/** The row of buttons under the grid in edit mode. Ask AI stays in place while the rest scrolls. */
 @Composable
-fun EditingToolbar(
-    controller: WorkbookController,
-    show: (ToolSheet) -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun EditingToolbar(controller: WorkbookController, askAi: () -> Unit, show: (ToolSheet) -> Unit) {
     val state by controller.state.collectAsStateWithLifecycle()
     val format = state?.format ?: return
-    Surface(modifier, color = MaterialTheme.colorScheme.surfaceContainer) {
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            StyleButtons(controller, format)
-            ColorButtons(controller)
-            AlignmentButtons(controller, format)
-            NumberButtons(controller, show)
-            ToolButton(ToolbarButton(R.drawable.ic_tool_borders, R.string.tool_borders)) {
-                show(ToolSheet.Borders)
-            }
-            ToolButton(ToolbarButton(R.drawable.ic_tool_more, R.string.tool_format)) {
-                show(ToolSheet.Format)
-            }
-            ToolButton(ToolbarButton(R.drawable.ic_tool_add, R.string.tool_insert)) {
-                show(ToolSheet.Insert)
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            AskAiButton(askAi)
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
+                StyleButtons(controller, format)
+                ColorButtons(controller)
+                AlignmentButtons(controller, format)
+                NumberButtons(controller, show)
+                SheetButtons(show)
             }
         }
+    }
+}
+
+@Composable
+private fun AskAiButton(onClick: () -> Unit) {
+    FilledTonalIconButton(onClick, Modifier.padding(horizontal = 4.dp).size(36.dp)) {
+        Icon(
+            painterResource(R.drawable.ic_tool_ask_ai),
+            stringResource(R.string.askai_title),
+            Modifier.size(18.dp)
+        )
+    }
+}
+
+/** The buttons that open a sheet with more. */
+@Composable
+private fun SheetButtons(show: (ToolSheet) -> Unit) {
+    ToolButton(ToolbarButton(R.drawable.ic_tool_borders, R.string.tool_borders)) {
+        show(ToolSheet.Borders)
+    }
+    ToolButton(ToolbarButton(R.drawable.ic_tool_more, R.string.tool_format)) {
+        show(ToolSheet.Format)
+    }
+    ToolButton(ToolbarButton(R.drawable.ic_tool_add, R.string.tool_insert)) {
+        show(ToolSheet.Insert)
     }
 }
 
