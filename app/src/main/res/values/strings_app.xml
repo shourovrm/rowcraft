@@ -33,6 +33,7 @@
     <string name="app_export">Export</string>
     <string name="app_share">Share</string>
     <string name="app_print">Print</string>
+    <string name="app_printing">Printing</string>
     <string name="app_save_copy">Save a copy</string>
     <string name="app_rename">Rename</string>
     <string name="app_rename_title">Workbook name</string>

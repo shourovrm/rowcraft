@@ -1,6 +1,7 @@
 package io.github.shourovrm.rowcraft.files
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
@@ -24,10 +25,8 @@ import kotlinx.coroutines.launch
 private const val MILS_PER_INCH = 1000
 private const val POINTS_PER_INCH = 72
 
-// Not Letter: the engine also says Letter when a file names no paper, and then the paper that
-// Android starts with is the better guess.
-private val namedPapers =
-    listOf(MediaSize.ISO_A3, MediaSize.ISO_A4, MediaSize.ISO_A5, MediaSize.NA_LEGAL)
+// Not Letter: the engine also says Letter when a file names no paper, and A4 is likelier then.
+private val namedPapers = listOf(MediaSize.ISO_A3, MediaSize.ISO_A5, MediaSize.NA_LEGAL)
 
 /** In whole points, cut off as the print system does: a page of another size gets scaled. */
 private fun MediaSize.paper() = PrintPaper(
@@ -35,13 +34,12 @@ private fun MediaSize.paper() = PrintPaper(
     (heightMils * POINTS_PER_INCH / MILS_PER_INCH).toFloat()
 )
 
-/** The paper the print screen starts with: that of [page] when Android knows it. */
+/** The paper the print screen starts with: that of [page] when it is a named one, or else A4. */
 private fun startingPaper(page: PrintPage): MediaSize {
-    val landscape = page.width > page.height
-    val size = PrintPaper(page.width.toInt().toFloat(), page.height.toInt().toFloat())
-    val named = namedPapers.map { if (landscape) it.asLandscape() else it }
-    val unknown = if (landscape) MediaSize.UNKNOWN_LANDSCAPE else MediaSize.UNKNOWN_PORTRAIT
-    return named.find { it.paper() == size } ?: unknown
+    val short = minOf(page.width, page.height).toInt().toFloat()
+    val long = maxOf(page.width, page.height).toInt().toFloat()
+    val named = namedPapers.find { it.paper() == PrintPaper(short, long) } ?: MediaSize.ISO_A4
+    return if (page.width > page.height) named.asLandscape() else named
 }
 
 /**
@@ -51,13 +49,16 @@ private fun startingPaper(page: PrintPage): MediaSize {
 fun Context.printPages(name: String, firstPage: PrintPage, draw: suspend (PrintPaper) -> File) {
     val start = PrintAttributes.Builder().setMediaSize(startingPaper(firstPage)).build()
     val manager = getSystemService(PrintManager::class.java)
-    manager.print(name, PagesPrintAdapter(name, draw), start)
+    val service = Intent(this, PrintingService::class.java)
+    startService(service)
+    manager.print(name, PagesPrintAdapter(name, draw) { stopService(service) }, start)
 }
 
 /** Draws the pages again for every paper, as Android would shrink or move those of another size. */
 private class PagesPrintAdapter(
     private val name: String,
-    private val draw: suspend (PrintPaper) -> File
+    private val draw: suspend (PrintPaper) -> File,
+    private val finished: () -> Unit
 ) : PrintDocumentAdapter() {
     private val scope = MainScope()
     private var pdf: File? = null
@@ -111,5 +112,8 @@ private class PagesPrintAdapter(
         }
     }
 
-    override fun onFinish() = scope.cancel()
+    override fun onFinish() {
+        scope.cancel()
+        finished()
+    }
 }

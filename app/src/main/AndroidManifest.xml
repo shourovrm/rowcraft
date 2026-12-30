@@ -3,6 +3,8 @@
 
     <!-- Only Ask AI uses it, and only for HTTPS. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Keeps the app running behind Android's print screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
         android:name=".RowCraftApplication"
@@ -57,6 +59,11 @@
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".files.PrintingService"
+            android:exported="false"
+            android:foregroundServiceType="shortService"
+            android:stopWithTask="true" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
