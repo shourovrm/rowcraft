@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.shourovrm.rowcraft.R
+import io.github.shourovrm.rowcraft.engine.FormulaTrial
 import io.github.shourovrm.rowcraft.tools.ConfirmButton
 
 @Composable
@@ -51,9 +52,19 @@ private fun FormulaAnswer(result: AiResult.Formula, state: AskAiState, insert: (
         PanelText(stringResource(label, trial.text))
     }
     if (result.note.isNotEmpty()) PanelText(result.note)
-    if (state.editing && trial != null) {
-        ConfirmButton(R.string.askai_insert, state.canChange, insert)
+    if (state.editing && trial != null) Insert(trial, state, insert)
+}
+
+@Composable
+private fun Insert(trial: FormulaTrial, state: AskAiState, insert: () -> Unit) {
+    val cell = state.cell
+    if (trial.circular) {
+        ErrorText(stringResource(R.string.askai_circular, cell.name))
+        return
     }
+    if (cell.filled) PanelText(stringResource(R.string.askai_replaces, cell.name))
+    val label = if (cell.filled) R.string.askai_replace else R.string.askai_insert
+    ConfirmButton(label, state.canChange, insert)
 }
 
 @Composable

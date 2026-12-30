@@ -17,6 +17,8 @@ data class AiCell(
     val selected: String
 ) {
     val name: String get() = cellName(row.toInt(), col.toInt())
+
+    val filled: Boolean get() = formula.isNotEmpty()
 }
 
 /** A column that can be marked private. */
@@ -85,7 +87,7 @@ data class AskAiState(
         get() {
             val result = (phase as? AiPhase.Answered)?.result ?: return false
             val applicable = when (result) {
-                is AiResult.Formula -> result.trial != null
+                is AiResult.Formula -> result.trial?.circular == false
                 is AiResult.Tidy -> true
                 is AiResult.Note -> false
             }

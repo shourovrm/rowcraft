@@ -82,6 +82,18 @@ class AiFormulaOutlineTest {
     }
 
     @Test
+    fun `a column of errors without a heading is still told`() {
+        val errors = column(7, "", ColumnKind.EMPTY).copy(
+            runs = listOf(CellRun(4u, 4u, "=VLOOKUP(1,B2:C9,2,FALSE)"))
+        )
+        val text = outlineText(listOf(sheet("S", true, listOf(errors))), { emptySet() }, { it })
+        assertEquals(
+            listOf("H (errors)", "  H5: =VLOOKUP(1,B2:C9,2,FALSE)"),
+            text.lines().drop(1)
+        )
+    }
+
+    @Test
     fun `private columns and other sheets keep their formulas`() {
         assertEquals(emptyList<String>(), lines(active = true, private = setOf("Score")))
         assertEquals(emptyList<String>(), lines(active = false))

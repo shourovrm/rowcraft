@@ -98,6 +98,22 @@ fn a_formula_is_tried_without_changing_the_sheet() {
 }
 
 #[test]
+fn a_formula_that_would_need_its_own_result_is_marked() {
+    let session = form();
+    let circular = |formula: &str, row, col| session.try_formula(formula.into(), row, col, "General".into()).unwrap().circular;
+    assert!(circular("=SUM(B16:B18)", 16, 1));
+    // C19 adds C16, which is calculated from B16.
+    assert!(circular("=C19", 15, 1));
+    assert!(!circular("=SUM(B16:B18)", 18, 1));
+    assert!(!circular("=C19", 15, 4));
+}
+
+#[test]
+fn an_unknown_function_is_refused() {
+    assert!(tried("=QUERY(A4:C6,\"select B\",0)", "General").is_err());
+}
+
+#[test]
 fn a_formula_that_reaches_outside_the_workbook_is_refused() {
     for formula in ["=WEBSERVICE(\"https://example.com/\"&C4)", "=1+IMAGE(\"https://example.com\")", "='[Other.xlsx]Sheet1'!A1", "=SUM(", "=SUM()"] {
         assert!(tried(formula, "General").is_err(), "{formula}");

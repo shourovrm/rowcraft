@@ -4,7 +4,6 @@
     <string name="askai_task_explain">Explain</string>
     <string name="askai_task_ask">Ask</string>
     <string name="askai_task_tidy">Tidy a column</string>
-    <string name="askai_insert_in">Insert in %1$s</string>
     <string name="askai_cell">Cell %1$s</string>
     <string name="askai_hint_formula">What should the formula do?</string>
     <string name="askai_hint_explain">Anything to add? (optional)</string>
@@ -14,6 +13,9 @@
     <string name="askai_stop">Stop</string>
     <string name="askai_working">Waiting for the answer…</string>
     <string name="askai_insert">Insert</string>
+    <string name="askai_replace">Replace</string>
+    <string name="askai_replaces">%1$s is not empty. Replace puts this formula there instead.</string>
+    <string name="askai_circular">This formula cannot go into %1$s, because it uses %1$s itself. Select an empty cell and ask again.</string>
     <string name="askai_apply">Apply</string>
     <string name="askai_result">Result: %1$s</string>
     <string name="askai_result_error">The result is an error: %1$s</string>

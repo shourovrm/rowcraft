@@ -1042,7 +1042,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_replace_column_texts() and 0xFFFF) != 5735) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_try_formula() and 0xFFFF) != 14843) {
+    if ((lib.uniffi_rowcraft_checksum_method_workbooksession_try_formula() and 0xFFFF) != 22490) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_rowcraft_checksum_method_workbooksession_comment() and 0xFFFF) != 59933) {
@@ -1727,7 +1727,8 @@ public interface WorkbookSessionInterface {
     
     /**
      * Calculates `formula` as if it stood in the cell, and shows it in the number format
-     * `format`. A formula that cannot be entered, or that reaches outside the workbook, is refused.
+     * `format`. A formula that cannot be entered, that uses an unknown name, or that reaches
+     * outside the workbook, is refused.
      */
     fun `tryFormula`(`formula`: kotlin.String, `row`: kotlin.UInt, `col`: kotlin.UInt, `format`: kotlin.String): FormulaTrial
     
@@ -2153,7 +2154,8 @@ open class WorkbookSession: Disposable, AutoCloseable, WorkbookSessionInterface
     
     /**
      * Calculates `formula` as if it stood in the cell, and shows it in the number format
-     * `format`. A formula that cannot be entered, or that reaches outside the workbook, is refused.
+     * `format`. A formula that cannot be entered, that uses an unknown name, or that reaches
+     * outside the workbook, is refused.
      */
     @Throws(EngineException::class)override fun `tryFormula`(`formula`: kotlin.String, `row`: kotlin.UInt, `col`: kotlin.UInt, `format`: kotlin.String): FormulaTrial {
             return FfiConverterTypeFormulaTrial.lift(
@@ -4355,6 +4357,11 @@ data class FormulaTrial (
     var `text`: kotlin.String
     , 
     var `isError`: kotlin.Boolean
+    , 
+    /**
+     * Whether the cell would need its own result, directly or through other formulas.
+     */
+    var `circular`: kotlin.Boolean
     
 ){
     
@@ -4373,17 +4380,20 @@ public object FfiConverterTypeFormulaTrial: FfiConverterRustBuffer<FormulaTrial>
         return FormulaTrial(
             FfiConverterString.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
     override fun allocationSize(value: FormulaTrial) = (
             FfiConverterString.allocationSize(value.`text`) +
-            FfiConverterBoolean.allocationSize(value.`isError`)
+            FfiConverterBoolean.allocationSize(value.`isError`) +
+            FfiConverterBoolean.allocationSize(value.`circular`)
     )
 
     override fun write(value: FormulaTrial, buf: ByteBuffer) {
             FfiConverterString.write(value.`text`, buf)
             FfiConverterBoolean.write(value.`isError`, buf)
+            FfiConverterBoolean.write(value.`circular`, buf)
     }
 }
 

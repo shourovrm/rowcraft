@@ -43,7 +43,7 @@ internal fun outlineText(
 
 /** An empty column without a heading has nothing to tell. */
 internal val ColumnOutline.isListed: Boolean
-    get() = heading.isNotEmpty() || kind != ColumnKind.EMPTY
+    get() = heading.isNotEmpty() || kind != ColumnKind.EMPTY || runs.isNotEmpty()
 
 internal fun columnLine(column: ColumnOutline, private: Boolean, hide: (String) -> String): String {
     // The label lets a request that names the column be matched to it.
@@ -52,7 +52,9 @@ internal fun columnLine(column: ColumnOutline, private: Boolean, hide: (String) 
     } else {
         hide(oneLine(column.heading))
     }
-    return listOf(column.name, heading, "(${kindName(column.kind)})")
+    val onlyErrors = column.kind == ColumnKind.EMPTY && column.runs.isNotEmpty()
+    val kind = if (onlyErrors) "errors" else kindName(column.kind)
+    return listOf(column.name, heading, "($kind)")
         .filter { it.isNotEmpty() }
         .joinToString(" ")
 }

@@ -52,8 +52,7 @@ private fun ConnectFirst(connect: () -> Unit) {
 @Composable
 private fun Panel(askAi: AskAi, state: AskAiState) {
     var request by rememberSaveable { mutableStateOf("") }
-    val cell = if (state.editing) R.string.askai_insert_in else R.string.askai_cell
-    PanelText(stringResource(cell, state.cell.name))
+    PanelText(stringResource(R.string.askai_cell, state.cell.name))
     val tasks = offeredTasks(state.editing, state.cell).map { it to taskLabel(it) }
     ChoiceChips(tasks, state.task, askAi::choose)
     if (state.task == AiTask.TIDY) TidyNotice(state.tidy)

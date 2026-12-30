@@ -1,11 +1,13 @@
 //! What Ask AI needs: what the sheets look like without their data, trying a formula, and one
 //! column's texts.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
+use gridcraft_engine::calc::eval::precedents;
+use gridcraft_engine::calc::{Area, Calc, Key};
 use gridcraft_engine::core::addr::col_to_letters;
 use gridcraft_engine::core::parse::parse_input;
-use gridcraft_engine::core::{CellRef, RangeRef, Value};
+use gridcraft_engine::core::{CellError, CellRef, RangeRef, Value};
 use gridcraft_engine::display::formula_hidden;
 use gridcraft_engine::formula::ast::{Expr, Reference, SheetSel};
 use gridcraft_engine::formula::print_r1c1;
@@ -75,6 +77,8 @@ pub struct FormulaTrial {
     /// The result as a cell with the number format shows it, or the error, such as `#N/A`.
     pub text: String,
     pub is_error: bool,
+    /// Whether the cell would need its own result, directly or through other formulas.
+    pub circular: bool,
 }
 
 /// A text of a column and how many cells hold it.
@@ -100,7 +104,8 @@ impl WorkbookSession {
     }
 
     /// Calculates `formula` as if it stood in the cell, and shows it in the number format
-    /// `format`. A formula that cannot be entered, or that reaches outside the workbook, is refused.
+    /// `format`. A formula that cannot be entered, that uses an unknown name, or that reaches
+    /// outside the workbook, is refused.
     pub fn try_formula(&self, formula: String, row: u32, col: u32, format: String) -> Result<FormulaTrial, EngineError> {
         let body = formula.strip_prefix('=').unwrap_or(&formula);
         let expression = gridcraft_engine::formula::parse(body).map_err(|error| EngineError::Command(error.to_string()))?;
@@ -108,16 +113,21 @@ impl WorkbookSession {
             return Err(EngineError::Command("The formula uses something outside this workbook.".into()));
         }
         // Checks the numbers of arguments, which parsing does not.
-        let cell = CellRef::new(row, col).a1();
-        self.execute("formulas.evaluate".into(), json!({"formula": formula, "cell": cell}).to_string())?;
+        let cell = CellRef::new(row, col);
+        self.execute("formulas.evaluate".into(), json!({"formula": formula, "cell": cell.a1()}).to_string())?;
         let (workbook, sheet, _) = self.snapshot().ok_or_else(|| EngineError::Command("No workbook is open.".into()))?;
-        let value = gridcraft_engine::calc::recalc::evaluate_expr(&workbook, sheet, CellRef::new(row, col), &expression);
+        let value = gridcraft_engine::calc::recalc::evaluate_expr(&workbook, sheet, cell, &expression);
         let first = match &value {
             Value::Array(values) => values.get(0, 0).cloned().unwrap_or_default(),
             single => single.clone(),
         };
+        if first == Value::Error(CellError::Name) {
+            return Err(EngineError::Command("The formula uses a function or name that is not known here.".into()));
+        }
         let text = format_value(&first, &NumberFormat::parse(&format), workbook.date_system).text;
-        Ok(FormulaTrial { text, is_error: matches!(first, Value::Error(_)) })
+        let (areas, _) = precedents(&workbook, sheet, &expression);
+        let circular = self.lock().active().is_some_and(|document| reads_itself(&document.calc, (sheet, cell), &areas));
+        Ok(FormulaTrial { text, is_error: matches!(first, Value::Error(_)), circular })
     }
 
     /// The different texts typed below `heading_row` in a column of the active sheet, in the order
@@ -257,6 +267,22 @@ fn column_kind(workbook: &Workbook, sheet: &Sheet, col: u32, (first, last): (u32
         Some(index) if most > 0 => kinds[index],
         _ => ColumnKind::Empty,
     }
+}
+
+/// Whether a formula in `cell` that reads `areas` would read the cell itself, or a formula that
+/// depends on it.
+fn reads_itself(calc: &Calc, cell: Key, areas: &[Area]) -> bool {
+    let mut seen = HashSet::from([cell]);
+    let mut waiting = vec![cell];
+    while let Some((sheet, at)) = waiting.pop() {
+        if areas.iter().any(|area| area.sheet == sheet && area.range.contains(at)) {
+            return true;
+        }
+        let mut readers = Vec::new();
+        calc.graph.dependents(sheet, at, &mut readers);
+        waiting.extend(readers.into_iter().filter(|reader| seen.insert(*reader)));
+    }
+    false
 }
 
 fn reaches_outside(expression: &Expr) -> bool {

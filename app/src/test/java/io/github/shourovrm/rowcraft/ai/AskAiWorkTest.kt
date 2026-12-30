@@ -30,7 +30,7 @@ class AskAiWorkTest {
         outlines = listOf(
             sheet("Sheet1", true, listOf(column(0, "City"), column(1, "Pay", ColumnKind.NUMBER)))
         )
-        trials["=SUM(B2:B9)"] = FormulaTrial("12.00", false)
+        trials["=SUM(B2:B9)"] = FormulaTrial("12.00", false, false)
     }
     private lateinit var controller: WorkbookController
 
@@ -93,6 +93,18 @@ class AskAiWorkTest {
     }
 
     @Test
+    fun `a formula that uses its own cell shows its result but is not inserted`() = runTest {
+        session.trials["=SUM(A1:A9)"] = FormulaTrial("12.00", isError = false, circular = true)
+        val work = open()
+        send(work, "FORMULA: =SUM(A1:A9)")
+        assertEquals("12.00", (work.result() as AiResult.Formula).trial?.text)
+        assertFalse(work.now().canChange)
+        work.apply()
+        runCurrent()
+        assertTrue(session.commands.isEmpty())
+    }
+
+    @Test
     fun `an unreadable answer and a failed request say so`() = runTest {
         val work = open()
         send(work, "It is 12.")
@@ -133,7 +145,7 @@ class AskAiWorkTest {
     @Test
     fun `an explanation is sent the formula and error without private headings`() = runTest {
         session.cells[Triple(0u, 0u, 0u)] = "=Table1[Pay]/0"
-        session.trials["=Table1[Pay]/0"] = FormulaTrial("#DIV/0!", true)
+        session.trials["=Table1[Pay]/0"] = FormulaTrial("#DIV/0!", true, false)
         privacy.setPrivate("Sheet1", "Pay", true)
         val work = open()
         work.choose(AiTask.EXPLAIN)

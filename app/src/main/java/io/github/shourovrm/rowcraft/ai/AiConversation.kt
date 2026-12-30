@@ -61,8 +61,9 @@ internal class AiConversation(
         val cell = reading.cell
         if (task == AiTask.EXPLAIN) {
             lines += "Formula of ${cell.name}: ${hide(cell.formula)}"
-            val shown = tryOut(cell.formula, null).trial
-            if (shown?.isError == true) lines += "It shows the error ${shown.text}"
+            val tried = tryOut(cell.formula, null)
+            if (tried.trial?.isError == true) lines += "It shows the error ${tried.trial.text}"
+            if (tried.trial == null) lines += "Problem with it: ${hide(tried.problem)}"
         }
         refused?.let {
             lines += "Earlier formula: ${hide(it.formula)}"
