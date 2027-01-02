@@ -25,7 +25,6 @@ import kotlinx.coroutines.launch
 private const val MILS_PER_INCH = 1000
 private const val POINTS_PER_INCH = 72
 
-// Not Letter: the engine also says Letter when a file names no paper, and A4 is likelier then.
 private val namedPapers = listOf(MediaSize.ISO_A3, MediaSize.ISO_A5, MediaSize.NA_LEGAL)
 
 /** In whole points, cut off as the print system does: a page of another size gets scaled. */

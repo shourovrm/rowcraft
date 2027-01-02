@@ -159,6 +159,11 @@ fn apply(choice: &PrintChoice, settings: &mut PrintSettings) {
     if choice.what == PrintWhat::Sheet {
         settings.print_area = None;
     }
+    // The engine says Letter for a sheet that names no paper, and A4 is likelier then. A sheet set
+    // to Letter looks the same, so it gets A4 too.
+    if matches!(settings.paper.as_str(), "" | "Letter") {
+        settings.paper = "A4".into();
+    }
     if let Some(PrintPaper { width, height }) = choice.paper
         && let Some(name) = paper::for_size(width.min(height), width.max(height))
     {

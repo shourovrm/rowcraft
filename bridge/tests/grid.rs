@@ -168,6 +168,18 @@ fn a_print_choice_goes_before_the_page_setup_and_leaves_it_alone() {
 }
 
 #[test]
+fn a_sheet_that_names_no_paper_gets_a4() {
+    let session = typed(&[("A1", "a")]);
+    let paper = || {
+        let page = session.print_pages(String::new(), as_set_up(PrintWhat::Sheet)).remove(0);
+        (page.width.floor(), page.height.floor())
+    };
+    assert_eq!(paper(), (595.0, 841.0));
+    run(&session, "pageLayout.pageSetup", r#"{"paper": "Legal"}"#);
+    assert_eq!(paper(), (612.0, 1008.0));
+}
+
+#[test]
 fn pages_are_laid_out_for_the_paper_in_the_printer() {
     let session = typed(&[("A1", "a"), ("C300", "b")]);
     run(&session, "pageLayout.pageSetup", r#"{"paper": "Letter", "orientation": "landscape"}"#);
