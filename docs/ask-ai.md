@@ -32,6 +32,7 @@ In view mode only Explain and Ask are offered.
 - A formula that uses a function RowCraft does not have is refused, and the next request tells the model why.
 - A formula that would need its own cell's value, directly or through other formulas, shows its result but cannot be inserted there.
 - When the selected cell is not empty, the panel says so and the button reads Replace.
+- Copy puts the formula, or an answer in words, on the clipboard. A refused formula has no Copy.
 - Stop ends a request at once. Closing the panel also ends it, and nothing of the conversation is kept.
 
 ## Privacy

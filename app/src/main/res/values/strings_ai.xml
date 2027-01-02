@@ -12,6 +12,7 @@
     <string name="askai_send">Send</string>
     <string name="askai_stop">Stop</string>
     <string name="askai_working">Waiting for the answer…</string>
+    <string name="askai_copy">Copy</string>
     <string name="askai_insert">Insert</string>
     <string name="askai_replace">Replace</string>
     <string name="askai_replaces">%1$s is not empty. Replace puts this formula there instead.</string>

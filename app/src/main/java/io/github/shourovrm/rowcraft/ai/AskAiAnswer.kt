@@ -1,5 +1,7 @@
 package io.github.shourovrm.rowcraft.ai
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -22,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import io.github.shourovrm.rowcraft.R
 import io.github.shourovrm.rowcraft.engine.FormulaTrial
 import io.github.shourovrm.rowcraft.tools.ConfirmButton
+import io.github.shourovrm.rowcraft.tools.SheetAction
 
 @Composable
 internal fun Answer(askAi: AskAi, state: AskAiState) {
@@ -33,7 +37,10 @@ internal fun Answer(askAi: AskAi, state: AskAiState) {
                 PanelText(stringResource(R.string.askai_changed))
             }
             when (val result = phase.result) {
-                is AiResult.Note -> PanelText(result.text)
+                is AiResult.Note -> {
+                    PanelText(result.text)
+                    CopyAction(result.text)
+                }
                 is AiResult.Formula -> FormulaAnswer(result, state) { askAi.apply() }
                 is AiResult.Tidy -> TidyAnswer(result, state.canChange, askAi::apply)
             }
@@ -52,7 +59,18 @@ private fun FormulaAnswer(result: AiResult.Formula, state: AskAiState, insert: (
         PanelText(stringResource(label, trial.text))
     }
     if (result.note.isNotEmpty()) PanelText(result.note)
+    // A refused formula is not offered: pasting it would get around the refusal.
+    if (trial != null) CopyAction(result.formula)
     if (state.editing && trial != null) Insert(trial, state, insert)
+}
+
+@Composable
+private fun CopyAction(text: String) {
+    val context = LocalContext.current
+    SheetAction(R.string.askai_copy) {
+        val clipboard = context.getSystemService(ClipboardManager::class.java)
+        clipboard.setPrimaryClip(ClipData.newPlainText("RowCraft", text))
+    }
 }
 
 @Composable
