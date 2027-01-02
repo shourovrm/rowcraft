@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.shourovrm.rowcraft.R
+import io.github.shourovrm.rowcraft.settings.title
 import io.github.shourovrm.rowcraft.tools.ChoiceChips
 import io.github.shourovrm.rowcraft.tools.ConfirmButton
 import io.github.shourovrm.rowcraft.tools.SheetAction
@@ -38,7 +39,7 @@ fun AskAiSheet(askAi: AskAi, openSettings: () -> Unit) {
                 askAi.close()
                 openSettings()
             }
-            else -> Panel(askAi, state)
+            else -> Panel(askAi, state, stringResource(state.provider.title))
         }
     }
 }
@@ -50,12 +51,16 @@ private fun ConnectFirst(connect: () -> Unit) {
 }
 
 @Composable
-private fun Panel(askAi: AskAi, state: AskAiState) {
+private fun Panel(askAi: AskAi, state: AskAiState, company: String) {
     var request by rememberSaveable { mutableStateOf("") }
     PanelText(stringResource(R.string.askai_cell, state.cell.name))
     val tasks = offeredTasks(state.editing, state.cell).map { it to taskLabel(it) }
     ChoiceChips(tasks, state.task, askAi::choose)
-    if (state.task == AiTask.TIDY) TidyNotice(state.tidy)
+    if (state.task == AiTask.TIDY) {
+        TidyNotice(state.tidy, company)
+    } else {
+        PanelText(stringResource(R.string.askai_sends, company))
+    }
     SheetField(requestLabel(state.task), request) { request = it }
     if (state.phase == AiPhase.Working) {
         Working(askAi::stop)
@@ -69,12 +74,12 @@ private fun Panel(askAi: AskAi, state: AskAiState) {
 }
 
 @Composable
-private fun TidyNotice(tidy: AiTidyColumn) {
+private fun TidyNotice(tidy: AiTidyColumn, company: String) {
     if (tidy.private) {
         PanelText(stringResource(R.string.askai_tidy_private))
         return
     }
-    PanelText(pluralStringResource(R.plurals.askai_tidy_sends, tidy.texts, tidy.texts))
+    PanelText(pluralStringResource(R.plurals.askai_tidy_sends, tidy.texts, tidy.texts, company))
     if (tidy.leftOut > 0) {
         PanelText(pluralStringResource(R.plurals.askai_tidy_left_out, tidy.leftOut, tidy.leftOut))
     }

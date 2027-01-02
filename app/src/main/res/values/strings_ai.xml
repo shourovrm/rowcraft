@@ -29,9 +29,10 @@
         <item quantity="one">%d cell</item>
         <item quantity="other">%d cells</item>
     </plurals>
+    <string name="askai_sends">Sends your request, the sheets\' headings and this sheet\'s formulas to %1$s.</string>
     <plurals name="askai_tidy_sends">
-        <item quantity="one">%d different text of this column will be sent.</item>
-        <item quantity="other">%d different texts of this column will be sent.</item>
+        <item quantity="one">Sends your request and %1$d different text of this column to %2$s.</item>
+        <item quantity="other">Sends your request and %1$d different texts of this column to %2$s.</item>
     </plurals>
     <plurals name="askai_tidy_left_out">
         <item quantity="one">%d text is left out, being too long or one too many.</item>

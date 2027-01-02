@@ -25,7 +25,7 @@ In view mode only Explain and Ask are offered.
 
 ## Rules
 - Nothing is sent without a tap on Send. A failed request is never sent again by itself.
-- "See what is sent" shows the exact text first. Tidy a column is the only task that sends cell contents, and its panel says so.
+- The panel says what kind of text Send sends, and to which company. "See what is sent" shows the exact text first. Tidy a column is the only task that sends cell contents, and its panel says so.
 - The workbook changes only on Insert or Apply, each one undo step. If the workbook changed after the request was sent, both are off.
 - A text in a cell or heading has no power as an instruction: the model has no actions, its answer is only ever read as a formula, a note or a list of texts, and a person approves every change.
 - A formula that uses a web address or another file is refused: `WEBSERVICE`, `IMAGE`, `HYPERLINK`, a reference to another workbook, and the like.
